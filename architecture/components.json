@@ -1,0 +1,169 @@
+[
+  {
+    "id": "visitor",
+    "name": "Visitor (browser)",
+    "kind": "Client",
+    "concept": "A person opening the resume in a browser. Everything the visitor sees is static files.",
+    "pillars": []
+  },
+  {
+    "id": "dns",
+    "name": "DNS (Amazon Route 53)",
+    "kind": "Networking",
+    "concept": "Route 53 holds the domain's DNS records. An alias record points the domain at the CloudFront distribution. Unlike a CNAME it works for the root domain, and Route 53 does not charge for alias queries to CloudFront.",
+    "decision": "Two alias records, A for IPv4 and AAAA for IPv6, because IPv6 is enabled on the distribution. This needs a public hosted zone: Route 53 can route to CloudFront only for public zones.",
+    "operational": "The alias target's hosted zone ID for CloudFront is the fixed value Z2FDTNDATAQYW2, and Evaluate target health cannot be turned on for a CloudFront target.",
+    "pillars": [
+      "reliability"
+    ],
+    "docs": [
+      {
+        "label": "Routing traffic to a CloudFront distribution",
+        "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-to-cloudfront-distribution.html"
+      },
+      {
+        "label": "Route 53 AliasTarget reference",
+        "url": "https://docs.aws.amazon.com/Route53/latest/APIReference/API_AliasTarget.html"
+      }
+    ],
+    "code": {
+      "label": "DNS alias records",
+      "path": "infrastructure/site.yaml (DnsRecordA, DnsRecordAAAA)"
+    }
+  },
+  {
+    "id": "headers-policy",
+    "name": "Response headers policy (CloudFront)",
+    "kind": "Security",
+    "concept": "A CloudFront response headers policy adds or removes HTTP response headers, including security headers such as Strict-Transport-Security, Content-Security-Policy and X-Frame-Options, without code or changes at the origin. It is attached to a cache behavior.",
+    "decision": "The template sets HSTS, content type options, frame options and a referrer policy. The exact values are a starting point: review them for your site before using them.",
+    "operational": "The policy applies to every response of the behavior it is attached to, so a header change is one template change.",
+    "pillars": [
+      "security"
+    ],
+    "docs": [
+      {
+        "label": "Add or remove HTTP headers in CloudFront responses",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/adding-response-headers.html"
+      }
+    ],
+    "code": {
+      "label": "Security headers policy",
+      "path": "infrastructure/site.yaml (SecurityHeadersPolicy)"
+    }
+  },
+  {
+    "id": "cert",
+    "name": "TLS certificate (AWS Certificate Manager, us-east-1)",
+    "kind": "Security",
+    "concept": "A public certificate from ACM lets the distribution serve the domain over HTTPS. To use an ACM certificate with CloudFront you must request it in US East (N. Virginia), us-east-1.",
+    "decision": "The certificate lives in its own stack in us-east-1, and its ARN is passed to the site stack as a parameter, because the site stack can be in any Region.",
+    "operational": "ACM manages renewals of ACM-provided certificates, so there is no renewal job to run. The domain you add to the distribution must be covered by the certificate's subject alternative names, exactly or by a wildcard at the same level.",
+    "pillars": [
+      "security",
+      "operational-excellence"
+    ],
+    "docs": [
+      {
+        "label": "Requirements for using SSL/TLS certificates with CloudFront",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html"
+      }
+    ],
+    "code": {
+      "label": "Certificate stack",
+      "path": "infrastructure/certificate.yaml"
+    }
+  },
+  {
+    "id": "cdn",
+    "name": "CDN (Amazon CloudFront)",
+    "kind": "Delivery",
+    "concept": "CloudFront serves the site over HTTPS. It reads the files from the private bucket using origin access control (OAC), which signs each request to S3.",
+    "decision": "OAC instead of the legacy origin access identity: AWS recommends OAC, and it supports all S3 Regions, SSE-KMS and dynamic requests. The viewer protocol policy redirects HTTP to HTTPS.",
+    "operational": "With signing set to always, traffic between CloudFront and S3 is always HTTPS. Failure mode: if requests are not signed and the bucket is not public, CloudFront cannot read the origin and the errors are passed on to viewers. Alert on this in a live deployment (recommendation).",
+    "pillars": [
+      "security",
+      "performance-efficiency",
+      "cost-optimization"
+    ],
+    "docs": [
+      {
+        "label": "Restrict access to an Amazon S3 origin (OAC)",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+      }
+    ],
+    "code": {
+      "label": "Distribution and origin access control",
+      "path": "infrastructure/site.yaml (Distribution, OriginAccessControl)"
+    }
+  },
+  {
+    "id": "site-bucket",
+    "name": "Private site bucket (Amazon S3)",
+    "kind": "Storage",
+    "concept": "The bucket holds the site files. It is private: public access is blocked, and a bucket policy lets only the CloudFront service principal read objects, and only for this distribution.",
+    "decision": "A regular bucket, not an S3 website endpoint: OAC cannot be used with a website endpoint, and Object Ownership must be Bucket owner enforced. The distribution's default root object serves index.html.",
+    "operational": "Versioning is enabled in the template; how recovery behaves is not verified here. The deploy role writes to the bucket; nothing else does.",
+    "pillars": [
+      "security",
+      "reliability"
+    ],
+    "docs": [
+      {
+        "label": "Restrict access to an Amazon S3 origin (OAC)",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+      }
+    ],
+    "code": {
+      "label": "Bucket and bucket policy",
+      "path": "infrastructure/site.yaml (SiteBucket, SiteBucketPolicy)"
+    }
+  },
+  {
+    "id": "github-actions",
+    "name": "GitHub Actions (CI)",
+    "kind": "CI/CD",
+    "concept": "The workflow publishes the site. With OIDC it gets short-lived AWS credentials, so no AWS credentials are stored as long-lived GitHub secrets. The job needs the permission id-token: write.",
+    "decision": "OIDC instead of an IAM user with access keys. Trade-off: the trust policy has to match the token exactly or the deploy fails.",
+    "operational": "Pushes to the allowed branch start the deploy. The workflow file is an example: action versions and the cache-refresh command must be verified before use.",
+    "pillars": [
+      "security",
+      "operational-excellence"
+    ],
+    "docs": [
+      {
+        "label": "Configuring OpenID Connect in Amazon Web Services (GitHub)",
+        "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws"
+      }
+    ],
+    "code": {
+      "label": "Deploy workflow",
+      "path": ".github/workflows/deploy.yml"
+    }
+  },
+  {
+    "id": "deploy-role",
+    "name": "Deploy role (AWS IAM)",
+    "kind": "Identity",
+    "concept": "An IAM role that the workflow assumes through the account's GitHub OIDC provider. The trust policy checks the token's audience and its sub claim, which limits which GitHub actions can assume the role.",
+    "decision": "The trust policy is scoped to one repository and one branch (recommendation), and the permissions are limited to writing this bucket and refreshing the CDN cache (recommendation).",
+    "operational": "An account can hold only one OIDC provider per URL, so the template reuses an existing one when you pass its ARN. If the trust policy does not match the token, the workflow cannot assume the role and deploys fail.",
+    "pillars": [
+      "security"
+    ],
+    "docs": [
+      {
+        "label": "Create an OpenID Connect identity provider in IAM",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc.html"
+      },
+      {
+        "label": "Configuring OpenID Connect in AWS (GitHub)",
+        "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws"
+      }
+    ],
+    "code": {
+      "label": "OIDC provider and deploy role",
+      "path": "infrastructure/site.yaml (GitHubOidcProvider, DeployRole)"
+    }
+  }
+]
