@@ -1,0 +1,20 @@
+# Example workflow. Action versions and the invalidation call are UNVERIFIED: check them against the
+# current docs before use. Set the repository variables AWS_REGION, DEPLOY_ROLE_ARN, SITE_BUCKET, DISTRIBUTION_ID.
+name: Deploy site
+on:
+  push:
+    branches: [main]
+permissions:
+  id-token: write # lets GitHub create the OIDC token for this run
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - run: aws s3 sync site/ "s3://${{ vars.SITE_BUCKET }}" --delete
+      - run: aws cloudfront create-invalidation --distribution-id "${{ vars.DISTRIBUTION_ID }}" --paths "/*"

@@ -1,0 +1,27 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  ACM certificate for the resume site's CloudFront alias. Deploy this stack in us-east-1:
+  CloudFront only accepts ACM certificates from that Region (docs: requirements for SSL/TLS certificates).
+
+Parameters:
+  DomainName:
+    Type: String
+    Description: Domain the site is served on, for example resume.example.com (placeholder, use your own).
+  HostedZoneId:
+    Type: AWS::Route53::HostedZone::Id
+    Description: Existing PUBLIC Route 53 hosted zone that contains DomainName. Used for DNS validation.
+
+Resources:
+  Certificate:
+    Type: AWS::CertificateManager::Certificate
+    Properties:
+      DomainName: !Ref DomainName
+      ValidationMethod: DNS
+      DomainValidationOptions:
+        - DomainName: !Ref DomainName
+          HostedZoneId: !Ref HostedZoneId
+
+Outputs:
+  CertificateArn:
+    Description: Pass this ARN to the site stack (stacks in different Regions cannot import each other's exports).
+    Value: !Ref Certificate
