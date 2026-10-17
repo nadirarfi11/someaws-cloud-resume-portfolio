@@ -4,6 +4,7 @@ Every file in this repository and the workspace path it came from. Generated; do
 
 | Repository path | Workspace source |
 |---|---|
+| README.md | 07-documentation/README.md |
 | infrastructure | 05-implementation/infrastructure |
 | site | 05-implementation/site |
 | .github | 05-implementation/.github |
