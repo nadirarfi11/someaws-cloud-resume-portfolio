@@ -1,0 +1,155 @@
+{
+  "id": "resume-portfolio",
+  "title": "Resume portfolio on AWS",
+  "summary": "A resume site on your own domain: a private S3 bucket behind CloudFront, HTTPS from ACM, DNS from Route 53, security headers, and a GitHub Actions deploy that stores no AWS keys. Built with plain CloudFormation. This is the first Cloud with Nadir project.",
+  "status": "draft",
+  "revision": "0.1",
+  "diagramVersion": "1",
+  "verified": "2026-10-17",
+  "pillarsReviewed": [],
+  "diagram": {
+    "title": "Resume portfolio on AWS",
+    "description": "A visitor resolves the domain in Route 53, which points to a CloudFront distribution. CloudFront, with a TLS certificate and a response headers policy, reads files from a private S3 bucket using signed requests. GitHub Actions deploys by assuming an IAM role through OIDC and uploading files to the bucket."
+  },
+  "links": {
+    "repo": null,
+    "video": null
+  },
+  "limits": [
+    "Design and templates only: nothing has been deployed or tested live yet.",
+    "The CloudFormation templates are linted offline with cfn-lint; real behaviour is untested.",
+    "No cost figures: pricing has not been sourced yet.",
+    "The domain, zone, bucket name and account values are placeholders.",
+    "The design has not been reviewed against the Well-Architected pillars yet."
+  ],
+  "views": [
+    {
+      "id": "high-level",
+      "label": "High level",
+      "description": "Every component in the design.",
+      "components": [
+        "visitor",
+        "dns",
+        "headers-policy",
+        "cert",
+        "cdn",
+        "site-bucket",
+        "github-actions",
+        "deploy-role"
+      ]
+    },
+    {
+      "id": "request-flow",
+      "label": "Request flow",
+      "description": "What happens when a visitor opens the site.",
+      "components": [
+        "visitor",
+        "dns",
+        "cdn",
+        "headers-policy",
+        "cert",
+        "site-bucket"
+      ],
+      "steps": [
+        {
+          "component": "visitor",
+          "text": "A visitor opens the domain in a browser."
+        },
+        {
+          "component": "dns",
+          "text": "The name resolves through the Route 53 alias record to the CloudFront distribution."
+        },
+        {
+          "component": "cdn",
+          "text": "CloudFront receives the HTTPS request. The certificate secures the connection and the response headers policy adds the security headers."
+        },
+        {
+          "component": "site-bucket",
+          "text": "CloudFront reads the file from the private bucket with a signed request. Only this distribution is allowed to read it."
+        }
+      ]
+    },
+    {
+      "id": "deployment",
+      "label": "Deployment",
+      "description": "How a change reaches the site without stored AWS keys.",
+      "components": [
+        "github-actions",
+        "deploy-role",
+        "site-bucket"
+      ],
+      "steps": [
+        {
+          "component": "github-actions",
+          "text": "A push to the allowed branch starts the workflow, which asks GitHub for an OIDC token (the job needs id-token: write)."
+        },
+        {
+          "component": "deploy-role",
+          "text": "AWS lets the workflow assume the role only if the token matches the trust policy, including its sub claim."
+        },
+        {
+          "component": "site-bucket",
+          "text": "The workflow uploads the site files using the role's permissions: this bucket and a cache refresh, nothing else."
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "label": "Security",
+      "description": "The controls, from the bucket outward.",
+      "components": [
+        "site-bucket",
+        "cdn",
+        "headers-policy",
+        "cert",
+        "deploy-role"
+      ],
+      "steps": [
+        {
+          "component": "site-bucket",
+          "text": "The bucket is private. A bucket policy lets only this CloudFront distribution read it."
+        },
+        {
+          "component": "cdn",
+          "text": "CloudFront signs its requests to S3 (OAC) and redirects viewers from HTTP to HTTPS."
+        },
+        {
+          "component": "headers-policy",
+          "text": "Security headers are added to every response without code."
+        },
+        {
+          "component": "cert",
+          "text": "An ACM certificate in us-east-1 secures the connection; ACM manages its renewal."
+        },
+        {
+          "component": "deploy-role",
+          "text": "The deploy role is limited to one repository and branch and to this bucket."
+        }
+      ]
+    },
+    {
+      "id": "failure-handling",
+      "label": "Failure handling",
+      "description": "What can go wrong, and where the design says so.",
+      "components": [
+        "cert",
+        "cdn",
+        "deploy-role"
+      ],
+      "steps": [
+        {
+          "component": "cert",
+          "text": "CloudFront requires the certificate in us-east-1, so request it there. The distribution's domain must be covered by the certificate."
+        },
+        {
+          "component": "cdn",
+          "text": "If requests are not signed and the bucket is private, CloudFront cannot read the origin and viewers get the errors."
+        },
+        {
+          "component": "deploy-role",
+          "text": "If the trust policy does not match the token, the workflow cannot assume the role and the deploy fails. A second OIDC provider with the same URL cannot be created in one account."
+        }
+      ]
+    }
+  ]
+}

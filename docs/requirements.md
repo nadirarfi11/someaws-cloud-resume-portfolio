@@ -1,6 +1,6 @@
 # Project definition (Phase 2, condensed from Protocol 10.1)
 
-Status: DRAFT. Identity: Resume portfolio on AWS | ID resume-portfolio-aws | v0.1.
+Status: DRAFT. Identity: Resume portfolio on AWS | ID resume-portfolio | v0.1.
 
 ## Functional requirements
 - FR-01 Visitors reach the site over HTTPS on the Owner's domain.
