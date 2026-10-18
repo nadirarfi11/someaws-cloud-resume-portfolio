@@ -1,7 +1,7 @@
 {
   "id": "resume-portfolio",
   "title": "Resume portfolio on AWS",
-  "summary": "A resume site on your own domain: a private S3 bucket behind CloudFront, HTTPS from ACM, DNS from Route 53, security headers, and a GitHub Actions deploy that stores no AWS keys. Built with plain CloudFormation. This is the first Cloud with Nadir project.",
+  "summary": "A resume site on your own domain: a private S3 bucket behind CloudFront, HTTPS from ACM, DNS from Route 53, security headers, and a GitHub Actions deploy that stores no AWS keys. Built with plain CloudFormation.",
   "status": "draft",
   "revision": "0.1",
   "diagramVersion": "1",
@@ -66,7 +66,7 @@
         },
         {
           "component": "site-bucket",
-          "text": "CloudFront reads the file from the private bucket with a signed request. Only this distribution is allowed to read it."
+          "text": "CloudFront reads the file from the private bucket with a signed request. The bucket policy names only this distribution."
         }
       ]
     },
@@ -90,7 +90,7 @@
         },
         {
           "component": "site-bucket",
-          "text": "The workflow uploads the site files using the role's permissions: this bucket and a cache refresh, nothing else."
+          "text": "The workflow uploads the site files using the role's permissions. In the template the role's policy is limited to this bucket and a cache refresh (design choice, R-02)."
         }
       ]
     },
@@ -124,7 +124,7 @@
         },
         {
           "component": "deploy-role",
-          "text": "The deploy role is limited to one repository and branch and to this bucket."
+          "text": "In this design the deploy role is limited to one repository and branch and to this bucket (R-02, R-03)."
         }
       ]
     },
@@ -140,11 +140,11 @@
       "steps": [
         {
           "component": "cert",
-          "text": "CloudFront requires the certificate in us-east-1, so request it there. The distribution's domain must be covered by the certificate."
+          "text": "To use an ACM certificate with CloudFront, request it in us-east-1 (documented). The distribution's domain must be covered by the certificate."
         },
         {
           "component": "cdn",
-          "text": "If requests are not signed and the bucket is private, CloudFront cannot read the origin and viewers get the errors."
+          "text": "With the never-sign setting and a bucket that is not public, CloudFront cannot read the origin: S3 returns errors and CloudFront passes them on. This template maps 403 and 404 to a custom 404 page."
         },
         {
           "component": "deploy-role",

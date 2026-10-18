@@ -93,7 +93,7 @@ Push the `site/` folder to `main`. The workflow uploads the files and asks Cloud
 
 ## Clean up afterwards
 
-1. Empty the site bucket, then delete the site stack.
+1. Empty the site bucket completely, including every object version and delete marker (versioning is on, and a bucket that is not empty cannot be deleted), then delete the site stack.
 2. Delete the certificate stack in us-east-1.
 3. If you created a Route 53 hosted zone just for this, delete it too: a hosted zone costs money every month.
 4. Look at the billing page the next day to confirm nothing is still running.

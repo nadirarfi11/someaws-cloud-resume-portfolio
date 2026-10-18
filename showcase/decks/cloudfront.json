@@ -120,8 +120,8 @@
         "end": "  Distribution:",
         "text": "  CachePolicy:\n    Type: AWS::CloudFront::CachePolicy\n    Properties:\n      CachePolicyConfig:\n        Name: !Sub \"${ProjectName}-static\"\n        Comment: Cache static files, forward nothing to the origin\n        DefaultTTL: 3600\n        MinTTL: 0\n        MaxTTL: 86400\n        ParametersInCacheKeyAndForwardedToOrigin:\n          EnableAcceptEncodingGzip: true\n          EnableAcceptEncodingBrotli: true\n          CookiesConfig:\n            CookieBehavior: none\n          HeadersConfig:\n            HeaderBehavior: none\n          QueryStringsConfig:\n            QueryStringBehavior: none",
         "lines": [
-          112,
-          129
+          113,
+          130
         ],
         "lang": "yaml"
       },
@@ -170,15 +170,15 @@
         "file": "infrastructure/site.yaml",
         "start": "  # Security headers added to every response",
         "end": "  CachePolicy:",
-        "text": "  # Security headers added to every response, without code and without touching the origin.\n  SecurityHeadersPolicy:\n    Type: AWS::CloudFront::ResponseHeadersPolicy\n    Properties:\n      ResponseHeadersPolicyConfig:\n        Name: !Sub \"${ProjectName}-security-headers\"\n        Comment: HSTS, content type options, frame options and referrer policy\n        SecurityHeadersConfig:\n          StrictTransportSecurity:\n            AccessControlMaxAgeSec: 31536000\n            IncludeSubdomains: true\n            Preload: false\n            Override: true\n          ContentTypeOptions:\n            Override: true\n          FrameOptions:\n            FrameOption: DENY\n            Override: true\n          ReferrerPolicy:\n            ReferrerPolicy: strict-origin-when-cross-origin\n            Override: true",
+        "text": "  # Security headers added to every response, without code and without touching the origin.\n  SecurityHeadersPolicy:\n    Type: AWS::CloudFront::ResponseHeadersPolicy\n    Properties:\n      ResponseHeadersPolicyConfig:\n        Name: !Sub \"${ProjectName}-security-headers\"\n        Comment: HSTS, content type options, frame options and referrer policy\n        SecurityHeadersConfig:\n          StrictTransportSecurity:\n            AccessControlMaxAgeSec: 31536000\n            # includeSubdomains is off: turn it on only if every subdomain of this domain is served over HTTPS (review before use).\n            IncludeSubdomains: false\n            Preload: false\n            Override: true\n          ContentTypeOptions:\n            Override: true\n          FrameOptions:\n            FrameOption: DENY\n            Override: true\n          ReferrerPolicy:\n            ReferrerPolicy: strict-origin-when-cross-origin\n            Override: true",
         "lines": [
           90,
-          110
+          111
         ],
         "lang": "yaml"
       },
       "bullets": [
-        "HSTS for one year, content type options, frame options deny, and a strict referrer policy.",
+        "HSTS for one year, without includeSubdomains, plus content type options, frame options deny and a strict referrer policy.",
         "Override is on, so the policy wins over the origin."
       ],
       "notes": [

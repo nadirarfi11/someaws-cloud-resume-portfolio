@@ -59,7 +59,7 @@
       "problem": "Visitors need the files, but nobody should be able to read the bucket directly.",
       "choice": "Keep the S3 bucket private and let only the CloudFront distribution read it, using origin access control.",
       "alternative": "A public bucket website endpoint, or origin access identity (OAI).",
-      "tradeoff": "No S3 website features such as redirects, and CloudFront must serve the index file (default root object).",
+      "tradeoff": "A website endpoint cannot be used with OAC (C-05), and OAC does not support origin redirects by Lambda@Edge. Index files are served with CloudFront's default root object.",
       "change": "Needing S3 website redirects.",
       "claims": [
         "C-01",

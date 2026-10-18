@@ -12,7 +12,7 @@
   "how": [
     {
       "title": "Keep the bucket private",
-      "text": "The bucket is not public and not a website endpoint; S3 Object Ownership is Bucket owner enforced.",
+      "text": "The bucket is not public and not a website endpoint. S3 Object Ownership should be Bucket owner enforced, the default for new buckets (AWS allows Bucket owner preferred if you need ACLs).",
       "scene": "bucket/oac",
       "step": 0,
       "claims": [
@@ -40,7 +40,7 @@
     },
     {
       "title": "Everything else is refused",
-      "text": "If a request is not signed and the bucket is not public, S3 returns errors and CloudFront passes them to viewers.",
+      "text": "With the never-sign setting and a bucket that is not public, CloudFront cannot access the origin: S3 returns errors and CloudFront passes them to viewers.",
       "scene": "bucket/unsigned",
       "step": 0,
       "claims": [
@@ -63,8 +63,8 @@
   "failure": [
     {
       "symptom": "The page returns an error through CloudFront",
-      "cause": "Requests are not signed and the bucket is not public, so S3 returns errors that CloudFront passes on.",
-      "fix": "Use OAC with signing set to always, and a bucket policy that names the distribution (claims C-03, C-06)."
+      "cause": "The never-sign setting is used with a bucket that is not public, so CloudFront cannot read the origin and S3 returns errors that CloudFront passes on.",
+      "fix": "Use OAC with signing set to always, and a bucket policy that names the distribution (claims C-03, C-04, C-06)."
     },
     {
       "symptom": "A missing page returns 403 rather than 404",
@@ -83,7 +83,7 @@
     }
   ],
   "notUseWhen": [
-    "You need S3 website features such as redirects (decision AD-001 trade-off)."
+    "You need an S3 website endpoint (it cannot be used with OAC) or origin redirects with Lambda@Edge (OAC does not support them): the AD-001 trade-off."
   ],
   "alternatives": [
     "A public bucket website endpoint, or origin access identity (the alternatives in AD-001)."

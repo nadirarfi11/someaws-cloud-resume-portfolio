@@ -82,7 +82,7 @@
     "You need loops, abstractions or shared constructs: the decision log says to consider CDK then (AD-007)."
   ],
   "alternatives": [
-    "CDK (used on nadirarfi.com), Terraform (not chosen for this project)."
+    "CDK (which I use elsewhere), Terraform (not chosen for this project)."
   ],
   "inProject": [
     "cert",

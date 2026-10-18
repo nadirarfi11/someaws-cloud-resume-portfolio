@@ -48,7 +48,7 @@ Resources:
         BlockPublicPolicy: true
         IgnorePublicAcls: true
         RestrictPublicBuckets: true
-      # OAC requires Object Ownership "Bucket owner enforced".
+      # OAC: Object Ownership should be "Bucket owner enforced" (the default; AWS allows "Bucket owner preferred" if you need ACLs).
       OwnershipControls:
         Rules:
           - ObjectOwnership: BucketOwnerEnforced
@@ -97,7 +97,8 @@ Resources:
         SecurityHeadersConfig:
           StrictTransportSecurity:
             AccessControlMaxAgeSec: 31536000
-            IncludeSubdomains: true
+            # includeSubdomains is off: turn it on only if every subdomain of this domain is served over HTTPS (review before use).
+            IncludeSubdomains: false
             Preload: false
             Override: true
           ContentTypeOptions:
@@ -152,7 +153,8 @@ Resources:
           Compress: true
           CachePolicyId: !Ref CachePolicy
           ResponseHeadersPolicyId: !Ref SecurityHeadersPolicy
-        # What S3 returns for a missing key behind OAC (403 or 404) is UNVERIFIED: both map to the 404 page.
+        # For a missing key S3 returns 404 if the caller has s3:ListBucket and 403 if not (documented, GetObject API). CloudFront is
+        # granted only s3:GetObject here, so a missing key is expected to arrive as 403 (R-07, confirm in an Owner run). Both map to the 404 page.
         CustomErrorResponses:
           - ErrorCode: 403
             ResponseCode: 404
@@ -230,10 +232,10 @@ Resources:
                 Resource: !GetAtt SiteBucket.Arn
               - Sid: WriteSiteObjects
                 Effect: Allow
+                # s3:GetObject is not granted: an upload sync should need only list, put and delete (UNVERIFIED, confirm in an Owner run).
                 Action:
                   - s3:PutObject
                   - s3:DeleteObject
-                  - s3:GetObject
                 Resource: !Sub "${SiteBucket.Arn}/*"
               - Sid: RefreshCdnCache
                 Effect: Allow

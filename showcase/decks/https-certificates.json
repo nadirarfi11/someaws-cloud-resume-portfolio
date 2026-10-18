@@ -164,8 +164,8 @@
       "title": "Plain CloudFormation in two templates",
       "problem": "Create the whole stack in a way a reader can follow, with no extra tooling.",
       "choice": "Two CloudFormation templates: the certificate in us-east-1 and everything else.",
-      "alternative": "CDK (used on nadirarfi.com), or Terraform (not chosen for this project).",
-      "tradeoff": "Verbose YAML, and cross-Region values are passed as a parameter, not imported.",
+      "alternative": "CDK (which I use elsewhere), or Terraform (not chosen for this project).",
+      "tradeoff": "Verbose YAML, and a value that crosses Regions is passed as a parameter because Export and ImportValue work only within one Region (C-35).",
       "change": "Needing loops and abstractions; then CDK.",
       "claims": [
         "C-07",
@@ -202,7 +202,7 @@
         "file": "infrastructure/certificate.yaml",
         "start": "Outputs:",
         "end": "\u0000",
-        "text": "Outputs:\n  CertificateArn:\n    Description: Pass this ARN to the site stack (stacks in different Regions cannot import each other's exports).\n    Value: !Ref Certificate",
+        "text": "Outputs:\n  CertificateArn:\n    Description: Pass this ARN to the site stack as a parameter. Export and ImportValue work only within one Region (documented), so a value that crosses Regions is passed in.\n    Value: !Ref Certificate",
         "lines": [
           24,
           27

@@ -13,7 +13,7 @@ Status: DRAFT. Identity: Resume portfolio on AWS | ID resume-portfolio | v0.1.
 ## Non-functional requirements
 - NFR-SEC-01 No public bucket access; public access block on; no long-lived credentials.
 - NFR-SEC-02 CI role can only write to this bucket (and refresh the CDN), only from one repository and branch.
-- NFR-REL-01 Certificates renew without manual steps.
+- NFR-REL-01 Certificate renewals are managed by ACM (C-08); with DNS validation it renews while the certificate is in use and the validation record stays (C-29).
 - NFR-COST-01 Runs within a small personal budget; cost drivers documented, no numbers claimed until sourced.
 - NFR-OPS-01 Teardown steps documented; nothing is left running unintentionally.
 - NFR-MAINT-01 Templates pass cfn-lint; parameters documented.

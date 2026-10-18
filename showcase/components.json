@@ -36,7 +36,7 @@
     "name": "Response headers policy (CloudFront)",
     "kind": "Security",
     "concept": "A CloudFront response headers policy adds or removes HTTP response headers, including security headers such as Strict-Transport-Security, Content-Security-Policy and X-Frame-Options, without code or changes at the origin. It is attached to a cache behavior.",
-    "decision": "The template sets HSTS, content type options, frame options and a referrer policy. The exact values are a starting point: review them for your site before using them.",
+    "decision": "The template sets HSTS (without includeSubdomains), content type options, frame options and a referrer policy. The values are a starting point: review them for your site before using them.",
     "operational": "The policy applies to every response of the behavior it is attached to, so a header change is one template change.",
     "pillars": [
       "security"
@@ -57,8 +57,8 @@
     "name": "TLS certificate (AWS Certificate Manager, us-east-1)",
     "kind": "Security",
     "concept": "A public certificate from ACM lets the distribution serve the domain over HTTPS. To use an ACM certificate with CloudFront you must request it in US East (N. Virginia), us-east-1.",
-    "decision": "The certificate lives in its own stack in us-east-1, and its ARN is passed to the site stack as a parameter, because the site stack can be in any Region.",
-    "operational": "ACM manages renewals of ACM-provided certificates, so there is no renewal job to run. The domain you add to the distribution must be covered by the certificate's subject alternative names, exactly or by a wildcard at the same level.",
+    "decision": "The certificate lives in its own stack in us-east-1, where CloudFront needs it, and its ARN is passed to the site stack as a parameter: Export and ImportValue work only within one Region, so a value that crosses Regions is passed in (C-35).",
+    "operational": "ACM manages renewals of ACM-provided certificates (C-08); with DNS validation it renews while the certificate is in use and the validation record stays in place (C-29). The domain you add to the distribution must be covered by the certificate's subject alternative names, exactly or by a wildcard at the same level.",
     "pillars": [
       "security",
       "operational-excellence"
@@ -102,8 +102,8 @@
     "name": "Private site bucket (Amazon S3)",
     "kind": "Storage",
     "concept": "The bucket holds the site files. It is private: public access is blocked, and a bucket policy lets only the CloudFront service principal read objects, and only for this distribution.",
-    "decision": "A regular bucket, not an S3 website endpoint: OAC cannot be used with a website endpoint, and Object Ownership must be Bucket owner enforced. The distribution's default root object serves index.html.",
-    "operational": "Versioning is enabled in the template; how recovery behaves is not verified here. The deploy role writes to the bucket; nothing else does.",
+    "decision": "A regular bucket, not an S3 website endpoint: OAC cannot be used with a website endpoint. Object Ownership should be Bucket owner enforced (the default for new buckets; AWS allows Bucket owner preferred if you need ACLs). The distribution's default root object serves index.html.",
+    "operational": "Versioning is enabled in the template; how recovery behaves is not verified here. In this template only the deploy role is granted write access.",
     "pillars": [
       "security",
       "reliability"
@@ -123,7 +123,7 @@
     "id": "github-actions",
     "name": "GitHub Actions (CI)",
     "kind": "CI/CD",
-    "concept": "The workflow publishes the site. With OIDC it gets short-lived AWS credentials, so no AWS credentials are stored as long-lived GitHub secrets. The job needs the permission id-token: write.",
+    "concept": "The workflow publishes the site. With OIDC it authenticates with a short-lived access token (C-40), so no AWS credentials are stored as long-lived GitHub secrets. The job needs the permission id-token: write.",
     "decision": "OIDC instead of an IAM user with access keys. Trade-off: the trust policy has to match the token exactly or the deploy fails.",
     "operational": "Pushes to the allowed branch start the deploy. The workflow file is an example: action versions and the cache-refresh command must be verified before use.",
     "pillars": [
@@ -145,7 +145,7 @@
     "id": "deploy-role",
     "name": "Deploy role (AWS IAM)",
     "kind": "Identity",
-    "concept": "An IAM role that the workflow assumes through the account's GitHub OIDC provider. The trust policy checks the token's audience and its sub claim, which limits which GitHub actions can assume the role.",
+    "concept": "An IAM role that the workflow assumes through the account's GitHub OIDC provider. For the official action the audience is sts.amazonaws.com (C-38), and the trust policy must define at least one condition, such as the sub claim, so that untrusted repositories cannot request access tokens (C-39, C-12).",
     "decision": "The trust policy is scoped to one repository and one branch (recommendation), and the permissions are limited to writing this bucket and refreshing the CDN cache (recommendation).",
     "operational": "An account can hold only one OIDC provider per URL, so the template reuses an existing one when you pass its ARN. If the trust policy does not match the token, the workflow cannot assume the role and deploys fail.",
     "pillars": [

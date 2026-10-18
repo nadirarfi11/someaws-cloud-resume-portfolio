@@ -53,7 +53,7 @@
     }
   ],
   "notUseWhen": [
-    "You need S3 website features such as redirects."
+    "You need an S3 website endpoint, or origin redirects with Lambda@Edge, which OAC does not support."
   ],
   "alternatives": [
     "OAI (older), or a public website endpoint."

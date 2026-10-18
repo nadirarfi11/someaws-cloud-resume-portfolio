@@ -126,13 +126,13 @@
         "end": "      # Least privilege: write to this bucket",
         "text": "  # Trust: only this repository and branch can assume the role (the sub condition limits who may assume it).\n  DeployRole:\n    Type: AWS::IAM::Role\n    Properties:\n      RoleName: !Sub \"${ProjectName}-deploy\"\n      AssumeRolePolicyDocument:\n        Version: \"2012-10-17\"\n        Statement:\n          - Effect: Allow\n            Action: sts:AssumeRoleWithWebIdentity\n            Principal:\n              Federated: !If\n                - CreateOidcProvider\n                - !Ref GitHubOidcProvider\n                - !Ref ExistingGitHubOidcProviderArn\n            Condition:\n              StringEquals:\n                \"token.actions.githubusercontent.com:aud\": sts.amazonaws.com\n                \"token.actions.githubusercontent.com:sub\": !Sub \"repo:${GitHubRepository}:ref:refs/heads/${GitHubBranch}\"",
         "lines": [
-          202,
-          220
+          204,
+          222
         ],
         "lang": "yaml"
       },
       "bullets": [
-        "The audience must be sts.amazonaws.com.",
+        "The audience must be sts.amazonaws.com for the official action (C-38).",
         "The sub condition names one repository and one branch (C-12, R-03).",
         "If an existing provider ARN is given it is reused, otherwise one is created (C-13)."
       ],
@@ -173,17 +173,17 @@
         "file": "infrastructure/site.yaml",
         "start": "      # Least privilege: write to this bucket",
         "end": "Outputs:",
-        "text": "      # Least privilege: write to this bucket and refresh the CDN cache, nothing else.\n      Policies:\n        - PolicyName: deploy-site\n          PolicyDocument:\n            Version: \"2012-10-17\"\n            Statement:\n              - Sid: ListSiteBucket\n                Effect: Allow\n                Action: s3:ListBucket\n                Resource: !GetAtt SiteBucket.Arn\n              - Sid: WriteSiteObjects\n                Effect: Allow\n                Action:\n                  - s3:PutObject\n                  - s3:DeleteObject\n                  - s3:GetObject\n                Resource: !Sub \"${SiteBucket.Arn}/*\"\n              - Sid: RefreshCdnCache\n                Effect: Allow\n                Action: cloudfront:CreateInvalidation\n                Resource: !Sub \"arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Distribution}\"",
+        "text": "      # Least privilege: write to this bucket and refresh the CDN cache, nothing else.\n      Policies:\n        - PolicyName: deploy-site\n          PolicyDocument:\n            Version: \"2012-10-17\"\n            Statement:\n              - Sid: ListSiteBucket\n                Effect: Allow\n                Action: s3:ListBucket\n                Resource: !GetAtt SiteBucket.Arn\n              - Sid: WriteSiteObjects\n                Effect: Allow\n                # s3:GetObject is not granted: an upload sync should need only list, put and delete (UNVERIFIED, confirm in an Owner run).\n                Action:\n                  - s3:PutObject\n                  - s3:DeleteObject\n                Resource: !Sub \"${SiteBucket.Arn}/*\"\n              - Sid: RefreshCdnCache\n                Effect: Allow\n                Action: cloudfront:CreateInvalidation\n                Resource: !Sub \"arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Distribution}\"",
         "lines": [
-          221,
-          241
+          223,
+          243
         ],
         "lang": "yaml"
       },
       "bullets": [
-        "List the bucket, write its objects, refresh the cache: three statements.",
-        "No other service, bucket or distribution is named (R-02).",
-        "The invalidation action name is still to be verified."
+        "List the bucket, write its objects (put and delete only), refresh the cache: three statements.",
+        "No other service, bucket or distribution is named (R-02). Reading objects is not granted; to confirm in an Owner run.",
+        "The invalidation action name is still to be verified (UNVERIFIED)."
       ],
       "notes": [
         "Count the statements: three."

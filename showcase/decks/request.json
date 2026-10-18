@@ -116,8 +116,8 @@
         "end": "  # GitHub Actions deploys with short-lived",
         "text": "  # Alias records (not CNAME) so the root domain works; one for IPv4 and one for IPv6.\n  # Z2FDTNDATAQYW2 is the fixed hosted zone ID for CloudFront alias targets.\n  DnsRecordA:\n    Type: AWS::Route53::RecordSet\n    Properties:\n      HostedZoneId: !Ref HostedZoneId\n      Name: !Ref DomainName\n      Type: A\n      AliasTarget:\n        DNSName: !GetAtt Distribution.DomainName\n        HostedZoneId: Z2FDTNDATAQYW2\n        EvaluateTargetHealth: false\n\n  DnsRecordAAAA:\n    Type: AWS::Route53::RecordSet\n    Properties:\n      HostedZoneId: !Ref HostedZoneId\n      Name: !Ref DomainName\n      Type: AAAA\n      AliasTarget:\n        DNSName: !GetAtt Distribution.DomainName\n        HostedZoneId: Z2FDTNDATAQYW2\n        EvaluateTargetHealth: false",
         "lines": [
-          168,
-          190
+          170,
+          192
         ],
         "lang": "yaml"
       },

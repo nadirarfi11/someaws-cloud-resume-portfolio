@@ -1,7 +1,7 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Description: >-
   ACM certificate for the resume site's CloudFront alias. Deploy this stack in us-east-1:
-  CloudFront only accepts ACM certificates from that Region (docs: requirements for SSL/TLS certificates).
+  To use an ACM certificate with CloudFront, request it in us-east-1 (documented: requirements for SSL/TLS certificates).
 
 Parameters:
   DomainName:
@@ -23,5 +23,5 @@ Resources:
 
 Outputs:
   CertificateArn:
-    Description: Pass this ARN to the site stack (stacks in different Regions cannot import each other's exports).
+    Description: Pass this ARN to the site stack as a parameter. Export and ImportValue work only within one Region (documented), so a value that crosses Regions is passed in.
     Value: !Ref Certificate

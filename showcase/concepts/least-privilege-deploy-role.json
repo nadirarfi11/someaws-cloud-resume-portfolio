@@ -21,7 +21,7 @@
     },
     {
       "title": "Write the objects",
-      "text": "One statement allows put, delete and get on the objects of this bucket only.",
+      "text": "One statement allows put and delete on the objects of this bucket only. Reading objects is not granted: an upload sync should not need it (to confirm in an Owner run).",
       "scene": "system/security",
       "step": 1,
       "claims": [

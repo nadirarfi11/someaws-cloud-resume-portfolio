@@ -1,3 +1,4 @@
+# The branch in on.push.branches must match the site stack's GitHubBranch parameter, or the role's trust policy refuses the deploy.
 # Example workflow. Action versions and the invalidation call are UNVERIFIED: check them against the
 # current docs before use. Set the repository variables AWS_REGION, DEPLOY_ROLE_ARN, SITE_BUCKET, DISTRIBUTION_ID.
 name: Deploy site
