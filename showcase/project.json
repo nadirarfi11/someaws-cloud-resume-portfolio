@@ -151,5 +151,104 @@
         }
       ]
     }
-  ]
+  ],
+  "code": {
+    "repoName": "aws-resume-portfolio",
+    "files": [
+      {
+        "path": "infrastructure/certificate.yaml",
+        "what": "The TLS certificate (ACM). It has to be created in us-east-1 for CloudFront to use it."
+      },
+      {
+        "path": "infrastructure/site.yaml",
+        "what": "Everything else: the private bucket, CloudFront with signed access to it, the security headers, the DNS alias and the deploy role for GitHub Actions."
+      },
+      {
+        "path": "infrastructure/parameters.example.json",
+        "what": "The values you replace with your own: domain, hosted zone, bucket name, repository. All placeholders."
+      },
+      {
+        "path": ".github/workflows/deploy.yml",
+        "what": "The deploy workflow. It signs in to AWS with a short-lived token, uploads the site and clears the cache."
+      },
+      {
+        "path": "site/",
+        "what": "A placeholder page to deploy, so you can see the whole path work."
+      },
+      {
+        "path": "docs/requirements.md",
+        "what": "What the site must do and what it must not do."
+      },
+      {
+        "path": "docs/decisions.md",
+        "what": "Why each choice was made, and what was rejected."
+      }
+    ]
+  },
+  "guide": {
+    "intro": "A path from reading the code to a running site, and back to nothing. Every step below is written from the templates and has not been run against a real account yet.",
+    "steps": [
+      {
+        "title": "Get your own sandbox ready",
+        "text": "Use an AWS account you own and a small budget alert. Never use an employer's or a client's account. You also need a domain with a Route 53 hosted zone and an empty GitHub repository for your site."
+      },
+      {
+        "title": "Read the requirements and decisions",
+        "text": "Start with what the design promises and why. It takes ten minutes and makes the templates much easier to follow.",
+        "files": [
+          "docs/requirements.md",
+          "docs/decisions.md"
+        ]
+      },
+      {
+        "title": "Check the templates without touching AWS",
+        "text": "Lint both templates on your own machine with cfn-lint. This needs no account and costs nothing.",
+        "files": [
+          "infrastructure/certificate.yaml",
+          "infrastructure/site.yaml"
+        ]
+      },
+      {
+        "title": "Fill in your own values",
+        "text": "Copy the example parameters file and replace every placeholder: domain, hosted zone ID, bucket name and your GitHub repository.",
+        "files": [
+          "infrastructure/parameters.example.json"
+        ]
+      },
+      {
+        "title": "Create the certificate first",
+        "text": "Deploy the certificate template in us-east-1, whichever Region you use for the rest. CloudFront can only use certificates from there. Wait until it is issued, then keep its ARN.",
+        "files": [
+          "infrastructure/certificate.yaml"
+        ]
+      },
+      {
+        "title": "Create the site",
+        "text": "Deploy the site template with your parameters and the certificate ARN. It creates the bucket, the distribution, the headers, the DNS record and the deploy role. The role template needs IAM capabilities acknowledged.",
+        "files": [
+          "infrastructure/site.yaml"
+        ]
+      },
+      {
+        "title": "Tell GitHub where to deploy",
+        "text": "Set the four repository variables the workflow reads: AWS_REGION, DEPLOY_ROLE_ARN, SITE_BUCKET and DISTRIBUTION_ID. Check the action versions in the workflow against their current docs before you trust it.",
+        "files": [
+          ".github/workflows/deploy.yml"
+        ]
+      },
+      {
+        "title": "Push, then look",
+        "text": "Push the site folder to main. The workflow uploads the files and clears the CloudFront cache. Open your domain, then check that the bucket's own address refuses direct requests.",
+        "files": [
+          "site/"
+        ]
+      }
+    ],
+    "cleanup": [
+      "Empty the site bucket, then delete the site stack.",
+      "Delete the certificate stack in us-east-1.",
+      "Check the Route 53 hosted zone: a hosted zone itself costs money each month, so delete it too if you created it just for this.",
+      "Look at the billing page the next day to confirm nothing is still running."
+    ]
+  }
 }
