@@ -281,5 +281,37 @@
       "text": "A live estimate from AWS's public prices. Change the visits, page weight and cache hit ratio and watch which line dominates."
     }
   ],
-  "audience": "You have used a website but never built the hosting behind one. You do not need to know AWS."
+  "audience": "You have used a website but never built the hosting behind one. You do not need to know AWS.",
+  "videos": [
+    {
+      "id": "request",
+      "title": "From address to page",
+      "summary": "Follow one visitor from typing your address to seeing your page: DNS, CloudFront and the private bucket.",
+      "planned": true
+    },
+    {
+      "id": "cloudfront",
+      "title": "Inside CloudFront: hits and misses",
+      "summary": "The same request three ways: a hit in the nearest cache, a hit in the regional cache, and a miss that reaches the bucket.",
+      "planned": true
+    },
+    {
+      "id": "private-bucket",
+      "title": "Keeping the bucket private",
+      "summary": "Why only CloudFront may read your files, and what breaks when requests are not signed.",
+      "planned": true
+    },
+    {
+      "id": "deploy-permissions",
+      "title": "Deploying without keys, and who can do what",
+      "summary": "A deploy with a short-lived token, and the narrow permission each part gets.",
+      "planned": true
+    },
+    {
+      "id": "pillars-cost",
+      "title": "The pillars and the cost",
+      "summary": "The design seen through the six Well-Architected pillars, and a live cost estimate.",
+      "planned": true
+    }
+  ]
 }
