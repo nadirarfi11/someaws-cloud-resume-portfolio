@@ -27,7 +27,7 @@
         "You type an address and a page appears.",
         "Between the two, DNS decides where your request goes (C-19).",
         "A CDN answers from a nearby copy when it can (C-19).",
-        "Your bucket is only asked when nobody nearby has the page (C-19)."
+        "Your bucket is mostly asked only when no nearby cache has a fresh copy (C-19, C-27)."
       ],
       "notes": [
         "Ask the audience: how many steps do you think there are?",
@@ -45,7 +45,7 @@
       "bullets": [
         "Visitors reach it over HTTPS on your own domain (FR-01).",
         "DNS points at the distribution with alias records, IPv4 and IPv6 (FR-05).",
-        "The files stay private; only CloudFront can read them (FR-02)."
+        "Files stay in a private bucket that the bucket policy lets only your distribution read (requirement FR-02, checked by AC-02, awaiting an Owner run)."
       ],
       "notes": [
         "These come from the project's requirements. Each later video answers one of them."

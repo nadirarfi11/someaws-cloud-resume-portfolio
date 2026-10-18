@@ -3,7 +3,7 @@
   "title": "Response headers policy",
   "service": "Amazon CloudFront",
   "video": "cloudfront",
-  "tagline": "Security headers added to every response, by CloudFront, without code and without touching your files.",
+  "tagline": "Security headers added by CloudFront to the responses of the behavior the policy is attached to, without code and without touching your files.",
   "answer": "A CloudFront response headers policy adds or removes HTTP response headers, including security headers such as Strict-Transport-Security, Content-Security-Policy and X-Frame-Options, without code and without changing the origin.",
   "analogy": {
     "text": "A stamp the post office puts on every parcel on the way out, so you do not have to stamp each one at home.",
@@ -25,8 +25,8 @@
       ]
     },
     {
-      "title": "Every response carries them",
-      "text": "CloudFront adds the headers on the way back to the viewer; the files in the bucket do not change.",
+      "title": "The responses carry them",
+      "text": "CloudFront adds the headers to the responses of that behavior on the way back to the viewer; the files in the bucket do not change.",
       "claims": [
         "C-14"
       ]

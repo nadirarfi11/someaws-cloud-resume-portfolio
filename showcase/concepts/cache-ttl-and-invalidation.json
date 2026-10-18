@@ -50,13 +50,13 @@
     {
       "symptom": "Visitors still see an old page after a deploy",
       "cause": "The old copy has not expired.",
-      "fix": "Invalidate after the deploy; the example workflow does this (claim C-23)."
+      "fix": "Wait for it to expire, or invalidate it: an invalidation removes the object from edge and regional caches (claim C-23). For frequent updates AWS recommends file versioning first, which also costs less (claim C-45). The example workflow's invalidation command is still UNVERIFIED."
     }
   ],
   "misconceptions": [
     {
       "wrong": "A longer TTL is always better.",
-      "right": "A longer duration means files are more likely to be served from the edge cache and the origin has less load; a shorter one serves fresher content. AWS describes caching as a balance between performance and freshness (C-47, C-25)."
+      "right": "A longer duration means files are more likely to be served directly from the edge cache, and the origin has less load; a shorter one gives fresher content (C-60). AWS describes caching as a balance between performance and freshness (C-47)."
     }
   ],
   "notUseWhen": [
@@ -75,7 +75,8 @@
     "C-26",
     "C-27",
     "C-45",
-    "C-47"
+    "C-47",
+    "C-60"
   ],
   "sources": [
     {

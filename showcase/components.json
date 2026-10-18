@@ -124,7 +124,7 @@
     "name": "GitHub Actions (CI)",
     "kind": "CI/CD",
     "concept": "The workflow publishes the site. With OIDC it authenticates with a short-lived access token (C-40), so no AWS credentials are stored as long-lived GitHub secrets. The job needs the permission id-token: write.",
-    "decision": "OIDC instead of an IAM user with access keys. Trade-off: the trust policy has to match the token exactly or the deploy fails.",
+    "decision": "OIDC instead of an IAM user with access keys. Trade-off: the trust policy has to match the token or the deploy fails (inference).",
     "operational": "Pushes to the allowed branch start the deploy. The workflow file is an example: action versions and the cache-refresh command must be verified before use.",
     "pillars": [
       "security",

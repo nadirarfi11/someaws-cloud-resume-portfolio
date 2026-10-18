@@ -71,7 +71,7 @@
       "problem": "The workflow must deploy to AWS without a secret that could leak.",
       "choice": "Let the workflow assume a role through GitHub OIDC, with a trust policy scoped to one repository and one branch.",
       "alternative": "Long-lived IAM user keys stored as GitHub secrets.",
-      "tradeoff": "The trust policy must be exactly right, or deploys fail.",
+      "tradeoff": "The trust policy must match the token, or deploys fail (inference).",
       "change": "Moving to another CI system.",
       "claims": [
         "C-10",
@@ -114,7 +114,7 @@
       "concept": "oidc-trust-and-the-sub-condition",
       "part": "how",
       "notes": [
-        "Four steps from workflow permission to temporary credentials."
+        "Four steps from workflow permission to a short-lived token and temporary credentials."
       ],
       "conceptSlide": true
     },
@@ -125,7 +125,7 @@
       "code": {
         "file": "infrastructure/site.yaml",
         "start": "  # Trust: only this repository and branch can assume the role",
-        "end": "      # Least privilege: write to this bucket",
+        "end": "      # Least privilege",
         "text": "  # Trust: only this repository and branch can assume the role (the sub condition limits who may assume it).\n  DeployRole:\n    Type: AWS::IAM::Role\n    Properties:\n      RoleName: !Sub \"${ProjectName}-deploy\"\n      AssumeRolePolicyDocument:\n        Version: \"2012-10-17\"\n        Statement:\n          - Effect: Allow\n            Action: sts:AssumeRoleWithWebIdentity\n            Principal:\n              Federated: !If\n                - CreateOidcProvider\n                - !Ref GitHubOidcProvider\n                - !Ref ExistingGitHubOidcProviderArn\n            Condition:\n              StringEquals:\n                \"token.actions.githubusercontent.com:aud\": sts.amazonaws.com\n                \"token.actions.githubusercontent.com:sub\": !Sub \"repo:${GitHubRepository}:ref:refs/heads/${GitHubBranch}\"",
         "lines": [
           204,
@@ -173,9 +173,9 @@
       "title": "The role's permissions",
       "code": {
         "file": "infrastructure/site.yaml",
-        "start": "      # Least privilege: write to this bucket",
+        "start": "      # Least privilege",
         "end": "Outputs:",
-        "text": "      # Least privilege: write to this bucket and refresh the CDN cache, nothing else.\n      Policies:\n        - PolicyName: deploy-site\n          PolicyDocument:\n            Version: \"2012-10-17\"\n            Statement:\n              - Sid: ListSiteBucket\n                Effect: Allow\n                Action: s3:ListBucket\n                Resource: !GetAtt SiteBucket.Arn\n              - Sid: WriteSiteObjects\n                Effect: Allow\n                # s3:GetObject is not granted: an upload sync should need only list, put and delete (UNVERIFIED, confirm in an Owner run).\n                Action:\n                  - s3:PutObject\n                  - s3:DeleteObject\n                Resource: !Sub \"${SiteBucket.Arn}/*\"\n              - Sid: RefreshCdnCache\n                Effect: Allow\n                Action: cloudfront:CreateInvalidation\n                Resource: !Sub \"arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Distribution}\"",
+        "text": "      # Least privilege (R-02, untested): the policy names only this bucket and this distribution.\n      Policies:\n        - PolicyName: deploy-site\n          PolicyDocument:\n            Version: \"2012-10-17\"\n            Statement:\n              - Sid: ListSiteBucket\n                Effect: Allow\n                Action: s3:ListBucket\n                Resource: !GetAtt SiteBucket.Arn\n              - Sid: WriteSiteObjects\n                Effect: Allow\n                # s3:GetObject is not granted: an upload sync should need only list, put and delete (UNVERIFIED, confirm in an Owner run).\n                Action:\n                  - s3:PutObject\n                  - s3:DeleteObject\n                Resource: !Sub \"${SiteBucket.Arn}/*\"\n              - Sid: RefreshCdnCache\n                Effect: Allow\n                Action: cloudfront:CreateInvalidation\n                Resource: !Sub \"arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Distribution}\"",
         "lines": [
           223,
           243

@@ -40,7 +40,7 @@
       "title": "What this site must do",
       "kicker": "Requirements",
       "bullets": [
-        "Files live in a private bucket; only CloudFront can read them (FR-02).",
+        "Files live in a private bucket that the bucket policy lets only your distribution read (FR-02).",
         "No public bucket access, no long-lived credentials (NFR-SEC-01)."
       ],
       "notes": [
@@ -110,7 +110,7 @@
       "code": {
         "file": "infrastructure/site.yaml",
         "start": "  # Allow the CloudFront service principal",
-        "end": "  # Security headers added to every response",
+        "end": "  # Security headers added",
         "text": "  # Allow the CloudFront service principal to read objects, but only on behalf of THIS distribution.\n  SiteBucketPolicy:\n    Type: AWS::S3::BucketPolicy\n    Properties:\n      Bucket: !Ref SiteBucket\n      PolicyDocument:\n        Version: \"2012-10-17\"\n        Statement:\n          - Sid: AllowCloudFrontServicePrincipalReadOnly\n            Effect: Allow\n            Principal:\n              Service: cloudfront.amazonaws.com\n            Action: s3:GetObject\n            Resource: !Sub \"${SiteBucket.Arn}/*\"\n            Condition:\n              StringEquals:\n                \"AWS:SourceArn\": !Sub \"arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Distribution}\"\n\n  OriginAccessControl:\n    Type: AWS::CloudFront::OriginAccessControl\n    Properties:\n      OriginAccessControlConfig:\n        Name: !Sub \"${ProjectName}-oac\"\n        Description: Signs requests from CloudFront to the private site bucket\n        OriginAccessControlOriginType: s3\n        SigningBehavior: always\n        SigningProtocol: sigv4",
         "lines": [
           62,
@@ -199,7 +199,7 @@
         "CloudFront signs its requests; the bucket policy names the distribution (C-03).",
         "With the never-sign setting on a private bucket, CloudFront cannot read the origin (C-06)."
       ],
-      "teaser": "Next: HTTPS on your own domain, why the certificate must live in us-east-1, and two stacks in two Regions.",
+      "teaser": "Next: HTTPS on your own domain, the us-east-1 rule, and two stacks in two Regions.",
       "notes": [
         "Check question: what would happen if the bucket were a website endpoint?"
       ]

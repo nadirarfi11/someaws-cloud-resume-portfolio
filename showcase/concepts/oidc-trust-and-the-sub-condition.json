@@ -3,8 +3,8 @@
   "title": "OIDC trust and the sub condition",
   "service": "AWS IAM, GitHub Actions",
   "video": "deploy-and-cost",
-  "tagline": "GitHub proves who is asking, AWS hands back short-lived credentials, and a condition on the token can limit this to one repository and branch.",
-  "answer": "With GitHub OIDC, a workflow gets temporary AWS credentials without any long-lived key stored in GitHub. A condition on the token's sub claim in the role's trust policy limits which workflows may assume the role.",
+  "tagline": "GitHub issues a short-lived token, AWS checks it against the role's trust policy and issues temporary credentials (C-40, C-59), and a condition on the token can limit this to one repository and branch (R-03).",
+  "answer": "With GitHub OIDC, a workflow authenticates with a short-lived access token (C-40) and AWS issues temporary security credentials for the role (C-59), so no long-lived AWS key is stored in GitHub. A condition on the token's sub claim in the role's trust policy limits which workflows may assume the role (C-12).",
   "analogy": {
     "text": "A hotel front desk that gives a day key to anyone who shows a valid booking from the right travel agent, for the right room, and the key stops working tonight.",
     "limits": "The hotel checks a paper booking; here the check is a signed token whose claims the role's trust policy tests."
@@ -97,6 +97,7 @@
     "C-38",
     "C-39",
     "C-40",
+    "C-59",
     "R-03",
     "R-04"
   ],

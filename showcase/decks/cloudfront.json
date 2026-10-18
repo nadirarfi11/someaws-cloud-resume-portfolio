@@ -73,7 +73,7 @@
       "kind": "scene",
       "scene": "cloudfront",
       "notes": [
-        "Miss: the worst case. The answer is cached on the way back, so the next visitor is faster (C-21)."
+        "The answer is cached on the way back, so it can be answered from the cache next time (C-21)."
       ],
       "concept": true,
       "variant": "miss",
@@ -168,9 +168,9 @@
       "title": "The headers policy in the template",
       "code": {
         "file": "infrastructure/site.yaml",
-        "start": "  # Security headers added to every response",
+        "start": "  # Security headers added",
         "end": "  CachePolicy:",
-        "text": "  # Security headers added to every response, without code and without touching the origin.\n  SecurityHeadersPolicy:\n    Type: AWS::CloudFront::ResponseHeadersPolicy\n    Properties:\n      ResponseHeadersPolicyConfig:\n        Name: !Sub \"${ProjectName}-security-headers\"\n        Comment: HSTS, content type options, frame options and referrer policy\n        SecurityHeadersConfig:\n          StrictTransportSecurity:\n            AccessControlMaxAgeSec: 31536000\n            # includeSubdomains is off: turn it on only if every subdomain of this domain is served over HTTPS (review before use).\n            IncludeSubdomains: false\n            Preload: false\n            Override: true\n          ContentTypeOptions:\n            Override: true\n          FrameOptions:\n            FrameOption: DENY\n            Override: true\n          ReferrerPolicy:\n            ReferrerPolicy: strict-origin-when-cross-origin\n            Override: true",
+        "text": "  # Security headers added to the responses of the behavior this policy is attached to, without code and without touching the origin.\n  SecurityHeadersPolicy:\n    Type: AWS::CloudFront::ResponseHeadersPolicy\n    Properties:\n      ResponseHeadersPolicyConfig:\n        Name: !Sub \"${ProjectName}-security-headers\"\n        Comment: HSTS, content type options, frame options and referrer policy\n        SecurityHeadersConfig:\n          StrictTransportSecurity:\n            AccessControlMaxAgeSec: 31536000\n            # includeSubdomains is off: turn it on only if every subdomain of this domain is served over HTTPS (review before use).\n            IncludeSubdomains: false\n            Preload: false\n            Override: true\n          ContentTypeOptions:\n            Override: true\n          FrameOptions:\n            FrameOption: DENY\n            Override: true\n          ReferrerPolicy:\n            ReferrerPolicy: strict-origin-when-cross-origin\n            Override: true",
         "lines": [
           90,
           111
@@ -222,7 +222,7 @@
         "TTLs and invalidation decide how long a copy lives (C-25, C-26, C-23).",
         "A response headers policy adds security headers with no code (C-14)."
       ],
-      "teaser": "Next: why your files are not public, and what holds the one key.",
+      "teaser": "Next: why your files are not public, and what the bucket policy allows.",
       "notes": [
         "Check question: where does a miss end up, and what happens on the way back?"
       ]

@@ -11,7 +11,7 @@
       "title": "HTTPS for your domain: certificates and two stacks",
       "kicker": "Video 4 of 5 · Build a resume site on AWS",
       "bullets": [
-        "See how a certificate is issued and renewed, and why it has to live in us-east-1 even if nothing else does."
+        "See how a certificate is issued and renewed, and the rule that puts it in us-east-1 even if nothing else is."
       ],
       "notes": [
         "The padlock in the address bar. Where does it come from, and why does a us-east-1 certificate show up in a project that lives elsewhere?"
@@ -45,7 +45,7 @@
         "The whole stack comes from two CloudFormation templates (FR-06)."
       ],
       "notes": [
-        "Note how the third requirement is the reason for two templates."
+        "The us-east-1 rule (C-07, R-05) is why FR-06 asks for two templates."
       ],
       "claims": []
     },
@@ -253,7 +253,7 @@
       "kind": "recap",
       "title": "Recap",
       "bullets": [
-        "Certificates for CloudFront must be in us-east-1 (C-07).",
+        "An ACM certificate used with CloudFront must be requested or imported in us-east-1 (C-07).",
         "DNS validation: add the record once, ACM renews (C-29).",
         "Stacks in two Regions pass a value as a parameter, not an import (C-35)."
       ],

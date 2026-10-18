@@ -18,10 +18,10 @@
   "limits": [
     "Design and templates only: nothing has been deployed or tested live yet.",
     "The CloudFormation templates are linted offline with cfn-lint; real behaviour is untested.",
-    "No cost figures: pricing has not been sourced yet.",
     "The domain, zone, bucket name and account values are placeholders.",
     "The design has not been reviewed against the Well-Architected pillars yet.",
-    "The five decks are drafts: facts come from official AWS pages listed in each concept card, and an independent fact-check is still pending. Nothing has been deployed or tested live."
+    "The five decks are drafts: facts come from official AWS pages listed in each concept card, and an independent fact-check is still pending. Nothing has been deployed or tested live.",
+    "Costs are estimates from AWS list prices (retrieved 2026-10-17) with stated assumptions; no real bill exists."
   ],
   "views": [
     {
@@ -116,7 +116,7 @@
         },
         {
           "component": "headers-policy",
-          "text": "Security headers are added to every response without code."
+          "text": "Security headers are added to the responses of the behavior the policy is attached to, without code."
         },
         {
           "component": "cert",
@@ -201,7 +201,7 @@
     },
     {
       "title": "How to deploy without a stored key, and what each part may do",
-      "text": "GitHub proves which workflow is asking and AWS hands back a short-lived token, so no long-lived secret sits in the repository. In this design the deploy role is scoped to one repository and branch."
+      "text": "GitHub issues a short-lived token that AWS checks against the role's trust policy, so no long-lived secret sits in the repository. In this design the deploy role is scoped to one repository and branch."
     },
     {
       "title": "How the design lines up with the six Well-Architected pillars",
@@ -244,7 +244,7 @@
       "id": "cloudfront",
       "title": "Inside CloudFront: hits, misses and the edge",
       "summary": "Understand what happens when a page is already cached, half cached, or not cached at all.",
-      "minutes": 8,
+      "minutes": 9,
       "planned": true,
       "deck": "deck",
       "decisions": [
@@ -293,7 +293,7 @@
       "id": "https-certificates",
       "title": "HTTPS for your domain: certificates and two stacks",
       "summary": "See how a certificate is issued and renewed, and the rule that it has to be requested in us-east-1 even if nothing else is.",
-      "minutes": 8,
+      "minutes": 9,
       "planned": true,
       "deck": "deck",
       "decisions": [
@@ -319,7 +319,7 @@
       "id": "deploy-and-cost",
       "title": "Deploying without keys, and what it costs",
       "summary": "Ship a change without one stored secret, then see the cost and the six pillars for the whole design.",
-      "minutes": 8,
+      "minutes": 9,
       "planned": true,
       "deck": "deck",
       "decisions": [

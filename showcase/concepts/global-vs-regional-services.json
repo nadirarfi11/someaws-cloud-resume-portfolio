@@ -7,7 +7,7 @@
   "answer": "A few AWS services are called global: their control plane (where you create and change things) is hosted in one Region, while their data plane (what serves requests) is distributed globally. In the aws partition, the control planes of Route 53 public DNS, CloudFront and ACM for CloudFront are in us-east-1.",
   "analogy": {
     "text": "Think of a chain of shops. The head office (control plane) is in one city and decides the catalogue. The shops (data plane) are everywhere and serve customers without calling head office each time.",
-    "limits": "AWS says the point of the split is reliability; the analogy says nothing about how the planes are built."
+    "limits": "AWS says the split serves static stability; the analogy says nothing about how the planes are built."
   },
   "how": [
     {
@@ -63,7 +63,7 @@
     {
       "symptom": "You may be unable to create or change a global service's resources during an event in the Region hosting its control plane",
       "cause": "The control plane is in a single Region.",
-      "fix": "Do not depend on control plane actions in a recovery path; pre-provision, and rely on data plane operations (claim C-34)."
+      "fix": "Do not depend on control plane actions in a recovery path; rely on data plane operations instead (claim C-34)."
     }
   ],
   "misconceptions": [

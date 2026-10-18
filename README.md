@@ -7,8 +7,8 @@ A reference architecture for a personal resume site on AWS: a private S3 bucket 
 ## What you will have at the end
 
 - Your resume site served over HTTPS on your own domain.
-- Files in a **private** bucket that only your CloudFront distribution can read.
-- Security headers on every response, with no code.
+- Files in a **private** bucket: public access is blocked and the bucket policy lets your CloudFront distribution read them.
+- Security headers on the responses of your distribution, with no code.
 - A GitHub Actions workflow that deploys with a short-lived token and **no stored AWS key**.
 - The whole thing created from two CloudFormation templates, and removed again with a clean-up.
 
@@ -38,7 +38,7 @@ All values in this repository (domain, zone ID, bucket name, account ID, reposit
 
 ### 1. Read the requirements and decisions
 
-Start with `docs/requirements.md` and `docs/decisions.md`. They take about ten minutes and make the templates much easier to follow.
+Start with `docs/requirements.md` and `docs/decisions.md`. It is a short read and makes the templates much easier to follow.
 
 ### 2. Check the templates without touching AWS
 
@@ -93,7 +93,7 @@ Push the `site/` folder to `main`. The workflow uploads the files and asks Cloud
 
 ## Clean up afterwards
 
-1. Empty the site bucket completely, including every object version and delete marker (versioning is on, and a bucket that is not empty cannot be deleted), then delete the site stack.
+1. Empty the site bucket completely, including every object version and delete marker (versioning is on; emptying the bucket first is this project's own reasoning, not a sourced rule), then delete the site stack.
 2. Delete the certificate stack in us-east-1.
 3. If you created a Route 53 hosted zone just for this, delete it too: Route 53 lists a monthly price per hosted zone ($0.50 for each of the first 25 hosted zones).
 4. Look at the billing page the next day to confirm nothing is still running.

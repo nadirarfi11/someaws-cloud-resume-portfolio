@@ -38,7 +38,7 @@ Conditions:
   CreateOidcProvider: !Equals [!Ref ExistingGitHubOidcProviderArn, ""]
 
 Resources:
-  # Private bucket: nothing is public; only this distribution may read it (see the bucket policy).
+  # Private bucket: public access is blocked; the bucket policy lets this distribution read it.
   SiteBucket:
     Type: AWS::S3::Bucket
     Properties:
@@ -87,7 +87,7 @@ Resources:
         SigningBehavior: always
         SigningProtocol: sigv4
 
-  # Security headers added to every response, without code and without touching the origin.
+  # Security headers added to the responses of the behavior this policy is attached to, without code and without touching the origin.
   SecurityHeadersPolicy:
     Type: AWS::CloudFront::ResponseHeadersPolicy
     Properties:
@@ -220,7 +220,7 @@ Resources:
               StringEquals:
                 "token.actions.githubusercontent.com:aud": sts.amazonaws.com
                 "token.actions.githubusercontent.com:sub": !Sub "repo:${GitHubRepository}:ref:refs/heads/${GitHubBranch}"
-      # Least privilege: write to this bucket and refresh the CDN cache, nothing else.
+      # Least privilege (R-02, untested): the policy names only this bucket and this distribution.
       Policies:
         - PolicyName: deploy-site
           PolicyDocument:

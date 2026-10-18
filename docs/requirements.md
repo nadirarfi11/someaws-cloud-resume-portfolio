@@ -5,7 +5,7 @@ Status: DRAFT. Identity: Resume portfolio on AWS | ID resume-portfolio | v0.1.
 ## Functional requirements
 - FR-01 Visitors reach the site over HTTPS on the Owner's domain.
 - FR-02 Site files live in a private S3 bucket; only CloudFront can read them.
-- FR-03 Every response carries security headers (HSTS, content-type options, frame options, referrer policy).
+- FR-03 Responses served through the distribution carry security headers (HSTS, content-type options, frame options, referrer policy).
 - FR-04 The site is published by a CI workflow without stored AWS keys.
 - FR-05 DNS for the domain points at the distribution with alias records (IPv4 and IPv6).
 - FR-06 The whole stack is created from two CloudFormation templates with parameters for domain, zone, certificate, bucket name and repository.

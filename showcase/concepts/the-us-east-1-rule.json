@@ -6,13 +6,13 @@
   "tagline": "To use an ACM certificate with CloudFront, request it in us-east-1, even if the rest of your site is elsewhere.",
   "answer": "To use an ACM certificate with CloudFront between viewers and CloudFront, request or import it in US East (N. Virginia), us-east-1.",
   "analogy": {
-    "text": "A passport office that only issues one kind of stamp in one city. Your home can be anywhere, but that stamp is only ever applied there.",
-    "limits": "The reason is a design choice of the services; the documentation states the rule, not the reason."
+    "text": "A passport office that issues one kind of stamp in one city. Your home can be anywhere, but that stamp is issued there.",
+    "limits": "AWS does not say why: the documentation states the rule only."
   },
   "how": [
     {
       "title": "Pick the Region by the service",
-      "text": "The certificate for CloudFront must be in us-east-1, whichever Region holds your bucket.",
+      "text": "An ACM certificate used with CloudFront must be in us-east-1, whichever Region holds your bucket.",
       "scene": "two-regions",
       "step": 0,
       "claims": [
@@ -40,7 +40,7 @@
   ],
   "limits": [
     {
-      "text": "The certificate must be requested or imported in us-east-1 to be used with CloudFront.",
+      "text": "An ACM certificate used with CloudFront must be requested or imported in us-east-1.",
       "source": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html",
       "claim": "C-07"
     },
@@ -65,7 +65,7 @@
   "misconceptions": [
     {
       "wrong": "The certificate should be in the same Region as my bucket.",
-      "right": "For CloudFront it must be in us-east-1 (C-07)."
+      "right": "For an ACM certificate used with CloudFront it must be requested or imported in us-east-1 (C-07)."
     }
   ],
   "notUseWhen": [

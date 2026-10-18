@@ -7,7 +7,7 @@
   "answer": "With DNS validation, ACM gives you a CNAME record that proves you control the domain. You add it once, and ACM renews the certificate automatically as long as the certificate is in use and the record stays in place.",
   "analogy": {
     "text": "Putting a sticker on your front door that only the real owner could put there. The sticker stays, so the authority can check again at each renewal without asking.",
-    "limits": "If the sticker comes off (the record is deleted), the yearly check stops working."
+    "limits": "If the sticker comes off (the record is deleted), the renewal check stops working (C-31)."
   },
   "how": [
     {

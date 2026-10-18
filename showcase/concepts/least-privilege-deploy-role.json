@@ -71,7 +71,7 @@
     "Not applicable: it is a habit, not a service."
   ],
   "alternatives": [
-    "A broad deploy role, which is easier to write and much more costly if misused."
+    "A broad deploy role, which is easier to write and gives a misused run more access (reasoning, not a measurement)."
   ],
   "inProject": [
     "deploy-role",
