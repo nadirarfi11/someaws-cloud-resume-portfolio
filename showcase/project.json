@@ -20,7 +20,8 @@
     "The CloudFormation templates are linted offline with cfn-lint; real behaviour is untested.",
     "No cost figures: pricing has not been sourced yet.",
     "The domain, zone, bucket name and account values are placeholders.",
-    "The design has not been reviewed against the Well-Architected pillars yet."
+    "The design has not been reviewed against the Well-Architected pillars yet.",
+    "The five-video plan and its concept lists are proposals until the Owner approves them (gate G2). The decks shown are preview walkthroughs of the scenes, not the finished decks."
   ],
   "views": [
     {
@@ -286,32 +287,80 @@
     {
       "id": "request",
       "title": "From address to page",
-      "summary": "Follow one visitor from typing your address to seeing your page: DNS, CloudFront and the private bucket.",
-      "planned": true
+      "summary": "Follow one visitor from typing your address to seeing your page, and learn what DNS and \"global\" services really do.",
+      "minutes": 8,
+      "planned": true,
+      "deck": "preview",
+      "concepts": [
+        "Alias record vs CNAME",
+        "Global vs Regional services"
+      ],
+      "decisions": [
+        "Route 53 alias record to CloudFront"
+      ]
     },
     {
       "id": "cloudfront",
-      "title": "Inside CloudFront: hits and misses",
-      "summary": "The same request three ways: a hit in the nearest cache, a hit in the regional cache, and a miss that reaches the bucket.",
-      "planned": true
+      "title": "Inside CloudFront: hits, misses and the edge",
+      "summary": "Understand what happens when a page is already cached, half cached, or not cached at all.",
+      "minutes": 8,
+      "planned": true,
+      "deck": "preview",
+      "concepts": [
+        "CDN cache hit and miss",
+        "Response headers policy"
+      ],
+      "decisions": [
+        "Security headers from a response headers policy"
+      ]
     },
     {
       "id": "private-bucket",
-      "title": "Keeping the bucket private",
-      "summary": "Why only CloudFront may read your files, and what breaks when requests are not signed.",
-      "planned": true
+      "title": "One door into a private bucket",
+      "summary": "Learn why your files are not public, who holds the one key, and what breaks without it.",
+      "minutes": 8,
+      "planned": true,
+      "deck": "preview",
+      "concepts": [
+        "Origin access control",
+        "OAC vs OAI and website endpoints"
+      ],
+      "decisions": [
+        "Private bucket read only through CloudFront"
+      ]
     },
     {
-      "id": "deploy-permissions",
-      "title": "Deploying without keys, and who can do what",
-      "summary": "A deploy with a short-lived token, and the narrow permission each part gets.",
-      "planned": true
+      "id": "https-certificates",
+      "title": "HTTPS for your domain: certificates and two stacks",
+      "summary": "See how a certificate is issued and renewed, and why it has to live in us-east-1 even if nothing else does.",
+      "minutes": 8,
+      "planned": true,
+      "deck": null,
+      "concepts": [
+        "ACM DNS validation and renewal",
+        "The us-east-1 rule",
+        "CloudFormation stacks and cross-Region values"
+      ],
+      "decisions": [
+        "ACM certificate in us-east-1 with DNS validation",
+        "Plain CloudFormation in two templates"
+      ]
     },
     {
-      "id": "pillars-cost",
-      "title": "The pillars and the cost",
-      "summary": "The design seen through the six Well-Architected pillars, and a live cost estimate.",
-      "planned": true
+      "id": "deploy-and-cost",
+      "title": "Deploying without keys, and what it costs",
+      "summary": "Ship a change without one stored secret, then see the cost and the six pillars for the whole design.",
+      "minutes": 8,
+      "planned": true,
+      "deck": "preview",
+      "concepts": [
+        "OIDC trust and the sub condition",
+        "Least-privilege deploy role"
+      ],
+      "decisions": [
+        "GitHub Actions OIDC scoped to one repository and branch",
+        "Reuse an existing OIDC provider"
+      ]
     }
   ]
 }
