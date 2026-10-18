@@ -1,0 +1,102 @@
+{
+  "id": "global-vs-regional-services",
+  "title": "Global and Regional services: control plane and data plane",
+  "service": "Route 53, CloudFront, ACM, IAM",
+  "video": "request",
+  "tagline": "Some services are not in your Region: their settings live in one Region, while the traffic they handle is served worldwide.",
+  "answer": "A few AWS services are called global: their control plane (where you create and change things) is hosted in one Region, while their data plane (what serves requests) is distributed globally. In the aws partition, the control planes of Route 53 public DNS, CloudFront and ACM for CloudFront are in us-east-1.",
+  "analogy": {
+    "text": "Think of a chain of shops. The head office (control plane) is in one city and decides the catalogue. The shops (data plane) are everywhere and serve customers without calling head office each time.",
+    "limits": "AWS says the point of the split is reliability; the analogy says nothing about how the planes are built."
+  },
+  "how": [
+    {
+      "title": "Two planes",
+      "text": "AWS services separate a control plane, which handles creating and changing resources, from a data plane, which serves traffic.",
+      "scene": "global-vs-regional",
+      "step": 0,
+      "claims": [
+        "C-32"
+      ]
+    },
+    {
+      "title": "Global services keep one control plane",
+      "text": "For global services the control plane is hosted in a single Region and the data plane is globally distributed.",
+      "scene": "global-vs-regional",
+      "step": 1,
+      "claims": [
+        "C-32"
+      ]
+    },
+    {
+      "title": "Where they live for this project",
+      "text": "Route 53 public DNS, CloudFront and ACM for CloudFront have control planes in us-east-1. IAM's control plane is in us-east-1 with an isolated data plane in each Region.",
+      "scene": "global-vs-regional",
+      "step": 2,
+      "claims": [
+        "C-33"
+      ]
+    },
+    {
+      "title": "Why it matters",
+      "text": "AWS recommends not relying on those control planes in a recovery path and relying on their data plane instead.",
+      "scene": "global-vs-regional",
+      "step": 3,
+      "claims": [
+        "C-34"
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "text": "The control plane of each of these global services is hosted in a single Region.",
+      "source": "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/global-services.html",
+      "claim": "C-32"
+    },
+    {
+      "text": "The list of control plane locations is for the aws partition.",
+      "source": "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/global-services.html",
+      "claim": "C-33"
+    }
+  ],
+  "failure": [
+    {
+      "symptom": "You cannot create or change a global service's resources during an event in the Region hosting its control plane",
+      "cause": "The control plane is in a single Region.",
+      "fix": "Do not depend on control plane actions in a recovery path; pre-provision, and rely on data plane operations (claim C-34)."
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong": "Global means it runs the same way everywhere, including its settings.",
+      "right": "The data plane is distributed globally, but the control plane is hosted in one Region (C-32)."
+    },
+    {
+      "wrong": "My site is in eu-west-1, so nothing of mine depends on us-east-1.",
+      "right": "CloudFront, Route 53 public DNS and ACM for CloudFront have their control planes in us-east-1 (C-33), which is why the certificate stack lives there."
+    }
+  ],
+  "notUseWhen": [
+    "Not applicable: this is a way of reading AWS services, not a service to choose."
+  ],
+  "alternatives": [],
+  "inProject": [
+    "dns",
+    "cdn",
+    "cert",
+    "deploy-role"
+  ],
+  "claims": [
+    "C-32",
+    "C-33",
+    "C-34"
+  ],
+  "sources": [
+    {
+      "label": "AWS fault isolation boundaries: global services",
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/global-services.html"
+    }
+  ],
+  "version": "0.1",
+  "status": "draft, independent fact-check pending"
+}

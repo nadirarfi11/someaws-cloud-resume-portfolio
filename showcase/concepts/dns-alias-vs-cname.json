@@ -1,0 +1,114 @@
+{
+  "id": "dns-alias-vs-cname",
+  "title": "Alias record vs CNAME",
+  "service": "Amazon Route 53",
+  "video": "request",
+  "tagline": "An alias record points your domain straight at AWS, even the bare domain a CNAME cannot.",
+  "answer": "Use a Route 53 alias record to point your domain at a CloudFront distribution. Unlike a CNAME it works for the root domain, and Route 53 does not charge for alias queries to CloudFront distributions.",
+  "analogy": {
+    "text": "A CNAME is a forwarding note: \"for this name, go and ask that other name\". An alias is a shortcut Route 53 follows for you, so the visitor gets the answer as if it lived at your own name.",
+    "limits": "An analogy only: the exact behaviour is in the steps and sources below."
+  },
+  "how": [
+    {
+      "title": "The visitor asks DNS",
+      "text": "A visitor's browser asks DNS where your domain lives; DNS routes the request to the CloudFront location that can best serve it.",
+      "scene": "system/request",
+      "step": 0,
+      "claims": [
+        "C-19"
+      ]
+    },
+    {
+      "title": "An alias record answers",
+      "text": "In your public hosted zone, an alias record on your domain points at the CloudFront distribution. With IPv6 enabled you create both an A and an AAAA alias.",
+      "scene": "alias-vs-cname",
+      "step": 0,
+      "claims": [
+        "C-15",
+        "C-16"
+      ]
+    },
+    {
+      "title": "The target is fixed for CloudFront",
+      "text": "The alias target's hosted zone ID for a CloudFront distribution is Z2FDTNDATAQYW2, and the alias can only be created in a public hosted zone.",
+      "scene": "alias-vs-cname",
+      "step": 1,
+      "claims": [
+        "C-17"
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "text": "Route 53 can route traffic to a CloudFront distribution only for public hosted zones.",
+      "source": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-to-cloudfront-distribution.html",
+      "claim": "C-16"
+    },
+    {
+      "text": "Alias records to CloudFront cannot be created in a private zone.",
+      "source": "https://docs.aws.amazon.com/Route53/latest/APIReference/API_AliasTarget.html",
+      "claim": "C-17"
+    },
+    {
+      "text": "EvaluateTargetHealth cannot be set to true when the alias target is a CloudFront distribution.",
+      "source": "https://docs.aws.amazon.com/Route53/latest/APIReference/API_AliasTarget.html",
+      "claim": "C-18"
+    }
+  ],
+  "failure": [
+    {
+      "symptom": "The alias record cannot be created",
+      "cause": "The hosted zone is private; alias records to CloudFront cannot be created in a private zone.",
+      "fix": "Use a public hosted zone (claim C-17)."
+    },
+    {
+      "symptom": "The record is rejected when EvaluateTargetHealth is true",
+      "cause": "EvaluateTargetHealth cannot be true for a CloudFront target.",
+      "fix": "Set it to false, as the template does (claim C-18)."
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong": "A CNAME is fine for my bare domain.",
+      "right": "A CNAME does not work for the root domain; an alias record does (C-15)."
+    },
+    {
+      "wrong": "Alias queries to CloudFront cost extra.",
+      "right": "Route 53 does not charge for alias queries to CloudFront distributions (C-15)."
+    }
+  ],
+  "notUseWhen": [
+    "The domain is not in a public Route 53 hosted zone (decision AD-006 trade-off)."
+  ],
+  "alternatives": [
+    "A CNAME record at a subdomain (the alternative rejected in AD-006)."
+  ],
+  "inProject": [
+    "dns",
+    "cdn"
+  ],
+  "claims": [
+    "C-15",
+    "C-16",
+    "C-17",
+    "C-18",
+    "C-19"
+  ],
+  "sources": [
+    {
+      "label": "Route 53: routing traffic to a CloudFront distribution",
+      "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-to-cloudfront-distribution.html"
+    },
+    {
+      "label": "Route 53 API: AliasTarget",
+      "url": "https://docs.aws.amazon.com/Route53/latest/APIReference/API_AliasTarget.html"
+    },
+    {
+      "label": "How CloudFront delivers content",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html"
+    }
+  ],
+  "version": "0.1",
+  "status": "draft, independent fact-check pending"
+}

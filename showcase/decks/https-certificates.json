@@ -1,0 +1,266 @@
+{
+  "id": "https-certificates",
+  "title": "HTTPS for your domain: certificates and two stacks",
+  "playlist": "Build a resume site on AWS",
+  "episode": 4,
+  "minutes": 9,
+  "slides": [
+    {
+      "id": "s01-title",
+      "kind": "title",
+      "title": "HTTPS for your domain: certificates and two stacks",
+      "kicker": "Video 4 of 5 · Build a resume site on AWS",
+      "bullets": [
+        "See how a certificate is issued and renewed, and why it has to live in us-east-1 even if nothing else does."
+      ],
+      "notes": [
+        "The padlock in the address bar. Where does it come from, and why does a us-east-1 certificate show up in a project that lives elsewhere?"
+      ]
+    },
+    {
+      "id": "s02-text",
+      "kind": "text",
+      "title": "The question",
+      "kicker": "The problem",
+      "bullets": [
+        "HTTPS on your own domain needs a certificate.",
+        "The certificate must renew without anyone remembering (NFR-REL-01).",
+        "And CloudFront has a rule about where it lives (C-07)."
+      ],
+      "notes": [
+        "Promise: by the end they know the rule and the reason it shapes the whole project."
+      ],
+      "claims": [
+        "C-07"
+      ]
+    },
+    {
+      "id": "s03-text",
+      "kind": "text",
+      "title": "What this site must do",
+      "kicker": "Requirements",
+      "bullets": [
+        "Visitors reach the site over HTTPS on your domain (FR-01).",
+        "Certificates renew without manual steps (NFR-REL-01).",
+        "The whole stack comes from two CloudFormation templates (FR-06)."
+      ],
+      "notes": [
+        "Note how the third requirement is the reason for two templates."
+      ],
+      "claims": []
+    },
+    {
+      "id": "s04-ad-002",
+      "kind": "decision",
+      "decision": "AD-002",
+      "notes": [
+        "Decision one: ACM, in us-east-1, with DNS validation."
+      ],
+      "title": "An ACM certificate in us-east-1 with DNS validation",
+      "problem": "The site needs HTTPS on your own domain, and the certificate must renew without anyone remembering.",
+      "choice": "Request a public ACM certificate in us-east-1 and validate it with DNS.",
+      "alternative": "Import a third-party certificate.",
+      "tradeoff": "It needs its own template in us-east-1, apart from the rest.",
+      "change": "Needing a certificate that is not from ACM.",
+      "claims": [
+        "C-07",
+        "C-08",
+        "C-29"
+      ]
+    },
+    {
+      "id": "s05-acm-dns-validation-and-renewal-answer",
+      "kind": "concept",
+      "concept": "acm-dns-validation-and-renewal",
+      "part": "answer",
+      "notes": [
+        "The sticker on the front door. You add the record once."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s06-acm-dns-validation-and-renewal-how",
+      "kind": "concept",
+      "concept": "acm-dns-validation-and-renewal",
+      "part": "how",
+      "notes": [
+        "Four steps. Say the two numbers: 30 minutes and 72 hours (C-30)."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s07-code",
+      "kind": "code",
+      "title": "The certificate template",
+      "code": {
+        "file": "infrastructure/certificate.yaml",
+        "start": "Resources:",
+        "end": "Outputs:",
+        "text": "Resources:\n  Certificate:\n    Type: AWS::CertificateManager::Certificate\n    Properties:\n      DomainName: !Ref DomainName\n      ValidationMethod: DNS\n      DomainValidationOptions:\n        - DomainName: !Ref DomainName\n          HostedZoneId: !Ref HostedZoneId",
+        "lines": [
+          14,
+          22
+        ],
+        "lang": "yaml"
+      },
+      "bullets": [
+        "ValidationMethod is DNS, and the hosted zone is given, so the validation record goes into Route 53.",
+        "The whole resource is a handful of lines."
+      ],
+      "notes": [
+        "This is a complete template for the one thing that must be in us-east-1."
+      ],
+      "claims": [
+        "C-29"
+      ]
+    },
+    {
+      "id": "s08-acm-dns-validation-and-renewal-traps",
+      "kind": "concept",
+      "concept": "acm-dns-validation-and-renewal",
+      "part": "traps",
+      "notes": [
+        "Validation timeout, renewal stops, and two myths."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s09-the-us-east-1-rule-answer",
+      "kind": "concept",
+      "concept": "the-us-east-1-rule",
+      "part": "answer",
+      "notes": [
+        "The one-sentence rule. Then the reason it is odd: your bucket can be anywhere."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s10-the-us-east-1-rule-how",
+      "kind": "concept",
+      "concept": "the-us-east-1-rule",
+      "part": "how",
+      "notes": [
+        "Link back to video 1: this is the global-services pattern, applied to your project (C-33)."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s11-the-us-east-1-rule-traps",
+      "kind": "concept",
+      "concept": "the-us-east-1-rule",
+      "part": "traps",
+      "notes": [
+        "Two failures and a myth."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s12-ad-007",
+      "kind": "decision",
+      "decision": "AD-007",
+      "notes": [
+        "Decision two: why plain CloudFormation, in two templates."
+      ],
+      "title": "Plain CloudFormation in two templates",
+      "problem": "Create the whole stack in a way a reader can follow, with no extra tooling.",
+      "choice": "Two CloudFormation templates: the certificate in us-east-1 and everything else.",
+      "alternative": "CDK (used on nadirarfi.com), or Terraform (not chosen for this project).",
+      "tradeoff": "Verbose YAML, and cross-Region values are passed as a parameter, not imported.",
+      "change": "Needing loops and abstractions; then CDK.",
+      "claims": [
+        "C-07",
+        "C-35",
+        "R-05",
+        "R-08"
+      ]
+    },
+    {
+      "id": "s13-cloudformation-stacks-and-cross-region-values-answer",
+      "kind": "concept",
+      "concept": "cloudformation-stacks-and-cross-region-values",
+      "part": "answer",
+      "notes": [
+        "Two notebooks in two offices. Someone has to copy the note across."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s14-cloudformation-stacks-and-cross-region-values-how",
+      "kind": "concept",
+      "concept": "cloudformation-stacks-and-cross-region-values",
+      "part": "how",
+      "notes": [
+        "Four steps. The key one: exports stay in their Region (C-35)."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s15-code",
+      "kind": "code",
+      "title": "The output that crosses the gap",
+      "code": {
+        "file": "infrastructure/certificate.yaml",
+        "start": "Outputs:",
+        "end": "\u0000",
+        "text": "Outputs:\n  CertificateArn:\n    Description: Pass this ARN to the site stack (stacks in different Regions cannot import each other's exports).\n    Value: !Ref Certificate",
+        "lines": [
+          24,
+          27
+        ],
+        "lang": "yaml"
+      },
+      "bullets": [
+        "The output is just the certificate's ARN.",
+        "The comment in the template says why: stacks in different Regions cannot import each other's exports (C-35)."
+      ],
+      "notes": [
+        "You pass this value to the site stack as a parameter."
+      ],
+      "claims": [
+        "C-35",
+        "R-08"
+      ]
+    },
+    {
+      "id": "s16-cloudformation-stacks-and-cross-region-values-traps",
+      "kind": "concept",
+      "concept": "cloudformation-stacks-and-cross-region-values",
+      "part": "traps",
+      "notes": [
+        "A failure mode and a myth. Mention the alternative: Fn::GetStackOutput."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s17-text",
+      "kind": "text",
+      "title": "Limits and what is not tested",
+      "kicker": "Limits",
+      "bullets": [
+        "Certificate issuance and renewal are documented behaviour; nothing here has run in a real account yet.",
+        "The hosted zone must already exist and be public (C-16).",
+        "Domain and zone IDs in public material are placeholders."
+      ],
+      "notes": [
+        "Honest limits slide."
+      ],
+      "claims": [
+        "C-16"
+      ]
+    },
+    {
+      "id": "s18-recap",
+      "kind": "recap",
+      "title": "Recap",
+      "bullets": [
+        "Certificates for CloudFront must be in us-east-1 (C-07).",
+        "DNS validation: add the record once, ACM renews (C-29).",
+        "Stacks in two Regions pass a value as a parameter, not an import (C-35)."
+      ],
+      "teaser": "Next: how a change gets to the site with no stored AWS key, and what the whole design costs.",
+      "notes": [
+        "Check question: why can't the site stack import the certificate's ARN?"
+      ]
+    }
+  ]
+}

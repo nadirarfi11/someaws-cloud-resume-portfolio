@@ -1,0 +1,270 @@
+{
+  "id": "deploy-and-cost",
+  "title": "Deploying without keys, and what it costs",
+  "playlist": "Build a resume site on AWS",
+  "episode": 5,
+  "minutes": 9,
+  "slides": [
+    {
+      "id": "s01-title",
+      "kind": "title",
+      "title": "Deploying without keys, and what it costs",
+      "kicker": "Video 5 of 5 · Build a resume site on AWS",
+      "bullets": [
+        "Ship a change without one stored secret, then see the cost and the six pillars for the whole design."
+      ],
+      "notes": [
+        "Last video of the playlist: how a change reaches the site safely, and what it all costs."
+      ]
+    },
+    {
+      "id": "s02-text",
+      "kind": "text",
+      "title": "The question",
+      "kicker": "The problem",
+      "bullets": [
+        "How does GitHub deploy to your AWS account without a password sitting in GitHub?",
+        "The answer is a short-lived token and a narrow role (C-10)."
+      ],
+      "notes": [
+        "Promise: no stored AWS key, and what 'narrow' means."
+      ],
+      "claims": [
+        "C-10"
+      ]
+    },
+    {
+      "id": "s03-text",
+      "kind": "text",
+      "title": "What this site must do",
+      "kicker": "Requirements",
+      "bullets": [
+        "Publish through a CI workflow without stored AWS keys (FR-04).",
+        "The role can only write this bucket, only from one repository and branch (NFR-SEC-02)."
+      ],
+      "notes": [
+        "The live check: a run from the allowed branch assumes the role, another branch cannot. AWAITING OWNER RUN."
+      ],
+      "claims": []
+    },
+    {
+      "id": "s04-scene",
+      "kind": "scene",
+      "scene": "system",
+      "notes": [
+        "Walk the deploy once, then name the two ideas: a token, and a trust policy."
+      ],
+      "concept": true,
+      "lens": "deploy",
+      "title": "A deploy without keys"
+    },
+    {
+      "id": "s05-ad-003",
+      "kind": "decision",
+      "decision": "AD-003",
+      "notes": [
+        "The decision, and the alternative you will be tempted by: stored keys."
+      ],
+      "title": "GitHub Actions OIDC, scoped to one repository and branch",
+      "problem": "The workflow must deploy to AWS without a secret that could leak.",
+      "choice": "Let the workflow assume a role through GitHub OIDC, with a trust policy scoped to one repository and one branch.",
+      "alternative": "Long-lived IAM user keys stored as GitHub secrets.",
+      "tradeoff": "The trust policy must be exactly right, or deploys fail.",
+      "change": "Moving to another CI system.",
+      "claims": [
+        "C-10",
+        "C-11",
+        "C-12",
+        "R-03"
+      ]
+    },
+    {
+      "id": "s06-ad-004",
+      "kind": "decision",
+      "decision": "AD-004",
+      "notes": [
+        "A small but real decision: one provider per URL per account (C-13)."
+      ],
+      "title": "Reuse an existing OIDC provider",
+      "problem": "An account can hold only one OIDC provider for GitHub's URL.",
+      "choice": "Pass the existing provider's ARN as a parameter instead of creating a second one.",
+      "alternative": "Always create the provider in the stack.",
+      "tradeoff": "One more parameter to supply.",
+      "change": "Starting in a fresh account.",
+      "claims": [
+        "C-13",
+        "R-04"
+      ]
+    },
+    {
+      "id": "s07-oidc-trust-and-the-sub-condition-answer",
+      "kind": "concept",
+      "concept": "oidc-trust-and-the-sub-condition",
+      "part": "answer",
+      "notes": [
+        "The hotel desk and the day key. Say where it stops."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s08-oidc-trust-and-the-sub-condition-how",
+      "kind": "concept",
+      "concept": "oidc-trust-and-the-sub-condition",
+      "part": "how",
+      "notes": [
+        "Four steps from workflow permission to temporary credentials."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s09-code",
+      "kind": "code",
+      "title": "The trust policy in the template",
+      "code": {
+        "file": "infrastructure/site.yaml",
+        "start": "  # Trust: only this repository and branch can assume the role",
+        "end": "      # Least privilege: write to this bucket",
+        "text": "  # Trust: only this repository and branch can assume the role (the sub condition limits who may assume it).\n  DeployRole:\n    Type: AWS::IAM::Role\n    Properties:\n      RoleName: !Sub \"${ProjectName}-deploy\"\n      AssumeRolePolicyDocument:\n        Version: \"2012-10-17\"\n        Statement:\n          - Effect: Allow\n            Action: sts:AssumeRoleWithWebIdentity\n            Principal:\n              Federated: !If\n                - CreateOidcProvider\n                - !Ref GitHubOidcProvider\n                - !Ref ExistingGitHubOidcProviderArn\n            Condition:\n              StringEquals:\n                \"token.actions.githubusercontent.com:aud\": sts.amazonaws.com\n                \"token.actions.githubusercontent.com:sub\": !Sub \"repo:${GitHubRepository}:ref:refs/heads/${GitHubBranch}\"",
+        "lines": [
+          202,
+          220
+        ],
+        "lang": "yaml"
+      },
+      "bullets": [
+        "The audience must be sts.amazonaws.com.",
+        "The sub condition names one repository and one branch (C-12, R-03).",
+        "If an existing provider ARN is given it is reused, otherwise one is created (C-13)."
+      ],
+      "notes": [
+        "Read the sub line aloud, with a placeholder repository."
+      ],
+      "claims": [
+        "C-12",
+        "C-13",
+        "R-03"
+      ]
+    },
+    {
+      "id": "s10-oidc-trust-and-the-sub-condition-traps",
+      "kind": "concept",
+      "concept": "oidc-trust-and-the-sub-condition",
+      "part": "traps",
+      "notes": [
+        "Two failures and two myths."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s11-least-privilege-deploy-role-answer",
+      "kind": "concept",
+      "concept": "least-privilege-deploy-role",
+      "part": "answer",
+      "notes": [
+        "A courier with a key to one mailbox."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s12-code",
+      "kind": "code",
+      "title": "The role's permissions",
+      "code": {
+        "file": "infrastructure/site.yaml",
+        "start": "      # Least privilege: write to this bucket",
+        "end": "Outputs:",
+        "text": "      # Least privilege: write to this bucket and refresh the CDN cache, nothing else.\n      Policies:\n        - PolicyName: deploy-site\n          PolicyDocument:\n            Version: \"2012-10-17\"\n            Statement:\n              - Sid: ListSiteBucket\n                Effect: Allow\n                Action: s3:ListBucket\n                Resource: !GetAtt SiteBucket.Arn\n              - Sid: WriteSiteObjects\n                Effect: Allow\n                Action:\n                  - s3:PutObject\n                  - s3:DeleteObject\n                  - s3:GetObject\n                Resource: !Sub \"${SiteBucket.Arn}/*\"\n              - Sid: RefreshCdnCache\n                Effect: Allow\n                Action: cloudfront:CreateInvalidation\n                Resource: !Sub \"arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Distribution}\"",
+        "lines": [
+          221,
+          241
+        ],
+        "lang": "yaml"
+      },
+      "bullets": [
+        "List the bucket, write its objects, refresh the cache: three statements.",
+        "No other service, bucket or distribution is named (R-02).",
+        "The invalidation action name is still to be verified."
+      ],
+      "notes": [
+        "Count the statements: three."
+      ],
+      "claims": [
+        "R-02"
+      ]
+    },
+    {
+      "id": "s13-scene",
+      "kind": "scene",
+      "scene": "system",
+      "notes": [
+        "The same map, seen through permissions."
+      ],
+      "concept": true,
+      "lens": "security",
+      "title": "Who can do what"
+    },
+    {
+      "id": "s14-least-privilege-deploy-role-traps",
+      "kind": "concept",
+      "concept": "least-privilege-deploy-role",
+      "part": "traps",
+      "notes": [
+        "One failure mode to confirm in an Owner run, and one myth."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s15-scene",
+      "kind": "scene",
+      "scene": "system",
+      "notes": [
+        "Now step back: the six Well-Architected pillars. Say clearly that no pillar review has been done."
+      ],
+      "concept": false,
+      "lens": "pillars",
+      "title": "The six pillars"
+    },
+    {
+      "id": "s16-scene",
+      "kind": "scene",
+      "scene": "cost",
+      "notes": [
+        "Change the numbers: visits, page weight, cache hit ratio. Which line dominates?",
+        "An estimate from AWS public prices, never a bill."
+      ],
+      "concept": false,
+      "title": "What it would cost"
+    },
+    {
+      "id": "s17-text",
+      "kind": "text",
+      "title": "Limits and what is not tested",
+      "kicker": "Limits",
+      "bullets": [
+        "No deploy has run; the deploy role and trust policy are untested.",
+        "Cost is an estimate from public price lists with stated assumptions; no real bill exists.",
+        "No Well-Architected review has been done."
+      ],
+      "notes": [
+        "The honest close."
+      ],
+      "claims": []
+    },
+    {
+      "id": "s18-recap",
+      "kind": "recap",
+      "title": "Recap",
+      "bullets": [
+        "A workflow gets a short-lived token; there is no stored key (C-10).",
+        "The sub condition limits who can assume the role (C-12).",
+        "The role can do only what the deploy needs (R-02).",
+        "Cost is an estimate, and the design has not been reviewed against the pillars."
+      ],
+      "teaser": "That is the playlist. You can now explain every part of a secure static site on AWS. The source code and a build-it-yourself guide are on the project page.",
+      "notes": [
+        "Check question: what would happen if the sub condition named a different branch?",
+        "Point to the source code and the guide."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "id": "request",
+  "title": "From address to page",
+  "playlist": "Build a resume site on AWS",
+  "episode": 1,
+  "minutes": 8,
+  "slides": [
+    {
+      "id": "s01-title",
+      "kind": "title",
+      "title": "From address to page",
+      "kicker": "Video 1 of 5 · Build a resume site on AWS",
+      "bullets": [
+        "Follow one visitor from typing your address to seeing your page, and learn what DNS and \"global\" services really do."
+      ],
+      "notes": [
+        "Welcome. I am learning AWS by building a resume site, and explaining it is how I understand it.",
+        "This first video: what happens between typing the address and seeing the page."
+      ]
+    },
+    {
+      "id": "s02-text",
+      "kind": "text",
+      "title": "The question",
+      "kicker": "The problem",
+      "bullets": [
+        "You type an address and a page appears.",
+        "Between the two, DNS decides where your request goes (C-19).",
+        "A CDN answers from a nearby copy when it can (C-19).",
+        "Your bucket is only asked when nobody nearby has the page (C-19)."
+      ],
+      "notes": [
+        "Ask the audience: how many steps do you think there are?",
+        "Promise: by the end they can name every step and what each service does."
+      ],
+      "claims": [
+        "C-19"
+      ]
+    },
+    {
+      "id": "s03-text",
+      "kind": "text",
+      "title": "What this site must do",
+      "kicker": "Requirements",
+      "bullets": [
+        "Visitors reach it over HTTPS on your own domain (FR-01).",
+        "DNS points at the distribution with alias records, IPv4 and IPv6 (FR-05).",
+        "The files stay private; only CloudFront can read them (FR-02)."
+      ],
+      "notes": [
+        "These come from the project's requirements. Each later video answers one of them."
+      ],
+      "claims": []
+    },
+    {
+      "id": "s04-scene",
+      "kind": "scene",
+      "scene": "system",
+      "notes": [
+        "Walk the request once, slowly, without jargon.",
+        "Name each service as it lights up; do not explain it yet. The next slides do."
+      ],
+      "concept": false,
+      "lens": "request",
+      "title": "One visitor, one request"
+    },
+    {
+      "id": "s05-ad-006",
+      "kind": "decision",
+      "decision": "AD-006",
+      "notes": [
+        "First decision: how the domain points at CloudFront.",
+        "Say the alternative out loud: a CNAME."
+      ],
+      "title": "Route 53 alias records to the distribution",
+      "problem": "The domain, including the bare domain, must point at CloudFront.",
+      "choice": "Create alias A and AAAA records in Route 53 that point at the distribution.",
+      "alternative": "A CNAME at a subdomain.",
+      "tradeoff": "It needs a public hosted zone in Route 53.",
+      "change": "The zone is hosted somewhere else.",
+      "claims": [
+        "C-15",
+        "C-16",
+        "C-17",
+        "C-18"
+      ]
+    },
+    {
+      "id": "s06-dns-alias-vs-cname-answer",
+      "kind": "concept",
+      "concept": "dns-alias-vs-cname",
+      "part": "answer",
+      "notes": [
+        "State the one-sentence answer first.",
+        "Use the analogy, then say where it stops."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s07-dns-alias-vs-cname-how",
+      "kind": "concept",
+      "concept": "dns-alias-vs-cname",
+      "part": "how",
+      "notes": [
+        "Three small steps. The third is the odd one: a fixed hosted zone ID for CloudFront."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s08-code",
+      "kind": "code",
+      "title": "The alias records in the template",
+      "code": {
+        "file": "infrastructure/site.yaml",
+        "start": "  # Alias records (not CNAME)",
+        "end": "  # GitHub Actions deploys with short-lived",
+        "text": "  # Alias records (not CNAME) so the root domain works; one for IPv4 and one for IPv6.\n  # Z2FDTNDATAQYW2 is the fixed hosted zone ID for CloudFront alias targets.\n  DnsRecordA:\n    Type: AWS::Route53::RecordSet\n    Properties:\n      HostedZoneId: !Ref HostedZoneId\n      Name: !Ref DomainName\n      Type: A\n      AliasTarget:\n        DNSName: !GetAtt Distribution.DomainName\n        HostedZoneId: Z2FDTNDATAQYW2\n        EvaluateTargetHealth: false\n\n  DnsRecordAAAA:\n    Type: AWS::Route53::RecordSet\n    Properties:\n      HostedZoneId: !Ref HostedZoneId\n      Name: !Ref DomainName\n      Type: AAAA\n      AliasTarget:\n        DNSName: !GetAtt Distribution.DomainName\n        HostedZoneId: Z2FDTNDATAQYW2\n        EvaluateTargetHealth: false",
+        "lines": [
+          168,
+          190
+        ],
+        "lang": "yaml"
+      },
+      "bullets": [
+        "An A record for IPv4 and an AAAA record for IPv6, both aliases.",
+        "EvaluateTargetHealth is false, as AWS requires for a CloudFront target (C-18).",
+        "The hosted zone ID is the fixed one for CloudFront (C-17)."
+      ],
+      "notes": [
+        "Read it line by line, slowly. Point at the alias target."
+      ],
+      "claims": [
+        "C-16",
+        "C-17",
+        "C-18"
+      ]
+    },
+    {
+      "id": "s09-dns-alias-vs-cname-traps",
+      "kind": "concept",
+      "concept": "dns-alias-vs-cname",
+      "part": "traps",
+      "notes": [
+        "Two failures and two myths. Say them plainly."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s10-global-vs-regional-services-answer",
+      "kind": "concept",
+      "concept": "global-vs-regional-services",
+      "part": "answer",
+      "notes": [
+        "This is the idea to take away: not everything lives in your Region."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s11-global-vs-regional-services-how",
+      "kind": "concept",
+      "concept": "global-vs-regional-services",
+      "part": "how",
+      "notes": [
+        "Control plane means the part where you create and change things. Data plane means the part that serves traffic.",
+        "Name the three services in this project that have their control plane in us-east-1."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s12-global-vs-regional-services-traps",
+      "kind": "concept",
+      "concept": "global-vs-regional-services",
+      "part": "traps",
+      "notes": [
+        "One failure mode and two misconceptions. Link forward: the certificate stack in video 4."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s13-text",
+      "kind": "text",
+      "title": "Limits and what is not tested",
+      "kicker": "Limits",
+      "bullets": [
+        "Alias queries to CloudFront are not charged (C-15); a hosted zone has a fixed monthly cost.",
+        "Nothing here has been deployed or tested live yet; live checks are marked AWAITING OWNER RUN.",
+        "The domain in all public material is a placeholder."
+      ],
+      "notes": [
+        "Be honest: this is a design. Say what has and has not been verified."
+      ],
+      "claims": [
+        "C-15"
+      ]
+    },
+    {
+      "id": "s14-recap",
+      "kind": "recap",
+      "title": "Recap",
+      "bullets": [
+        "The visitor's address is resolved by DNS; CloudFront answers (C-19).",
+        "An alias record is how your domain points at it, even the bare domain (C-15).",
+        "Global services keep one control plane in one Region and serve worldwide (C-32)."
+      ],
+      "teaser": "Next: inside CloudFront. What happens when a page is already cached, half cached, or not cached at all?",
+      "notes": [
+        "Recap in three lines. Check question: why can't a CNAME be used for the bare domain?"
+      ]
+    }
+  ]
+}

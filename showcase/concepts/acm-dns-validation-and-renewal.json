@@ -1,0 +1,112 @@
+{
+  "id": "acm-dns-validation-and-renewal",
+  "title": "ACM DNS validation and renewal",
+  "service": "AWS Certificate Manager",
+  "video": "https-certificates",
+  "tagline": "Prove you own the domain once with a DNS record, and ACM renews the certificate for you.",
+  "answer": "With DNS validation, ACM gives you a CNAME record that proves you control the domain. You add it once, and ACM renews the certificate automatically as long as the certificate is in use and the record stays in place.",
+  "analogy": {
+    "text": "Putting a sticker on your front door that only the real owner could put there. The sticker stays, so the authority can check again each year without asking.",
+    "limits": "If the sticker comes off (the record is deleted), the yearly check stops working."
+  },
+  "how": [
+    {
+      "title": "Request the certificate",
+      "text": "You request a public certificate for your domain and choose DNS validation. ACM provides one or more CNAME records.",
+      "scene": "certificate-issuance",
+      "step": 0,
+      "claims": [
+        "C-29"
+      ]
+    },
+    {
+      "title": "Add the record",
+      "text": "You add the record to your DNS (the template does this in Route 53 for you). Validation may show as pending for up to 30 minutes after the records are created in the Route 53 console.",
+      "scene": "certificate-issuance",
+      "step": 1,
+      "claims": [
+        "C-30"
+      ]
+    },
+    {
+      "title": "ACM validates and issues",
+      "text": "The record is proof of control. If ACM cannot validate within 72 hours of generating the value, the certificate status becomes Validation timed out.",
+      "scene": "certificate-issuance",
+      "step": 2,
+      "claims": [
+        "C-30"
+      ]
+    },
+    {
+      "title": "Renewal is automatic",
+      "text": "ACM renews automatically as long as the certificate is in use and the CNAME stays in place.",
+      "scene": "certificate-issuance",
+      "step": 3,
+      "claims": [
+        "C-29"
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "text": "Validation times out after 72 hours if the record is not added correctly.",
+      "source": "https://docs.aws.amazon.com/acm/latest/userguide/dns-validation.html",
+      "claim": "C-30"
+    },
+    {
+      "text": "Deleting the CNAME or removing the certificate from the service stops automatic renewal.",
+      "source": "https://docs.aws.amazon.com/acm/latest/userguide/dns-validation.html",
+      "claim": "C-31"
+    }
+  ],
+  "failure": [
+    {
+      "symptom": "The certificate shows Validation timed out",
+      "cause": "ACM could not validate the domain within 72 hours, most likely because the DNS record was not added correctly.",
+      "fix": "Review the CNAME instructions and request a new certificate (claim C-30)."
+    },
+    {
+      "symptom": "Renewal stops working",
+      "cause": "The CNAME record was deleted, or the certificate is no longer in use.",
+      "fix": "Keep the record in place (claims C-29, C-31)."
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong": "I must repeat the validation every year.",
+      "right": "The CNAME record needs to be added only once (C-29)."
+    },
+    {
+      "wrong": "A validation record belongs to one Region.",
+      "right": "The CNAME validation token works for any AWS Region, so the same certificate can be re-created in several (C-31)."
+    }
+  ],
+  "notUseWhen": [
+    "You cannot edit your domain's DNS; AWS then points to email validation."
+  ],
+  "alternatives": [
+    "Email validation, or importing a third-party certificate (the alternative in AD-002)."
+  ],
+  "inProject": [
+    "cert",
+    "dns"
+  ],
+  "claims": [
+    "C-08",
+    "C-29",
+    "C-30",
+    "C-31"
+  ],
+  "sources": [
+    {
+      "label": "ACM DNS validation",
+      "url": "https://docs.aws.amazon.com/acm/latest/userguide/dns-validation.html"
+    },
+    {
+      "label": "Requirements for using SSL/TLS certificates with CloudFront",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html"
+    }
+  ],
+  "version": "0.1",
+  "status": "draft, independent fact-check pending"
+}

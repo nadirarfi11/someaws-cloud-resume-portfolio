@@ -1,0 +1,109 @@
+{
+  "id": "oidc-trust-and-the-sub-condition",
+  "title": "OIDC trust and the sub condition",
+  "service": "AWS IAM, GitHub Actions",
+  "video": "deploy-and-cost",
+  "tagline": "GitHub proves who is asking, and AWS hands back a short-lived key only to the one repository and branch you named.",
+  "answer": "With GitHub OIDC, a workflow gets temporary AWS credentials without any long-lived key stored in GitHub. A condition on the token's sub claim in the role's trust policy limits which workflows may assume the role.",
+  "analogy": {
+    "text": "A hotel front desk that gives a day key to anyone who shows a valid booking from the right travel agent, for the right room, and the key stops working tonight.",
+    "limits": "The hotel checks a paper booking; here the check is a signed token whose claims the role's trust policy tests."
+  },
+  "how": [
+    {
+      "title": "The workflow asks GitHub for a token",
+      "text": "The workflow needs the id-token: write permission so GitHub can create an OIDC token for the run.",
+      "scene": "system/deploy",
+      "step": 0,
+      "claims": [
+        "C-11"
+      ]
+    },
+    {
+      "title": "AWS trusts GitHub as an identity provider",
+      "text": "An IAM OIDC provider for GitHub's URL exists in the account; the URL must be unique in the account, so an existing provider is reused through a parameter.",
+      "scene": "system/deploy",
+      "step": 1,
+      "claims": [
+        "C-13"
+      ]
+    },
+    {
+      "title": "The trust policy checks the sub condition",
+      "text": "The role's trust policy tests the token.actions.githubusercontent.com:sub condition, so only the named repository and branch can assume it.",
+      "scene": "system/deploy",
+      "step": 2,
+      "claims": [
+        "C-12"
+      ]
+    },
+    {
+      "title": "No key was stored",
+      "text": "The workflow receives temporary credentials; there is no long-lived AWS key in GitHub secrets.",
+      "scene": "system/deploy",
+      "step": 2,
+      "claims": [
+        "C-10"
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "text": "An IAM OIDC provider URL must start with https://, be case sensitive, have no port and be unique in the account.",
+      "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc.html",
+      "claim": "C-13"
+    }
+  ],
+  "failure": [
+    {
+      "symptom": "The deploy cannot assume the role",
+      "cause": "The trust policy's sub condition does not match the repository and branch of the run, or the workflow lacks the id-token: write permission.",
+      "fix": "Check the condition and the permission (claims C-11, C-12)."
+    },
+    {
+      "symptom": "Creating a second OIDC provider fails",
+      "cause": "The provider URL must be unique within the account.",
+      "fix": "Reuse the existing provider through the parameter (claim C-13)."
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong": "OIDC removes the need for permissions in AWS.",
+      "right": "It removes stored keys; the role's permissions still decide what the workflow can do."
+    },
+    {
+      "wrong": "Any workflow in my GitHub account can assume the role.",
+      "right": "The sub condition limits which workflows can (C-12); scoping it to one repository and one branch is a recommendation (R-03)."
+    }
+  ],
+  "notUseWhen": [
+    "Another CI system is used; the setup differs (decision AD-003 'what would change it')."
+  ],
+  "alternatives": [
+    "Long-lived IAM user keys in GitHub secrets (the alternative rejected in AD-003)."
+  ],
+  "inProject": [
+    "github-actions",
+    "deploy-role"
+  ],
+  "claims": [
+    "C-10",
+    "C-11",
+    "C-12",
+    "C-13",
+    "R-03",
+    "R-04"
+  ],
+  "sources": [
+    {
+      "label": "GitHub: configuring OpenID Connect in Amazon Web Services",
+      "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws"
+    },
+    {
+      "label": "IAM: create an OpenID Connect identity provider",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc.html"
+    }
+  ],
+  "version": "0.1",
+  "status": "draft, independent fact-check pending"
+}

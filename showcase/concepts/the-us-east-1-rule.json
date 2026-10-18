@@ -1,0 +1,96 @@
+{
+  "id": "the-us-east-1-rule",
+  "title": "The us-east-1 rule",
+  "service": "AWS Certificate Manager, Amazon CloudFront",
+  "video": "https-certificates",
+  "tagline": "CloudFront can only use a certificate that lives in us-east-1, even if everything else of yours is elsewhere.",
+  "answer": "To use an ACM certificate with CloudFront between viewers and CloudFront, request or import it in US East (N. Virginia), us-east-1.",
+  "analogy": {
+    "text": "A passport office that only issues one kind of stamp in one city. Your home can be anywhere, but that stamp is only ever applied there.",
+    "limits": "The reason is a design choice of the services; the documentation states the rule, not the reason."
+  },
+  "how": [
+    {
+      "title": "Pick the Region by the service",
+      "text": "The certificate for CloudFront must be in us-east-1, whichever Region holds your bucket.",
+      "scene": "two-stacks",
+      "step": 0,
+      "claims": [
+        "C-07"
+      ]
+    },
+    {
+      "title": "Two templates",
+      "text": "That is why the project has a separate certificate template to deploy in us-east-1, and a site template for everything else.",
+      "scene": "two-stacks",
+      "step": 1,
+      "claims": [
+        "C-07"
+      ]
+    },
+    {
+      "title": "Same pattern, different services",
+      "text": "CloudFront and ACM for CloudFront also have their control planes in us-east-1, the pattern of global services.",
+      "scene": "two-stacks",
+      "step": 2,
+      "claims": [
+        "C-33"
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "text": "The certificate must be requested or imported in us-east-1 to be used with CloudFront.",
+      "source": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html",
+      "claim": "C-07"
+    },
+    {
+      "text": "An alternate domain name must be covered by the certificate: an exact match or a wildcard at the same level.",
+      "source": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html",
+      "claim": "C-09"
+    }
+  ],
+  "failure": [
+    {
+      "symptom": "The certificate cannot be used with the distribution",
+      "cause": "It was requested in another Region.",
+      "fix": "Request it in us-east-1 (claim C-07)."
+    },
+    {
+      "symptom": "The domain is refused on the distribution",
+      "cause": "The alternate domain name is not covered by the certificate's names.",
+      "fix": "Use a name that matches exactly or by a same-level wildcard (claim C-09)."
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong": "The certificate should be in the same Region as my bucket.",
+      "right": "For CloudFront it must be in us-east-1 (C-07)."
+    }
+  ],
+  "notUseWhen": [
+    "Not applicable: it is a rule of the services, not a choice."
+  ],
+  "alternatives": [],
+  "inProject": [
+    "cert",
+    "cdn"
+  ],
+  "claims": [
+    "C-07",
+    "C-09",
+    "C-33"
+  ],
+  "sources": [
+    {
+      "label": "Requirements for using SSL/TLS certificates with CloudFront",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html"
+    },
+    {
+      "label": "AWS fault isolation boundaries: global services",
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/global-services.html"
+    }
+  ],
+  "version": "0.1",
+  "status": "draft, independent fact-check pending"
+}

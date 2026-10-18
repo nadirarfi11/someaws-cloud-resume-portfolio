@@ -1,0 +1,115 @@
+{
+  "id": "origin-access-control",
+  "title": "Origin access control (OAC)",
+  "service": "Amazon CloudFront, Amazon S3",
+  "video": "private-bucket",
+  "tagline": "Your files are not public: CloudFront signs its requests, and the bucket accepts only that one distribution.",
+  "answer": "With origin access control, CloudFront sends authenticated (signed) requests to a private S3 bucket, and a bucket policy lets only that distribution read the files.",
+  "analogy": {
+    "text": "A building with a locked door. Only one courier has a key card, and the card is registered to one company. Anyone else knocking gets turned away.",
+    "limits": "The 'key card' here is a signature on each request, not something that can be handed over."
+  },
+  "how": [
+    {
+      "title": "Keep the bucket private",
+      "text": "The bucket is not public and not a website endpoint; S3 Object Ownership is Bucket owner enforced.",
+      "scene": "bucket/oac",
+      "step": 0,
+      "claims": [
+        "C-05"
+      ]
+    },
+    {
+      "title": "CloudFront signs the request",
+      "text": "With OAC set to always sign, CloudFront sends authenticated requests to S3, always over HTTPS.",
+      "scene": "bucket/oac",
+      "step": 1,
+      "claims": [
+        "C-01",
+        "C-04"
+      ]
+    },
+    {
+      "title": "The bucket policy names the distribution",
+      "text": "A bucket policy allows the CloudFront service principal with a condition on AWS:SourceArn, so only the named distribution can read.",
+      "scene": "bucket/oac",
+      "step": 2,
+      "claims": [
+        "C-03"
+      ]
+    },
+    {
+      "title": "Everything else is refused",
+      "text": "If a request is not signed and the bucket is not public, S3 returns errors and CloudFront passes them to viewers.",
+      "scene": "bucket/unsigned",
+      "step": 0,
+      "claims": [
+        "C-06"
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "text": "OAC supports S3 buckets in all Regions, SSE-KMS and dynamic requests (PUT, DELETE).",
+      "source": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html",
+      "claim": "C-02"
+    },
+    {
+      "text": "The S3 origin must be a regular bucket, not a website endpoint.",
+      "source": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html",
+      "claim": "C-05"
+    }
+  ],
+  "failure": [
+    {
+      "symptom": "The page returns an error through CloudFront",
+      "cause": "Requests are not signed and the bucket is not public, so S3 returns errors that CloudFront passes on.",
+      "fix": "Use OAC with signing set to always, and a bucket policy that names the distribution (claims C-03, C-06)."
+    },
+    {
+      "symptom": "A missing page returns 403 rather than 404",
+      "cause": "For a missing object S3 returns 403 if the caller lacks s3:ListBucket, and 404 if it has it; the policy here gives CloudFront only s3:GetObject.",
+      "fix": "The template maps both 403 and 404 to the 404 page (claims C-37, R-07; behaviour to be confirmed in an Owner run)."
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong": "A private bucket cannot be used with CloudFront.",
+      "right": "OAC lets CloudFront read a private bucket with signed requests (C-01)."
+    },
+    {
+      "wrong": "An S3 website endpoint works with OAC.",
+      "right": "The origin must be a regular bucket, not a website endpoint (C-05)."
+    }
+  ],
+  "notUseWhen": [
+    "You need S3 website features such as redirects (decision AD-001 trade-off)."
+  ],
+  "alternatives": [
+    "A public bucket website endpoint, or origin access identity (the alternatives in AD-001)."
+  ],
+  "inProject": [
+    "site-bucket",
+    "cdn"
+  ],
+  "claims": [
+    "C-01",
+    "C-03",
+    "C-04",
+    "C-05",
+    "C-06",
+    "C-37"
+  ],
+  "sources": [
+    {
+      "label": "Restrict access to an Amazon S3 origin",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+    },
+    {
+      "label": "Amazon S3 API: GetObject",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html"
+    }
+  ],
+  "version": "0.1",
+  "status": "draft, independent fact-check pending"
+}

@@ -21,7 +21,7 @@
     "No cost figures: pricing has not been sourced yet.",
     "The domain, zone, bucket name and account values are placeholders.",
     "The design has not been reviewed against the Well-Architected pillars yet.",
-    "The five-video plan and its concept lists are proposals until the Owner approves them (gate G2). The decks shown are preview walkthroughs of the scenes, not the finished decks."
+    "The five decks are drafts: facts come from official AWS pages listed in each concept card, and an independent fact-check is still pending. Nothing has been deployed or tested live."
   ],
   "views": [
     {
@@ -266,12 +266,8 @@
       "text": "Only CloudFront may read the files, and it proves who it is by signing each request. The deck breaks it on purpose so you see what an unsigned request gets."
     },
     {
-      "title": "How to deploy without storing an AWS key",
-      "text": "GitHub proves which workflow is asking, and AWS hands back a short-lived token. Nothing secret sits in the repository."
-    },
-    {
-      "title": "What each part is allowed to do",
-      "text": "Each component has one job and one narrow permission, and you can see why that matters when something goes wrong."
+      "title": "How to deploy without a stored key, and what each part may do",
+      "text": "GitHub proves which workflow is asking and AWS hands back a short-lived token, so no secret sits in the repository. Each part then has one narrow job and one narrow permission."
     },
     {
       "title": "How the design lines up with the six Well-Architected pillars",
@@ -290,14 +286,15 @@
       "summary": "Follow one visitor from typing your address to seeing your page, and learn what DNS and \"global\" services really do.",
       "minutes": 8,
       "planned": true,
-      "deck": "preview",
-      "concepts": [
-        "Alias record vs CNAME",
-        "Global vs Regional services"
-      ],
+      "deck": "deck",
       "decisions": [
         "Route 53 alias record to CloudFront"
-      ]
+      ],
+      "conceptIds": [
+        "dns-alias-vs-cname",
+        "global-vs-regional-services"
+      ],
+      "youtube": null
     },
     {
       "id": "cloudfront",
@@ -305,14 +302,16 @@
       "summary": "Understand what happens when a page is already cached, half cached, or not cached at all.",
       "minutes": 8,
       "planned": true,
-      "deck": "preview",
-      "concepts": [
-        "CDN cache hit and miss",
-        "Response headers policy"
-      ],
+      "deck": "deck",
       "decisions": [
         "Security headers from a response headers policy"
-      ]
+      ],
+      "conceptIds": [
+        "cdn-cache-hit-and-miss",
+        "cache-ttl-and-invalidation",
+        "response-headers-policy"
+      ],
+      "youtube": null
     },
     {
       "id": "private-bucket",
@@ -320,14 +319,15 @@
       "summary": "Learn why your files are not public, who holds the one key, and what breaks without it.",
       "minutes": 8,
       "planned": true,
-      "deck": "preview",
-      "concepts": [
-        "Origin access control",
-        "OAC vs OAI and website endpoints"
-      ],
+      "deck": "deck",
       "decisions": [
         "Private bucket read only through CloudFront"
-      ]
+      ],
+      "conceptIds": [
+        "origin-access-control",
+        "oac-vs-oai-and-website-endpoints"
+      ],
+      "youtube": null
     },
     {
       "id": "https-certificates",
@@ -335,16 +335,17 @@
       "summary": "See how a certificate is issued and renewed, and why it has to live in us-east-1 even if nothing else does.",
       "minutes": 8,
       "planned": true,
-      "deck": null,
-      "concepts": [
-        "ACM DNS validation and renewal",
-        "The us-east-1 rule",
-        "CloudFormation stacks and cross-Region values"
-      ],
+      "deck": "deck",
       "decisions": [
         "ACM certificate in us-east-1 with DNS validation",
         "Plain CloudFormation in two templates"
-      ]
+      ],
+      "conceptIds": [
+        "acm-dns-validation-and-renewal",
+        "the-us-east-1-rule",
+        "cloudformation-stacks-and-cross-region-values"
+      ],
+      "youtube": null
     },
     {
       "id": "deploy-and-cost",
@@ -352,15 +353,16 @@
       "summary": "Ship a change without one stored secret, then see the cost and the six pillars for the whole design.",
       "minutes": 8,
       "planned": true,
-      "deck": "preview",
-      "concepts": [
-        "OIDC trust and the sub condition",
-        "Least-privilege deploy role"
-      ],
+      "deck": "deck",
       "decisions": [
         "GitHub Actions OIDC scoped to one repository and branch",
         "Reuse an existing OIDC provider"
-      ]
+      ],
+      "conceptIds": [
+        "oidc-trust-and-the-sub-condition",
+        "least-privilege-deploy-role"
+      ],
+      "youtube": null
     }
   ]
 }

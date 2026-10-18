@@ -1,0 +1,92 @@
+{
+  "id": "least-privilege-deploy-role",
+  "title": "A least-privilege deploy role",
+  "service": "AWS IAM",
+  "video": "deploy-and-cost",
+  "tagline": "The deploy role can write this bucket and refresh the cache, and nothing else.",
+  "answer": "Give the deploy role only the permissions the deploy needs: write to this one bucket and refresh the CDN cache. That way a stolen or misused run can do very little.",
+  "analogy": {
+    "text": "A courier with a key that opens one mailbox, not the whole building.",
+    "limits": "Which permissions are 'enough' still has to be tested; this is a recommendation, not a guarantee."
+  },
+  "how": [
+    {
+      "title": "List the bucket",
+      "text": "One statement allows s3:ListBucket on the bucket itself.",
+      "scene": "system/security",
+      "step": 0,
+      "claims": [
+        "R-02"
+      ]
+    },
+    {
+      "title": "Write the objects",
+      "text": "One statement allows put, delete and get on the objects of this bucket only.",
+      "scene": "system/security",
+      "step": 1,
+      "claims": [
+        "R-02"
+      ]
+    },
+    {
+      "title": "Refresh the cache",
+      "text": "One statement allows creating an invalidation on this one distribution. The action name is still to be verified.",
+      "scene": "system/security",
+      "step": 2,
+      "claims": [
+        "R-02"
+      ]
+    },
+    {
+      "title": "Nothing else",
+      "text": "No other service, bucket or distribution is named in the role's policy.",
+      "scene": "system/security",
+      "step": 3,
+      "claims": [
+        "R-02"
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "text": "The cloudfront:CreateInvalidation action name is still UNVERIFIED in the claims list.",
+      "source": null,
+      "claim": "UNVERIFIED"
+    }
+  ],
+  "failure": [
+    {
+      "symptom": "The deploy succeeds but the old page is still served",
+      "cause": "The role cannot create an invalidation, or it was not requested.",
+      "fix": "Check the invalidation statement and the workflow step (to be confirmed in an Owner run)."
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong": "Least privilege means the role has no write access.",
+      "right": "It has exactly the write access the deploy needs, on this bucket only (R-02)."
+    }
+  ],
+  "notUseWhen": [
+    "Not applicable: it is a habit, not a service."
+  ],
+  "alternatives": [
+    "A broad deploy role, which is easier to write and much more costly if misused."
+  ],
+  "inProject": [
+    "deploy-role",
+    "site-bucket",
+    "cdn"
+  ],
+  "claims": [
+    "R-02"
+  ],
+  "sources": [
+    {
+      "label": "GitHub: configuring OpenID Connect in Amazon Web Services",
+      "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws"
+    }
+  ],
+  "version": "0.1",
+  "status": "draft, independent fact-check pending"
+}

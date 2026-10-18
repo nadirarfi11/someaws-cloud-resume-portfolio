@@ -1,0 +1,76 @@
+{
+  "id": "response-headers-policy",
+  "title": "Response headers policy",
+  "service": "Amazon CloudFront",
+  "video": "cloudfront",
+  "tagline": "Security headers added to every response, by CloudFront, without code and without touching your files.",
+  "answer": "A CloudFront response headers policy adds or removes HTTP response headers, including security headers such as Strict-Transport-Security, Content-Security-Policy and X-Frame-Options, without code and without changing the origin.",
+  "analogy": {
+    "text": "A stamp the post office puts on every parcel on the way out, so you do not have to stamp each one at home.",
+    "limits": "The stamp is only as good as what you ask it to say; the policy does not check your site's content."
+  },
+  "how": [
+    {
+      "title": "Define the headers once",
+      "text": "The policy lists the headers and values you want, such as HSTS, content type options, frame options and a referrer policy.",
+      "claims": [
+        "C-14"
+      ]
+    },
+    {
+      "title": "Attach it to the behaviour",
+      "text": "You attach the policy to the distribution's cache behaviour, so it applies to the responses that behaviour serves.",
+      "claims": [
+        "C-14"
+      ]
+    },
+    {
+      "title": "Every response carries them",
+      "text": "CloudFront adds the headers on the way back to the viewer; the files in the bucket do not change.",
+      "claims": [
+        "C-14"
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "text": "A policy adds or removes headers; per-path logic needs something else, such as a function (decision AD-005 trade-off).",
+      "source": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/adding-response-headers.html",
+      "claim": "C-14"
+    }
+  ],
+  "failure": [
+    {
+      "symptom": "A header you expected is missing",
+      "cause": "The policy is not attached to the behaviour serving that path, or Override is off and the origin already sends the header.",
+      "fix": "Check the attachment and the Override setting (an inference, not a sourced fact; to be confirmed in an Owner run)."
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong": "I need code to add security headers.",
+      "right": "A response headers policy needs no code and no origin change (C-14)."
+    }
+  ],
+  "notUseWhen": [
+    "You need different headers per path or logic based on the request."
+  ],
+  "alternatives": [
+    "Headers in the origin objects, or a CloudFront Function (the alternatives in AD-005)."
+  ],
+  "inProject": [
+    "headers-policy",
+    "cdn"
+  ],
+  "claims": [
+    "C-14"
+  ],
+  "sources": [
+    {
+      "label": "Add or remove HTTP headers with a response headers policy",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/adding-response-headers.html"
+    }
+  ],
+  "version": "0.1",
+  "status": "draft, independent fact-check pending"
+}

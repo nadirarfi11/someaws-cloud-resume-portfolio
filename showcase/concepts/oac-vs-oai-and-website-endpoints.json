@@ -1,0 +1,78 @@
+{
+  "id": "oac-vs-oai-and-website-endpoints",
+  "title": "OAC vs OAI, and why not a website endpoint",
+  "service": "Amazon CloudFront, Amazon S3",
+  "video": "private-bucket",
+  "tagline": "Two ways to keep a bucket private behind CloudFront: the recommended newer one, and the older one.",
+  "answer": "CloudFront can reach a private S3 bucket with origin access control (OAC) or origin access identity (OAI). AWS recommends OAC; it supports all Regions, SSE-KMS and dynamic requests that OAI does not or needs workarounds for.",
+  "analogy": {
+    "text": "Two generations of the same key card system. The newer one opens more doors and is the one the manufacturer recommends.",
+    "limits": "The analogy says nothing about migration; follow the AWS guide for that."
+  },
+  "how": [
+    {
+      "title": "Two options",
+      "text": "CloudFront can send authenticated requests to an S3 origin with OAC or OAI.",
+      "claims": [
+        "C-01"
+      ]
+    },
+    {
+      "title": "AWS recommends OAC",
+      "text": "OAC supports buckets in all Regions, SSE-KMS and PUT and DELETE requests.",
+      "claims": [
+        "C-02"
+      ]
+    },
+    {
+      "title": "A website endpoint cannot use OAC",
+      "text": "The origin must be a regular bucket. If you configure the bucket as a website, you lose OAC.",
+      "claims": [
+        "C-05"
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "text": "OAI does not support all Regions, SSE-KMS or dynamic requests without workarounds.",
+      "source": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html",
+      "claim": "C-02"
+    }
+  ],
+  "failure": [
+    {
+      "symptom": "OAC will not work with the bucket",
+      "cause": "The bucket is configured as a website endpoint, or Object Ownership is not Bucket owner enforced.",
+      "fix": "Use a regular bucket with Bucket owner enforced (claim C-05)."
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong": "OAI and OAC are the same thing under two names.",
+      "right": "They differ in what they support; AWS recommends OAC (C-01, C-02)."
+    }
+  ],
+  "notUseWhen": [
+    "You need S3 website features such as redirects."
+  ],
+  "alternatives": [
+    "OAI (older), or a public website endpoint."
+  ],
+  "inProject": [
+    "site-bucket",
+    "cdn"
+  ],
+  "claims": [
+    "C-01",
+    "C-02",
+    "C-05"
+  ],
+  "sources": [
+    {
+      "label": "Restrict access to an Amazon S3 origin",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+    }
+  ],
+  "version": "0.1",
+  "status": "draft, independent fact-check pending"
+}

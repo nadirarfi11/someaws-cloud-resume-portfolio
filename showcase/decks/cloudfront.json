@@ -1,0 +1,231 @@
+{
+  "id": "cloudfront",
+  "title": "Inside CloudFront: hits, misses and the edge",
+  "playlist": "Build a resume site on AWS",
+  "episode": 2,
+  "minutes": 9,
+  "slides": [
+    {
+      "id": "s01-title",
+      "kind": "title",
+      "title": "Inside CloudFront: hits, misses and the edge",
+      "kicker": "Video 2 of 5 · Build a resume site on AWS",
+      "bullets": [
+        "Understand what happens when a page is already cached, half cached, or not cached at all."
+      ],
+      "notes": [
+        "Last time we followed one request to CloudFront. Now we open the box."
+      ]
+    },
+    {
+      "id": "s02-text",
+      "kind": "text",
+      "title": "The question",
+      "kicker": "The problem",
+      "bullets": [
+        "Why does a site on a CDN feel fast, and when does it not?",
+        "The answer is a cache hit or a cache miss (C-19).",
+        "There are three outcomes, not two (C-19, C-20, C-21)."
+      ],
+      "notes": [
+        "Ask: what is a cache? Answer in one sentence before the scenes."
+      ],
+      "claims": [
+        "C-19",
+        "C-20",
+        "C-21"
+      ]
+    },
+    {
+      "id": "s03-cdn-cache-hit-and-miss-answer",
+      "kind": "concept",
+      "concept": "cdn-cache-hit-and-miss",
+      "part": "answer",
+      "notes": [
+        "The shop, the warehouse and the factory. Say where the analogy stops."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s04-scene",
+      "kind": "scene",
+      "scene": "cloudfront",
+      "notes": [
+        "Hit at the edge: the best case. Slow down on the cache boxes lighting up."
+      ],
+      "concept": true,
+      "variant": "edge",
+      "title": "Edge hit"
+    },
+    {
+      "id": "s05-scene",
+      "kind": "scene",
+      "scene": "cloudfront",
+      "notes": [
+        "Hit at the regional cache: the middle case. Why a bigger cache keeps things longer (C-20)."
+      ],
+      "concept": true,
+      "variant": "regional",
+      "title": "Regional hit"
+    },
+    {
+      "id": "s06-scene",
+      "kind": "scene",
+      "scene": "cloudfront",
+      "notes": [
+        "Miss: the worst case. The answer is cached on the way back, so the next visitor is faster (C-21)."
+      ],
+      "concept": true,
+      "variant": "miss",
+      "title": "Cache miss"
+    },
+    {
+      "id": "s07-cdn-cache-hit-and-miss-traps",
+      "kind": "concept",
+      "concept": "cdn-cache-hit-and-miss",
+      "part": "traps",
+      "notes": [
+        "The exceptions are real: S3 in the same Region, dynamic and proxy requests (C-22).",
+        "Myth: a visitor cannot force a fresh copy with a header (C-28)."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s08-cache-ttl-and-invalidation-answer",
+      "kind": "concept",
+      "concept": "cache-ttl-and-invalidation",
+      "part": "answer",
+      "notes": [
+        "Caching is a trade between speed and freshness. Say it as a trade."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s09-cache-ttl-and-invalidation-how",
+      "kind": "concept",
+      "concept": "cache-ttl-and-invalidation",
+      "part": "how",
+      "notes": [
+        "Walk the four steps. Keep the numbers in the next slide."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s10-code",
+      "kind": "code",
+      "title": "The cache policy in the template",
+      "code": {
+        "file": "infrastructure/site.yaml",
+        "start": "  CachePolicy:",
+        "end": "  Distribution:",
+        "text": "  CachePolicy:\n    Type: AWS::CloudFront::CachePolicy\n    Properties:\n      CachePolicyConfig:\n        Name: !Sub \"${ProjectName}-static\"\n        Comment: Cache static files, forward nothing to the origin\n        DefaultTTL: 3600\n        MinTTL: 0\n        MaxTTL: 86400\n        ParametersInCacheKeyAndForwardedToOrigin:\n          EnableAcceptEncodingGzip: true\n          EnableAcceptEncodingBrotli: true\n          CookiesConfig:\n            CookieBehavior: none\n          HeadersConfig:\n            HeaderBehavior: none\n          QueryStringsConfig:\n            QueryStringBehavior: none",
+        "lines": [
+          112,
+          129
+        ],
+        "lang": "yaml"
+      },
+      "bullets": [
+        "Default TTL one hour, minimum 0, maximum one day.",
+        "Nothing is forwarded to the origin: no cookies, headers or query strings.",
+        "Compression is on for gzip and Brotli."
+      ],
+      "notes": [
+        "Say that these numbers are a choice for a static page, not a rule."
+      ],
+      "claims": []
+    },
+    {
+      "id": "s11-ad-005",
+      "kind": "decision",
+      "decision": "AD-005",
+      "notes": [
+        "Second decision: security headers without code."
+      ],
+      "title": "Security headers from a response headers policy",
+      "problem": "Every response should carry security headers, with no code to maintain.",
+      "choice": "Attach a CloudFront response headers policy to the distribution.",
+      "alternative": "Headers set on the origin objects, or a CloudFront Function.",
+      "tradeoff": "Fewer custom rules than a function.",
+      "change": "Needing different headers per path.",
+      "claims": [
+        "C-14"
+      ]
+    },
+    {
+      "id": "s12-response-headers-policy-answer",
+      "kind": "concept",
+      "concept": "response-headers-policy",
+      "part": "answer",
+      "notes": [
+        "The post office stamp. One policy, every response."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s13-code",
+      "kind": "code",
+      "title": "The headers policy in the template",
+      "code": {
+        "file": "infrastructure/site.yaml",
+        "start": "  # Security headers added to every response",
+        "end": "  CachePolicy:",
+        "text": "  # Security headers added to every response, without code and without touching the origin.\n  SecurityHeadersPolicy:\n    Type: AWS::CloudFront::ResponseHeadersPolicy\n    Properties:\n      ResponseHeadersPolicyConfig:\n        Name: !Sub \"${ProjectName}-security-headers\"\n        Comment: HSTS, content type options, frame options and referrer policy\n        SecurityHeadersConfig:\n          StrictTransportSecurity:\n            AccessControlMaxAgeSec: 31536000\n            IncludeSubdomains: true\n            Preload: false\n            Override: true\n          ContentTypeOptions:\n            Override: true\n          FrameOptions:\n            FrameOption: DENY\n            Override: true\n          ReferrerPolicy:\n            ReferrerPolicy: strict-origin-when-cross-origin\n            Override: true",
+        "lines": [
+          90,
+          110
+        ],
+        "lang": "yaml"
+      },
+      "bullets": [
+        "HSTS for one year, content type options, frame options deny, and a strict referrer policy.",
+        "Override is on, so the policy wins over the origin."
+      ],
+      "notes": [
+        "Name each header in one plain sentence."
+      ],
+      "claims": [
+        "C-14"
+      ]
+    },
+    {
+      "id": "s14-response-headers-policy-traps",
+      "kind": "concept",
+      "concept": "response-headers-policy",
+      "part": "traps",
+      "notes": [
+        "One failure mode (an inference to confirm) and one myth."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s15-text",
+      "kind": "text",
+      "title": "Limits and what is not tested",
+      "kicker": "Limits",
+      "bullets": [
+        "A response header is only as good as its value; the policy does not check your content.",
+        "Live behaviour (hit ratios, header output with curl -I) is AWAITING OWNER RUN.",
+        "Cache numbers here are settings, not measurements."
+      ],
+      "notes": [
+        "Say clearly that no speed is measured yet."
+      ],
+      "claims": []
+    },
+    {
+      "id": "s16-recap",
+      "kind": "recap",
+      "title": "Recap",
+      "bullets": [
+        "A hit is answered nearby; a miss goes further and is cached for next time (C-19, C-21).",
+        "TTLs and invalidation decide how long a copy lives (C-25, C-26, C-23).",
+        "A response headers policy adds security headers with no code (C-14)."
+      ],
+      "teaser": "Next: why your files are not public, and what holds the one key.",
+      "notes": [
+        "Check question: where does a miss end up, and what happens on the way back?"
+      ]
+    }
+  ]
+}

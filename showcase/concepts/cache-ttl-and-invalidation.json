@@ -1,0 +1,90 @@
+{
+  "id": "cache-ttl-and-invalidation",
+  "title": "How long a copy lives: TTL and invalidation",
+  "service": "Amazon CloudFront",
+  "video": "cloudfront",
+  "tagline": "Caching is a trade between speed and freshness, and you control it with TTLs, headers and invalidations.",
+  "answer": "CloudFront keeps an object until it expires. How long is decided by the cache policy's TTL settings and by the Cache-Control header from your origin. To drop it sooner you invalidate it.",
+  "analogy": {
+    "text": "A carton of milk with a use-by date. The date decides how long the shop keeps it; an invalidation is the shop pulling it off the shelf early.",
+    "limits": "A real cache may also evict an object early to make room (C-24)."
+  },
+  "how": [
+    {
+      "title": "The origin may say how long",
+      "text": "A Cache-Control max-age on an object tells CloudFront how long (in seconds) to keep it.",
+      "claims": [
+        "C-26"
+      ]
+    },
+    {
+      "title": "The policy sets the bounds",
+      "text": "With a minimum TTL of 0, CloudFront caches for the lesser of max-age and the maximum TTL. Without max-age it uses the default TTL.",
+      "claims": [
+        "C-26"
+      ]
+    },
+    {
+      "title": "After expiry it asks again",
+      "text": "The next request makes CloudFront check with the origin: 304 Not Modified if the copy is current, or 200 with the new file.",
+      "claims": [
+        "C-27"
+      ]
+    },
+    {
+      "title": "Or remove it early",
+      "text": "An invalidation removes the object from both edge and regional caches; the next request goes to the origin.",
+      "claims": [
+        "C-23"
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "text": "Without a cache policy the default TTL is 24 hours; AWS recommends managing duration through the cache policy.",
+      "source": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html",
+      "claim": "C-25"
+    }
+  ],
+  "failure": [
+    {
+      "symptom": "Visitors still see an old page after a deploy",
+      "cause": "The old copy has not expired.",
+      "fix": "Invalidate after the deploy; the example workflow does this (claim C-23)."
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong": "A longer TTL is always better.",
+      "right": "Longer means faster and lighter on the origin, shorter means fresher; it is a trade-off AWS describes as a balance (C-25, C-26)."
+    }
+  ],
+  "notUseWhen": [
+    "Content that changes every request and must always be fresh."
+  ],
+  "alternatives": [
+    "Short TTLs, or stale-while-revalidate, when a little staleness is acceptable (documented by AWS in the same guide)."
+  ],
+  "inProject": [
+    "cdn"
+  ],
+  "claims": [
+    "C-23",
+    "C-24",
+    "C-25",
+    "C-26",
+    "C-27"
+  ],
+  "sources": [
+    {
+      "label": "Manage how long content stays in the cache",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html"
+    },
+    {
+      "label": "How CloudFront delivers content",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html"
+    }
+  ],
+  "version": "0.1",
+  "status": "draft, independent fact-check pending"
+}

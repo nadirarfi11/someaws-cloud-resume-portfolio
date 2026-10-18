@@ -1,0 +1,109 @@
+{
+  "id": "cloudformation-stacks-and-cross-region-values",
+  "title": "CloudFormation stacks and cross-Region values",
+  "service": "AWS CloudFormation",
+  "video": "https-certificates",
+  "tagline": "Two small templates, two Regions, and how a value gets from one to the other.",
+  "answer": "A stack is one deployed template. Export and Fn::ImportValue share values between stacks only in the same account and Region, so a value that crosses Regions, such as a certificate ARN, is passed as a parameter or read with Fn::GetStackOutput.",
+  "analogy": {
+    "text": "Two notebooks in two offices. A note in one cannot be read from the other; someone has to copy it across, or look it up deliberately.",
+    "limits": "Copying by hand is what a parameter is. GetStackOutput looks it up for you, but loses the safety checks."
+  },
+  "how": [
+    {
+      "title": "One template, one stack",
+      "text": "The certificate template creates a stack in us-east-1; the site template creates a stack in your Region.",
+      "scene": "two-stacks",
+      "step": 0,
+      "claims": [
+        "C-07"
+      ]
+    },
+    {
+      "title": "Exports stay in their Region",
+      "text": "Export names are unique within a Region, and Export with Fn::ImportValue is limited to the same account and Region.",
+      "scene": "two-stacks",
+      "step": 3,
+      "claims": [
+        "C-35"
+      ]
+    },
+    {
+      "title": "Cross the gap with a parameter",
+      "text": "The certificate stack outputs the ARN; you pass it to the site stack as a parameter. Fn::GetStackOutput can reference outputs across Regions without a parameter.",
+      "scene": "two-stacks",
+      "step": 4,
+      "claims": [
+        "C-35",
+        "R-08"
+      ]
+    },
+    {
+      "title": "What you give up",
+      "text": "Imports are strong references: you cannot delete or change an exporting stack's output while it is imported. GetStackOutput is a weak reference with no referential integrity.",
+      "scene": "two-stacks",
+      "step": 5,
+      "claims": [
+        "C-36"
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "text": "Export names must be unique within a Region per account.",
+      "source": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-exports.html",
+      "claim": "C-35"
+    },
+    {
+      "text": "You cannot delete or change an export that another stack imports.",
+      "source": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-exports.html",
+      "claim": "C-36"
+    }
+  ],
+  "failure": [
+    {
+      "symptom": "ImportValue cannot find a value from a stack in another Region",
+      "cause": "Export and ImportValue are limited to the same account and Region.",
+      "fix": "Pass the value as a parameter, or use Fn::GetStackOutput (claim C-35)."
+    },
+    {
+      "symptom": "A stack cannot be deleted",
+      "cause": "Another stack imports one of its exported outputs.",
+      "fix": "Remove the imports first (claim C-36)."
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong": "Exports work across Regions.",
+      "right": "They are limited to the same account and Region (C-35)."
+    }
+  ],
+  "notUseWhen": [
+    "You need loops, abstractions or shared constructs: the decision log says to consider CDK then (AD-007)."
+  ],
+  "alternatives": [
+    "CDK (used on nadirarfi.com), Terraform (not chosen for this project)."
+  ],
+  "inProject": [
+    "cert",
+    "cdn"
+  ],
+  "claims": [
+    "C-07",
+    "C-35",
+    "C-36",
+    "R-08"
+  ],
+  "sources": [
+    {
+      "label": "CloudFormation: get exported outputs from a deployed stack",
+      "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-exports.html"
+    },
+    {
+      "label": "Requirements for using SSL/TLS certificates with CloudFront",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html"
+    }
+  ],
+  "version": "0.1",
+  "status": "draft, independent fact-check pending"
+}

@@ -1,0 +1,111 @@
+{
+  "id": "cdn-cache-hit-and-miss",
+  "title": "CDN cache hit and miss",
+  "service": "Amazon CloudFront",
+  "video": "cloudfront",
+  "tagline": "A cache hit is answered from a copy nearby; a miss has to go further, and the answer is kept for next time.",
+  "answer": "CloudFront answers from a cached copy at the location nearest the visitor when it has one (a hit). When it does not, it asks a bigger regional cache, and then your origin, and keeps the answer for the next visitor.",
+  "analogy": {
+    "text": "A neighbourhood shop, a regional warehouse and the factory. The shop sells from its shelf; if it has run out it asks the warehouse; only if the warehouse has none does anyone phone the factory.",
+    "limits": "Shops restock on a schedule you do not control. A cache keeps an object until it expires, is evicted or is invalidated."
+  },
+  "how": [
+    {
+      "title": "Edge hit",
+      "text": "DNS routes the request to the edge location that can best serve it. CloudFront checks its cache there; if the object is present it returns it.",
+      "scene": "cloudfront/edge",
+      "step": 0,
+      "claims": [
+        "C-19"
+      ]
+    },
+    {
+      "title": "Regional hit",
+      "text": "If the edge location does not have it, it typically asks the nearest regional edge cache, which has a larger cache so objects stay there longer.",
+      "scene": "cloudfront/regional",
+      "step": 0,
+      "claims": [
+        "C-20"
+      ]
+    },
+    {
+      "title": "Miss",
+      "text": "If neither has it, CloudFront forwards the request to the origin. The object comes back through the regional cache to the edge location and is cached in both.",
+      "scene": "cloudfront/miss",
+      "step": 0,
+      "claims": [
+        "C-21"
+      ]
+    },
+    {
+      "title": "Exceptions",
+      "text": "When the origin is an S3 bucket and the best regional cache is in the same Region as the bucket, the edge location goes directly to the bucket. Proxy methods and dynamic requests also skip the regional cache.",
+      "scene": "cloudfront/miss",
+      "step": 3,
+      "claims": [
+        "C-22"
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "text": "A POP might evict a file that is not requested often before it expires.",
+      "source": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html",
+      "claim": "C-24"
+    },
+    {
+      "text": "Proxy HTTP methods and dynamic requests go directly to the origin.",
+      "source": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html",
+      "claim": "C-22"
+    }
+  ],
+  "failure": [
+    {
+      "symptom": "A change you made does not show up",
+      "cause": "The old object is still cached and has not expired.",
+      "fix": "Wait for it to expire, or invalidate it: an invalidation removes the object from edge and regional caches (claim C-23)."
+    }
+  ],
+  "misconceptions": [
+    {
+      "wrong": "Visitors can force a fresh copy by sending a no-cache header.",
+      "right": "CloudFront ignores Cache-Control and Pragma headers in a viewer's GET request (C-28)."
+    },
+    {
+      "wrong": "Every miss always passes through the regional cache.",
+      "right": "Not always: for an S3 origin in the same Region as the regional cache, and for dynamic or proxy requests, the edge goes straight to the origin (C-22)."
+    }
+  ],
+  "notUseWhen": [
+    "Content that must never be served from a copy; use short or no caching, or no CDN (the choice is yours)."
+  ],
+  "alternatives": [
+    "Serving directly from the bucket, which gives up the speed and the private-bucket design of this project."
+  ],
+  "inProject": [
+    "cdn",
+    "site-bucket",
+    "visitor"
+  ],
+  "claims": [
+    "C-19",
+    "C-20",
+    "C-21",
+    "C-22",
+    "C-23",
+    "C-24",
+    "C-28"
+  ],
+  "sources": [
+    {
+      "label": "How CloudFront delivers content",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html"
+    },
+    {
+      "label": "Manage how long content stays in the cache",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html"
+    }
+  ],
+  "version": "0.1",
+  "status": "draft, independent fact-check pending"
+}
