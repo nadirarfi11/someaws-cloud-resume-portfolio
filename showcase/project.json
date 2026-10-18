@@ -186,72 +186,6 @@
       }
     ]
   },
-  "guide": {
-    "intro": "A path from reading the code to a running site, and back to nothing. Every step below is written from the templates and has not been run against a real account yet.",
-    "steps": [
-      {
-        "title": "Get your own sandbox ready",
-        "text": "Use an AWS account you own and a small budget alert. Never use an employer's or a client's account. You also need a domain with a Route 53 hosted zone and an empty GitHub repository for your site."
-      },
-      {
-        "title": "Read the requirements and decisions",
-        "text": "Start with what the design promises and why. It takes ten minutes and makes the templates much easier to follow.",
-        "files": [
-          "docs/requirements.md",
-          "docs/decisions.md"
-        ]
-      },
-      {
-        "title": "Check the templates without touching AWS",
-        "text": "Lint both templates on your own machine with cfn-lint. This needs no account and costs nothing.",
-        "files": [
-          "infrastructure/certificate.yaml",
-          "infrastructure/site.yaml"
-        ]
-      },
-      {
-        "title": "Fill in your own values",
-        "text": "Copy the example parameters file and replace every placeholder: domain, hosted zone ID, bucket name and your GitHub repository.",
-        "files": [
-          "infrastructure/parameters.example.json"
-        ]
-      },
-      {
-        "title": "Create the certificate first",
-        "text": "Deploy the certificate template in us-east-1, whichever Region you use for the rest. CloudFront can only use certificates from there. Wait until it is issued, then keep its ARN.",
-        "files": [
-          "infrastructure/certificate.yaml"
-        ]
-      },
-      {
-        "title": "Create the site",
-        "text": "Deploy the site template with your parameters and the certificate ARN. It creates the bucket, the distribution, the headers, the DNS record and the deploy role. The role template needs IAM capabilities acknowledged.",
-        "files": [
-          "infrastructure/site.yaml"
-        ]
-      },
-      {
-        "title": "Tell GitHub where to deploy",
-        "text": "Set the four repository variables the workflow reads: AWS_REGION, DEPLOY_ROLE_ARN, SITE_BUCKET and DISTRIBUTION_ID. Check the action versions in the workflow against their current docs before you trust it.",
-        "files": [
-          ".github/workflows/deploy.yml"
-        ]
-      },
-      {
-        "title": "Push, then look",
-        "text": "Push the site folder to main. The workflow uploads the files and clears the CloudFront cache. Open your domain, then check that the bucket's own address refuses direct requests.",
-        "files": [
-          "site/"
-        ]
-      }
-    ],
-    "cleanup": [
-      "Empty the site bucket, then delete the site stack.",
-      "Delete the certificate stack in us-east-1.",
-      "Check the Route 53 hosted zone: a hosted zone itself costs money each month, so delete it too if you created it just for this.",
-      "Look at the billing page the next day to confirm nothing is still running."
-    ]
-  },
   "learn": [
     {
       "title": "Follow one visitor from address to page",
@@ -294,7 +228,17 @@
         "dns-alias-vs-cname",
         "global-vs-regional-services"
       ],
-      "youtube": null
+      "youtube": null,
+      "serviceIds": [
+        "route53"
+      ],
+      "componentIds": [
+        "visitor",
+        "dns"
+      ],
+      "viewIds": [
+        "request-flow"
+      ]
     },
     {
       "id": "cloudfront",
@@ -311,7 +255,15 @@
         "cache-ttl-and-invalidation",
         "response-headers-policy"
       ],
-      "youtube": null
+      "youtube": null,
+      "serviceIds": [
+        "cloudfront"
+      ],
+      "componentIds": [
+        "cdn",
+        "headers-policy"
+      ],
+      "viewIds": []
     },
     {
       "id": "private-bucket",
@@ -327,7 +279,15 @@
         "origin-access-control",
         "oac-vs-oai-and-website-endpoints"
       ],
-      "youtube": null
+      "youtube": null,
+      "serviceIds": [
+        "s3",
+        "cloudfront"
+      ],
+      "componentIds": [
+        "site-bucket"
+      ],
+      "viewIds": []
     },
     {
       "id": "https-certificates",
@@ -345,7 +305,15 @@
         "the-us-east-1-rule",
         "cloudformation-stacks-and-cross-region-values"
       ],
-      "youtube": null
+      "youtube": null,
+      "serviceIds": [
+        "acm",
+        "cloudformation"
+      ],
+      "componentIds": [
+        "cert"
+      ],
+      "viewIds": []
     },
     {
       "id": "deploy-and-cost",
@@ -362,7 +330,57 @@
         "oidc-trust-and-the-sub-condition",
         "least-privilege-deploy-role"
       ],
-      "youtube": null
+      "youtube": null,
+      "serviceIds": [
+        "iam"
+      ],
+      "componentIds": [
+        "github-actions",
+        "deploy-role"
+      ],
+      "viewIds": [
+        "deployment",
+        "security",
+        "failure-handling"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "id": "route53",
+      "name": "Amazon Route 53",
+      "icon": "route53",
+      "role": "DNS: points your domain at CloudFront"
+    },
+    {
+      "id": "cloudfront",
+      "name": "Amazon CloudFront",
+      "icon": "cloudfront",
+      "role": "CDN: serves your site from a copy near the visitor"
+    },
+    {
+      "id": "s3",
+      "name": "Amazon S3",
+      "icon": "s3",
+      "role": "Private storage for the site files"
+    },
+    {
+      "id": "acm",
+      "name": "AWS Certificate Manager",
+      "icon": "acm",
+      "role": "The HTTPS certificate, renewed for you"
+    },
+    {
+      "id": "iam",
+      "name": "AWS IAM",
+      "icon": "iam",
+      "role": "The deploy role and who may assume it"
+    },
+    {
+      "id": "cloudformation",
+      "name": "AWS CloudFormation",
+      "icon": "cloudformation",
+      "role": "Creates everything from two templates"
     }
   ]
 }
