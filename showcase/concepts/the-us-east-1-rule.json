@@ -13,7 +13,7 @@
     {
       "title": "Pick the Region by the service",
       "text": "The certificate for CloudFront must be in us-east-1, whichever Region holds your bucket.",
-      "scene": "two-stacks",
+      "scene": "two-regions",
       "step": 0,
       "claims": [
         "C-07"
@@ -22,7 +22,7 @@
     {
       "title": "Two templates",
       "text": "That is why the project has a separate certificate template to deploy in us-east-1, and a site template for everything else.",
-      "scene": "two-stacks",
+      "scene": "two-regions",
       "step": 1,
       "claims": [
         "C-07"
@@ -31,7 +31,7 @@
     {
       "title": "Same pattern, different services",
       "text": "CloudFront and ACM for CloudFront also have their control planes in us-east-1, the pattern of global services.",
-      "scene": "two-stacks",
+      "scene": "two-regions",
       "step": 2,
       "claims": [
         "C-33"

@@ -13,7 +13,7 @@
     {
       "title": "One template, one stack",
       "text": "The certificate template creates a stack in us-east-1; the site template creates a stack in your Region.",
-      "scene": "two-stacks",
+      "scene": "two-regions",
       "step": 0,
       "claims": [
         "C-07"
@@ -22,8 +22,8 @@
     {
       "title": "Exports stay in their Region",
       "text": "Export names are unique within a Region, and Export with Fn::ImportValue is limited to the same account and Region.",
-      "scene": "two-stacks",
-      "step": 3,
+      "scene": "cross-region-values",
+      "step": 0,
       "claims": [
         "C-35"
       ]
@@ -31,8 +31,8 @@
     {
       "title": "Cross the gap with a parameter",
       "text": "The certificate stack outputs the ARN; you pass it to the site stack as a parameter. Fn::GetStackOutput can reference outputs across Regions without a parameter.",
-      "scene": "two-stacks",
-      "step": 4,
+      "scene": "cross-region-values",
+      "step": 1,
       "claims": [
         "C-35",
         "R-08"
@@ -41,8 +41,8 @@
     {
       "title": "What you give up",
       "text": "Imports are strong references: you cannot delete or change an exporting stack's output while it is imported. GetStackOutput is a weak reference with no referential integrity.",
-      "scene": "two-stacks",
-      "step": 5,
+      "scene": "cross-region-values",
+      "step": 2,
       "claims": [
         "C-36"
       ]

@@ -79,14 +79,14 @@
       "conceptSlide": true
     },
     {
-      "id": "s06-acm-dns-validation-and-renewal-how",
-      "kind": "concept",
-      "concept": "acm-dns-validation-and-renewal",
-      "part": "how",
+      "id": "s06-scene",
+      "kind": "scene",
+      "scene": "certificate-issuance",
       "notes": [
-        "Four steps. Say the two numbers: 30 minutes and 72 hours (C-30)."
+        "Five steps, from request to renewal. Say the two numbers: 30 minutes and 72 hours."
       ],
-      "conceptSlide": true
+      "concept": true,
+      "title": "From request to renewal"
     },
     {
       "id": "s07-code",
@@ -135,14 +135,14 @@
       "conceptSlide": true
     },
     {
-      "id": "s10-the-us-east-1-rule-how",
-      "kind": "concept",
-      "concept": "the-us-east-1-rule",
-      "part": "how",
+      "id": "s10-scene",
+      "kind": "scene",
+      "scene": "two-regions",
       "notes": [
-        "Link back to video 1: this is the global-services pattern, applied to your project (C-33)."
+        "Link back to video 1: this is the global-services pattern, applied to your project."
       ],
-      "conceptSlide": true
+      "concept": true,
+      "title": "Two stacks, two Regions"
     },
     {
       "id": "s11-the-us-east-1-rule-traps",
@@ -185,14 +185,14 @@
       "conceptSlide": true
     },
     {
-      "id": "s14-cloudformation-stacks-and-cross-region-values-how",
-      "kind": "concept",
-      "concept": "cloudformation-stacks-and-cross-region-values",
-      "part": "how",
+      "id": "s14-scene",
+      "kind": "scene",
+      "scene": "cross-region-values",
       "notes": [
-        "Four steps. The key one: exports stay in their Region (C-35)."
+        "Three steps. The key one: exports stay in their Region."
       ],
-      "conceptSlide": true
+      "concept": true,
+      "title": "Passing a value between Regions"
     },
     {
       "id": "s15-code",

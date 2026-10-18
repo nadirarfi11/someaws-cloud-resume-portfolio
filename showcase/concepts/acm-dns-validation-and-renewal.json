@@ -41,9 +41,10 @@
       "title": "Renewal is automatic",
       "text": "ACM renews automatically as long as the certificate is in use and the CNAME stays in place.",
       "scene": "certificate-issuance",
-      "step": 3,
+      "step": 4,
       "claims": [
-        "C-29"
+        "C-29",
+        "C-31"
       ]
     }
   ],

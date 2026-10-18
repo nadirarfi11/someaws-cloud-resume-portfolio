@@ -12,11 +12,11 @@
   "how": [
     {
       "title": "Two planes",
-      "text": "AWS services separate a control plane, which handles creating and changing resources, from a data plane, which serves traffic.",
+      "text": "AWS services keep a control plane, which handles creating and changing resources, apart from a data plane, which serves traffic. Global services follow the same pattern.",
       "scene": "global-vs-regional",
       "step": 0,
       "claims": [
-        "C-32"
+        "C-41"
       ]
     },
     {
@@ -89,7 +89,8 @@
   "claims": [
     "C-32",
     "C-33",
-    "C-34"
+    "C-34",
+    "C-41"
   ],
   "sources": [
     {

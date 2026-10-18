@@ -97,14 +97,15 @@
       "conceptSlide": true
     },
     {
-      "id": "s07-dns-alias-vs-cname-how",
-      "kind": "concept",
-      "concept": "dns-alias-vs-cname",
-      "part": "how",
+      "id": "s07-scene",
+      "kind": "scene",
+      "scene": "alias-vs-cname",
       "notes": [
-        "Three small steps. The third is the odd one: a fixed hosted zone ID for CloudFront."
+        "Six small steps. The fourth is the one to remember: a CNAME cannot be used at the bare domain.",
+        "The fifth is the odd one: a fixed hosted zone ID for CloudFront."
       ],
-      "conceptSlide": true
+      "concept": true,
+      "title": "Alias record or CNAME?"
     },
     {
       "id": "s08-code",
@@ -156,15 +157,15 @@
       "conceptSlide": true
     },
     {
-      "id": "s11-global-vs-regional-services-how",
-      "kind": "concept",
-      "concept": "global-vs-regional-services",
-      "part": "how",
+      "id": "s11-scene",
+      "kind": "scene",
+      "scene": "global-vs-regional",
       "notes": [
         "Control plane means the part where you create and change things. Data plane means the part that serves traffic.",
         "Name the three services in this project that have their control plane in us-east-1."
       ],
-      "conceptSlide": true
+      "concept": true,
+      "title": "Control plane and data plane"
     },
     {
       "id": "s12-global-vs-regional-services-traps",

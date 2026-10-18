@@ -33,9 +33,10 @@
       "title": "The target is fixed for CloudFront",
       "text": "The alias target's hosted zone ID for a CloudFront distribution is Z2FDTNDATAQYW2, and the alias can only be created in a public hosted zone.",
       "scene": "alias-vs-cname",
-      "step": 1,
+      "step": 4,
       "claims": [
-        "C-17"
+        "C-17",
+        "C-18"
       ]
     }
   ],
