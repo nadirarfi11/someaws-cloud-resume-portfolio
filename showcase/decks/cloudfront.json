@@ -146,8 +146,8 @@
       "problem": "Every response should carry security headers, with no code to maintain.",
       "choice": "Attach a CloudFront response headers policy to the distribution.",
       "alternative": "Headers set on the origin objects, or a CloudFront Function.",
-      "tradeoff": "Fewer custom rules than a function.",
-      "change": "Needing different headers per path.",
+      "tradeoff": "A policy applies header values to the responses of the cache behaviors it is attached to (C-14); it runs no code.",
+      "change": "Needing logic that depends on the request or the response content (inference).",
       "claims": [
         "C-14"
       ]

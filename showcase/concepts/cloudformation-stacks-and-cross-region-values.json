@@ -4,7 +4,7 @@
   "service": "AWS CloudFormation",
   "video": "https-certificates",
   "tagline": "Two small templates, two Regions, and how a value gets from one to the other.",
-  "answer": "A stack is one deployed template. Export and Fn::ImportValue share values between stacks only in the same account and Region, so a value that crosses Regions, such as a certificate ARN, is passed as a parameter or read with Fn::GetStackOutput.",
+  "answer": "A stack is a collection of AWS resources managed as a single unit, created from a template (C-46). Export and Fn::ImportValue share values between stacks only in the same account and Region, so a value that crosses Regions, such as a certificate ARN, is passed as a parameter or read with Fn::GetStackOutput.",
   "analogy": {
     "text": "Two notebooks in two offices. A note in one cannot be read from the other; someone has to copy it across, or look it up deliberately.",
     "limits": "Copying by hand is what a parameter is. GetStackOutput looks it up for you, but loses the safety checks."
@@ -92,12 +92,17 @@
     "C-07",
     "C-35",
     "C-36",
+    "C-46",
     "R-08"
   ],
   "sources": [
     {
       "label": "CloudFormation: get exported outputs from a deployed stack",
       "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-exports.html"
+    },
+    {
+      "label": "CloudFormation: stacks",
+      "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacks.html"
     },
     {
       "label": "Requirements for using SSL/TLS certificates with CloudFront",

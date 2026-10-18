@@ -5,7 +5,7 @@
   "status": "draft",
   "revision": "0.1",
   "diagramVersion": "1",
-  "verified": "2026-10-17",
+  "verified": "2026-10-18",
   "pillarsReviewed": [],
   "diagram": {
     "title": "Resume portfolio on AWS",
@@ -197,11 +197,11 @@
     },
     {
       "title": "Why the bucket stays private",
-      "text": "Only CloudFront may read the files, and it proves who it is by signing each request. The deck breaks it on purpose so you see what an unsigned request gets."
+      "text": "The bucket policy lets CloudFront read the files, for this one distribution, and CloudFront proves who it is by signing each request. The deck breaks it on purpose so you see what happens without a signature."
     },
     {
       "title": "How to deploy without a stored key, and what each part may do",
-      "text": "GitHub proves which workflow is asking and AWS hands back a short-lived token, so no secret sits in the repository. Each part then has one narrow job and one narrow permission."
+      "text": "GitHub proves which workflow is asking and AWS hands back a short-lived token, so no long-lived secret sits in the repository. In this design the deploy role is scoped to one repository and branch."
     },
     {
       "title": "How the design lines up with the six Well-Architected pillars",
@@ -209,7 +209,7 @@
     },
     {
       "title": "What it would cost, and what drives the cost",
-      "text": "A live estimate from AWS's public prices. Change the visits, page weight and cache hit ratio and watch which line dominates."
+      "text": "A live estimate from AWS's public price list. Change the visits, page weight and cache hit ratio and watch which line dominates."
     }
   ],
   "audience": "You have used a website but never built the hosting behind one. You do not need to know AWS.",
@@ -267,8 +267,8 @@
     },
     {
       "id": "private-bucket",
-      "title": "One door into a private bucket",
-      "summary": "Learn why your files are not public, who holds the one key, and what breaks without it.",
+      "title": "A private bucket, read through CloudFront",
+      "summary": "Learn why your files are not public, which request the bucket policy allows, and what happens without a signature.",
       "minutes": 8,
       "planned": true,
       "deck": "deck",
@@ -292,7 +292,7 @@
     {
       "id": "https-certificates",
       "title": "HTTPS for your domain: certificates and two stacks",
-      "summary": "See how a certificate is issued and renewed, and why it has to live in us-east-1 even if nothing else does.",
+      "summary": "See how a certificate is issued and renewed, and the rule that it has to be requested in us-east-1 even if nothing else is.",
       "minutes": 8,
       "planned": true,
       "deck": "deck",

@@ -3,7 +3,7 @@
   "title": "The us-east-1 rule",
   "service": "AWS Certificate Manager, Amazon CloudFront",
   "video": "https-certificates",
-  "tagline": "CloudFront can only use a certificate that lives in us-east-1, even if everything else of yours is elsewhere.",
+  "tagline": "To use an ACM certificate with CloudFront, request it in us-east-1, even if the rest of your site is elsewhere.",
   "answer": "To use an ACM certificate with CloudFront between viewers and CloudFront, request or import it in US East (N. Virginia), us-east-1.",
   "analogy": {
     "text": "A passport office that only issues one kind of stamp in one city. Your home can be anywhere, but that stamp is only ever applied there.",
@@ -30,7 +30,7 @@
     },
     {
       "title": "Same pattern, different services",
-      "text": "CloudFront and ACM for CloudFront also have their control planes in us-east-1, the pattern of global services.",
+      "text": "CloudFront and ACM for CloudFront also have their control planes in us-east-1. The documentation states the certificate rule, not the reason for it.",
       "scene": "two-regions",
       "step": 2,
       "claims": [

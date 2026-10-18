@@ -1,6 +1,6 @@
 {
   "id": "private-bucket",
-  "title": "One door into a private bucket",
+  "title": "A private bucket, read through CloudFront",
   "playlist": "Build a resume site on AWS",
   "episode": 3,
   "minutes": 8,
@@ -8,10 +8,10 @@
     {
       "id": "s01-title",
       "kind": "title",
-      "title": "One door into a private bucket",
+      "title": "A private bucket, read through CloudFront",
       "kicker": "Video 3 of 5 · Build a resume site on AWS",
       "bullets": [
-        "Learn why your files are not public, who holds the one key, and what breaks without it."
+        "Learn why your files are not public, which request the bucket policy allows, and what happens without a signature."
       ],
       "notes": [
         "Your files live in S3. Why can't I just open the bucket's address?"
@@ -24,8 +24,8 @@
       "kicker": "The problem",
       "bullets": [
         "A website needs to read your files.",
-        "But a public bucket lets anyone read them, forever.",
-        "The design: keep it private and let one thing in: CloudFront (R-01)."
+        "But a public bucket lets anyone read them.",
+        "The design: keep it private and let CloudFront read it (R-01)."
       ],
       "notes": [
         "Frame it as a design choice, not a rule."
@@ -84,12 +84,12 @@
       "kind": "scene",
       "scene": "bucket",
       "notes": [
-        "Follow the signed request through the door.",
+        "Follow the signed request to the bucket.",
         "Point at the bucket policy: it names one distribution."
       ],
       "concept": true,
       "variant": "oac",
-      "title": "The one door"
+      "title": "The bucket policy"
     },
     {
       "id": "s07-scene",
@@ -120,7 +120,7 @@
       },
       "bullets": [
         "The policy allows only s3:GetObject, only for the CloudFront service principal, only for this distribution (C-03).",
-        "The OAC signs every request with SigV4 (signing behaviour: always, C-04).",
+        "The OAC is set to always sign, with SigV4, as in AWS's CloudFormation example; with always-sign the connection to S3 is HTTPS (C-04).",
         "The bucket itself has the public access block on and Bucket owner enforced (C-05)."
       ],
       "notes": [
@@ -197,7 +197,7 @@
       "bullets": [
         "The bucket is private and not a website endpoint (C-05).",
         "CloudFront signs its requests; the bucket policy names the distribution (C-03).",
-        "Unsigned requests get errors (C-06)."
+        "With the never-sign setting on a private bucket, CloudFront cannot read the origin (C-06)."
       ],
       "teaser": "Next: HTTPS on your own domain, why the certificate must live in us-east-1, and two stacks in two Regions.",
       "notes": [

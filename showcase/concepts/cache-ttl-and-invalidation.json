@@ -56,7 +56,7 @@
   "misconceptions": [
     {
       "wrong": "A longer TTL is always better.",
-      "right": "Longer means faster and lighter on the origin, shorter means fresher; it is a trade-off AWS describes as a balance (C-25, C-26)."
+      "right": "A longer duration means files are more likely to be served from the edge cache and the origin has less load; a shorter one serves fresher content. AWS describes caching as a balance between performance and freshness (C-47, C-25)."
     }
   ],
   "notUseWhen": [
@@ -73,7 +73,9 @@
     "C-24",
     "C-25",
     "C-26",
-    "C-27"
+    "C-27",
+    "C-45",
+    "C-47"
   ],
   "sources": [
     {
@@ -83,6 +85,10 @@
     {
       "label": "How CloudFront delivers content",
       "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html"
+    },
+    {
+      "label": "CloudFront: invalidate files to remove content",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html"
     }
   ],
   "version": "0.1",

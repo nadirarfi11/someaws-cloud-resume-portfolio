@@ -24,13 +24,15 @@
       "kicker": "The problem",
       "bullets": [
         "How does GitHub deploy to your AWS account without a password sitting in GitHub?",
-        "The answer is a short-lived token and a narrow role (C-10)."
+        "The answer is a short-lived token (C-40) and a role scoped to one repository and branch (R-03). No long-lived secret is stored (C-10)."
       ],
       "notes": [
-        "Promise: no stored AWS key, and what 'narrow' means."
+        "Promise: no stored AWS key, and what 'scoped' means."
       ],
       "claims": [
-        "C-10"
+        "C-10",
+        "C-40",
+        "R-03"
       ]
     },
     {
@@ -40,7 +42,7 @@
       "kicker": "Requirements",
       "bullets": [
         "Publish through a CI workflow without stored AWS keys (FR-04).",
-        "The role can only write this bucket, only from one repository and branch (NFR-SEC-02)."
+        "In this design the role's policy names only this bucket, and only one repository and branch can assume it (NFR-SEC-02)."
       ],
       "notes": [
         "The live check: a run from the allowed branch assumes the role, another branch cannot. AWAITING OWNER RUN."
@@ -132,7 +134,7 @@
         "lang": "yaml"
       },
       "bullets": [
-        "The audience must be sts.amazonaws.com for the official action (C-38).",
+        "Use sts.amazonaws.com as the audience for the official action (C-38).",
         "The sub condition names one repository and one branch (C-12, R-03).",
         "If an existing provider ARN is given it is reused, otherwise one is created (C-13)."
       ],
@@ -242,7 +244,7 @@
       "kicker": "Limits",
       "bullets": [
         "No deploy has run; the deploy role and trust policy are untested.",
-        "Cost is an estimate from public price lists with stated assumptions; no real bill exists.",
+        "Cost is an estimate from AWS's public price list (C-54, C-55) with stated assumptions; no real bill exists.",
         "No Well-Architected review has been done."
       ],
       "notes": [
@@ -255,15 +257,15 @@
       "kind": "recap",
       "title": "Recap",
       "bullets": [
-        "A workflow gets a short-lived token; there is no stored key (C-10).",
+        "A workflow gets a short-lived token (C-40); there is no long-lived key in GitHub secrets (C-10).",
         "The sub condition limits who can assume the role (C-12).",
-        "The role can do only what the deploy needs (R-02).",
+        "In this design the role's policy names only this bucket and this distribution (R-02, to be tested).",
         "Cost is an estimate, and the design has not been reviewed against the pillars."
       ],
-      "teaser": "That is the playlist. You can now explain every part of a secure static site on AWS. The source code and a build-it-yourself guide are on the project page.",
+      "teaser": "That is the playlist. You can now explain each part of this design. The source code is linked from the project page.",
       "notes": [
         "Check question: what would happen if the sub condition named a different branch?",
-        "Point to the source code and the guide."
+        "Point to the source code on the project page."
       ]
     }
   ]

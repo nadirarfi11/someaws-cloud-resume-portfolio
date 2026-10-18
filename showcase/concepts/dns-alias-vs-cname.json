@@ -6,7 +6,7 @@
   "tagline": "An alias record points your domain straight at AWS, even the bare domain a CNAME cannot.",
   "answer": "Use a Route 53 alias record to point your domain at a CloudFront distribution. Unlike a CNAME it works for the root domain, and Route 53 does not charge for alias queries to CloudFront distributions.",
   "analogy": {
-    "text": "A CNAME is a forwarding note: \"for this name, go and ask that other name\". An alias is a shortcut Route 53 follows for you, so the visitor gets the answer as if it lived at your own name.",
+    "text": "A CNAME is a forwarding note: \"for this name, go and ask that other name\". An alias lets your own domain name answer with the CloudFront distribution's address directly.",
     "limits": "An analogy only: the exact behaviour is in the steps and sources below."
   },
   "how": [

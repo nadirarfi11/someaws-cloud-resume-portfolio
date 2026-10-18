@@ -28,7 +28,7 @@
         "And CloudFront has a rule about where it lives (C-07)."
       ],
       "notes": [
-        "Promise: by the end they know the rule and the reason it shapes the whole project."
+        "Promise: by the end they know the rule and the rule that shapes the whole project."
       ],
       "claims": [
         "C-07"
@@ -104,7 +104,7 @@
         "lang": "yaml"
       },
       "bullets": [
-        "ValidationMethod is DNS, and the hosted zone is given, so the validation record goes into Route 53.",
+        "ValidationMethod is DNS and the hosted zone is given. CloudFormation then handles validation automatically when the domain is hosted in Route 53 in your account (C-44).",
         "The whole resource is a handful of lines."
       ],
       "notes": [
@@ -139,7 +139,7 @@
       "kind": "scene",
       "scene": "two-regions",
       "notes": [
-        "Link back to video 1: this is the global-services pattern, applied to your project."
+        "Link back to video 1: these services' control planes are in us-east-1 too. Say clearly that the documentation states the rule, not the reason."
       ],
       "concept": true,
       "title": "Two stacks, two Regions"

@@ -3,8 +3,8 @@
   "title": "A least-privilege deploy role",
   "service": "AWS IAM",
   "video": "deploy-and-cost",
-  "tagline": "The deploy role can write this bucket and refresh the cache, and nothing else.",
-  "answer": "Give the deploy role only the permissions the deploy needs: write to this one bucket and refresh the CDN cache. That way a stolen or misused run can do very little.",
+  "tagline": "In this design the deploy role's policy names only this bucket and this distribution.",
+  "answer": "A recommendation: give the deploy role only the permissions the deploy needs. In this template its policy names one bucket, to list it and to put and delete objects, and one distribution, to refresh its cache. The set is a design choice that still has to be tested (R-02).",
   "analogy": {
     "text": "A courier with a key that opens one mailbox, not the whole building.",
     "limits": "Which permissions are 'enough' still has to be tested; this is a recommendation, not a guarantee."
@@ -38,8 +38,8 @@
       ]
     },
     {
-      "title": "Nothing else",
-      "text": "No other service, bucket or distribution is named in the role's policy.",
+      "title": "Nothing else is named",
+      "text": "In this template no other service, bucket or distribution is named in the role's policy.",
       "scene": "system/security",
       "step": 3,
       "claims": [
@@ -64,7 +64,7 @@
   "misconceptions": [
     {
       "wrong": "Least privilege means the role has no write access.",
-      "right": "It has exactly the write access the deploy needs, on this bucket only (R-02)."
+      "right": "In this design it has write access on this bucket only, and the set of permissions is a recommendation that has not been tested yet (R-02)."
     }
   ],
   "notUseWhen": [
@@ -81,12 +81,7 @@
   "claims": [
     "R-02"
   ],
-  "sources": [
-    {
-      "label": "GitHub: configuring OpenID Connect in Amazon Web Services",
-      "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws"
-    }
-  ],
+  "sources": [],
   "version": "0.1",
   "status": "draft, independent fact-check pending"
 }

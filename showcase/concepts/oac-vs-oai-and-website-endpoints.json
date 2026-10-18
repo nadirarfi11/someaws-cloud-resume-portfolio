@@ -42,8 +42,8 @@
   "failure": [
     {
       "symptom": "OAC will not work with the bucket",
-      "cause": "The bucket is configured as a website endpoint, or Object Ownership is not Bucket owner enforced.",
-      "fix": "Use a regular bucket with Bucket owner enforced (claim C-05)."
+      "cause": "The bucket is configured as a website endpoint (OAC cannot be used with one), or Object Ownership is not set as the page advises.",
+      "fix": "Use a regular bucket with Object Ownership set to Bucket owner enforced, the default for new buckets; AWS allows Bucket owner preferred if you need ACLs (claim C-05)."
     }
   ],
   "misconceptions": [

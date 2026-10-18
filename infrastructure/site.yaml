@@ -191,7 +191,7 @@ Resources:
         HostedZoneId: Z2FDTNDATAQYW2
         EvaluateTargetHealth: false
 
-  # GitHub Actions deploys with short-lived credentials from OIDC. An account can hold one provider per URL,
+  # GitHub Actions deploys with a short-lived access token from OIDC. An account can hold one provider per URL,
   # so reuse an existing one when its ARN is given.
   GitHubOidcProvider:
     Type: AWS::IAM::OIDCProvider

@@ -4,7 +4,7 @@
   "service": "Amazon CloudFront",
   "video": "cloudfront",
   "tagline": "A cache hit is answered from a copy nearby; a miss has to go further, and the answer is kept for next time.",
-  "answer": "CloudFront answers from a cached copy at the location nearest the visitor when it has one (a hit). When it does not, it asks a bigger regional cache, and then your origin, and keeps the answer for the next visitor.",
+  "answer": "CloudFront answers from a cached copy at the location that can best serve the visitor, typically the nearest, when it has one (a hit). When it does not, it asks a bigger regional cache, and then your origin, and keeps the answer for the next visitor.",
   "analogy": {
     "text": "A neighbourhood shop, a regional warehouse and the factory. The shop sells from its shelf; if it has run out it asks the warehouse; only if the warehouse has none does anyone phone the factory.",
     "limits": "Shops restock on a schedule you do not control. A cache keeps an object until it expires, is evicted or is invalidated."
@@ -63,7 +63,7 @@
     {
       "symptom": "A change you made does not show up",
       "cause": "The old object is still cached and has not expired.",
-      "fix": "Wait for it to expire, or invalidate it: an invalidation removes the object from edge and regional caches (claim C-23)."
+      "fix": "Wait for it to expire, or invalidate it: an invalidation removes the object from edge and regional caches (claim C-23). For frequent updates AWS recommends file versioning first, which also costs less than invalidating (claim C-45)."
     }
   ],
   "misconceptions": [
@@ -80,7 +80,7 @@
     "Content that must never be served from a copy; use short or no caching, or no CDN (the choice is yours)."
   ],
   "alternatives": [
-    "Serving directly from the bucket, which gives up the speed and the private-bucket design of this project."
+    "Serving directly from the bucket, which gives up the cache and the private-bucket design of this project."
   ],
   "inProject": [
     "cdn",

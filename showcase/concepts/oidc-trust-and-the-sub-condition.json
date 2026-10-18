@@ -3,7 +3,7 @@
   "title": "OIDC trust and the sub condition",
   "service": "AWS IAM, GitHub Actions",
   "video": "deploy-and-cost",
-  "tagline": "GitHub proves who is asking, and AWS hands back a short-lived key only to the one repository and branch you named.",
+  "tagline": "GitHub proves who is asking, AWS hands back short-lived credentials, and a condition on the token can limit this to one repository and branch.",
   "answer": "With GitHub OIDC, a workflow gets temporary AWS credentials without any long-lived key stored in GitHub. A condition on the token's sub claim in the role's trust policy limits which workflows may assume the role.",
   "analogy": {
     "text": "A hotel front desk that gives a day key to anyone who shows a valid booking from the right travel agent, for the right room, and the key stops working tonight.",
@@ -52,7 +52,7 @@
   ],
   "limits": [
     {
-      "text": "An IAM OIDC provider URL must start with https://, be case sensitive, have no port and be unique in the account.",
+      "text": "An IAM OIDC provider URL must start with https://, is case sensitive, should not contain a port number and must be unique in the account.",
       "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc.html",
       "claim": "C-13"
     }

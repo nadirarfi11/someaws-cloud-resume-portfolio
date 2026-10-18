@@ -61,7 +61,7 @@
   ],
   "failure": [
     {
-      "symptom": "You cannot create or change a global service's resources during an event in the Region hosting its control plane",
+      "symptom": "You may be unable to create or change a global service's resources during an event in the Region hosting its control plane",
       "cause": "The control plane is in a single Region.",
       "fix": "Do not depend on control plane actions in a recovery path; pre-provision, and rely on data plane operations (claim C-34)."
     }
@@ -73,7 +73,7 @@
     },
     {
       "wrong": "My site is in eu-west-1, so nothing of mine depends on us-east-1.",
-      "right": "CloudFront, Route 53 public DNS and ACM for CloudFront have their control planes in us-east-1 (C-33), which is why the certificate stack lives there."
+      "right": "CloudFront, Route 53 public DNS and ACM for CloudFront have their control planes in us-east-1 (C-33). A certificate for CloudFront has to be requested there too (C-07); the documentation states that rule, not the reason."
     }
   ],
   "notUseWhen": [

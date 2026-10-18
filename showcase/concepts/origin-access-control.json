@@ -3,11 +3,11 @@
   "title": "Origin access control (OAC)",
   "service": "Amazon CloudFront, Amazon S3",
   "video": "private-bucket",
-  "tagline": "Your files are not public: CloudFront signs its requests, and the bucket accepts only that one distribution.",
+  "tagline": "Your files are not public: CloudFront signs its requests, and the bucket policy names that one distribution.",
   "answer": "With origin access control, CloudFront sends authenticated (signed) requests to a private S3 bucket, and a bucket policy lets only that distribution read the files.",
   "analogy": {
-    "text": "A building with a locked door. Only one courier has a key card, and the card is registered to one company. Anyone else knocking gets turned away.",
-    "limits": "The 'key card' here is a signature on each request, not something that can be handed over."
+    "text": "A building with a locked door and a guest list. The list names one courier company, and the courier shows a signed pass each time.",
+    "limits": "The 'signed pass' here is a signature on each request. The analogy does not cover other ways into a bucket, such as IAM permissions."
   },
   "how": [
     {
@@ -39,7 +39,7 @@
       ]
     },
     {
-      "title": "Everything else is refused",
+      "title": "What happens without signing",
       "text": "With the never-sign setting and a bucket that is not public, CloudFront cannot access the origin: S3 returns errors and CloudFront passes them to viewers.",
       "scene": "bucket/unsigned",
       "step": 0,

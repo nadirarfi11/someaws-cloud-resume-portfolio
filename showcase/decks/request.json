@@ -14,7 +14,7 @@
         "Follow one visitor from typing your address to seeing your page, and learn what DNS and \"global\" services really do."
       ],
       "notes": [
-        "Welcome. I am learning AWS by building a resume site, and explaining it is how I understand it.",
+        "Welcome. I build a resume site on AWS to share what I learn, and explaining it is part of how I learn.",
         "This first video: what happens between typing the address and seeing the page."
       ]
     },
@@ -114,7 +114,7 @@
       "code": {
         "file": "infrastructure/site.yaml",
         "start": "  # Alias records (not CNAME)",
-        "end": "  # GitHub Actions deploys with short-lived",
+        "end": "  # GitHub Actions deploys with a short-lived",
         "text": "  # Alias records (not CNAME) so the root domain works; one for IPv4 and one for IPv6.\n  # Z2FDTNDATAQYW2 is the fixed hosted zone ID for CloudFront alias targets.\n  DnsRecordA:\n    Type: AWS::Route53::RecordSet\n    Properties:\n      HostedZoneId: !Ref HostedZoneId\n      Name: !Ref DomainName\n      Type: A\n      AliasTarget:\n        DNSName: !GetAtt Distribution.DomainName\n        HostedZoneId: Z2FDTNDATAQYW2\n        EvaluateTargetHealth: false\n\n  DnsRecordAAAA:\n    Type: AWS::Route53::RecordSet\n    Properties:\n      HostedZoneId: !Ref HostedZoneId\n      Name: !Ref DomainName\n      Type: AAAA\n      AliasTarget:\n        DNSName: !GetAtt Distribution.DomainName\n        HostedZoneId: Z2FDTNDATAQYW2\n        EvaluateTargetHealth: false",
         "lines": [
           170,
@@ -183,7 +183,7 @@
       "title": "Limits and what is not tested",
       "kicker": "Limits",
       "bullets": [
-        "Alias queries to CloudFront are not charged (C-15); a hosted zone has a fixed monthly cost.",
+        "Alias queries to CloudFront are not charged (C-15, C-43); Route 53 lists $0.50 per hosted zone per month for the first 25 (C-42).",
         "Nothing here has been deployed or tested live yet; live checks are marked AWAITING OWNER RUN.",
         "The domain in all public material is a placeholder."
       ],

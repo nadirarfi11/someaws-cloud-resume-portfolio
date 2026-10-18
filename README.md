@@ -16,7 +16,7 @@ A reference architecture for a personal resume site on AWS: a private S3 bucket 
 
 | Path | What it is |
 |---|---|
-| `infrastructure/certificate.yaml` | The TLS certificate (ACM). Deploy it in **us-east-1**: CloudFront can only use a certificate from there. |
+| `infrastructure/certificate.yaml` | The TLS certificate (ACM). Deploy it in **us-east-1**: to use an ACM certificate with CloudFront, you request it there. |
 | `infrastructure/site.yaml` | Everything else: the private bucket and its policy, the CloudFront distribution with origin access control, the security headers, the Route 53 alias records and the deploy role for GitHub Actions. |
 | `infrastructure/parameters.example.json` | The values you replace with your own. All placeholders. |
 | `.github/workflows/deploy.yml` | The deploy workflow: signs in with a short-lived token, uploads the site and clears the cache. |
@@ -62,7 +62,7 @@ aws cloudformation deploy \
   --parameter-overrides DomainName=YOUR_DOMAIN HostedZoneId=YOUR_ZONE_ID
 ```
 
-The template asks ACM for a certificate with DNS validation and creates the validation record in your hosted zone. ACM can take a while to validate: after the record exists the status may stay pending for up to 30 minutes, and validation times out after 72 hours. When it is issued, read the certificate ARN from the stack outputs.
+The template asks ACM for a certificate with DNS validation and creates the validation record in your hosted zone (CloudFormation does this automatically only when the domain is hosted in Route 53 in your account and you use DNS validation; otherwise the stack waits until you add the record yourself). ACM can take a while to validate: after the record exists the status may stay pending for up to 30 minutes, and validation times out after 72 hours. When it is issued, read the certificate ARN from the stack outputs.
 
 ### 5. Create the site
 
@@ -95,7 +95,7 @@ Push the `site/` folder to `main`. The workflow uploads the files and asks Cloud
 
 1. Empty the site bucket completely, including every object version and delete marker (versioning is on, and a bucket that is not empty cannot be deleted), then delete the site stack.
 2. Delete the certificate stack in us-east-1.
-3. If you created a Route 53 hosted zone just for this, delete it too: a hosted zone costs money every month.
+3. If you created a Route 53 hosted zone just for this, delete it too: Route 53 lists a monthly price per hosted zone ($0.50 for each of the first 25 hosted zones).
 4. Look at the billing page the next day to confirm nothing is still running.
 
 ## Limits
