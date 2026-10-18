@@ -250,5 +250,36 @@
       "Check the Route 53 hosted zone: a hosted zone itself costs money each month, so delete it too if you created it just for this.",
       "Look at the billing page the next day to confirm nothing is still running."
     ]
-  }
+  },
+  "learn": [
+    {
+      "title": "Follow one visitor from address to page",
+      "text": "DNS finds your site, CloudFront answers, and the files come from a private bucket. You see each hop and what it adds."
+    },
+    {
+      "title": "Why the page loads fast, and what happens when it doesn't",
+      "text": "The same request three ways: a hit in the nearest cache, a hit in the bigger regional cache, and a miss that goes all the way to the bucket."
+    },
+    {
+      "title": "Why the bucket stays private",
+      "text": "Only CloudFront may read the files, and it proves who it is by signing each request. The deck breaks it on purpose so you see what an unsigned request gets."
+    },
+    {
+      "title": "How to deploy without storing an AWS key",
+      "text": "GitHub proves which workflow is asking, and AWS hands back a short-lived token. Nothing secret sits in the repository."
+    },
+    {
+      "title": "What each part is allowed to do",
+      "text": "Each component has one job and one narrow permission, and you can see why that matters when something goes wrong."
+    },
+    {
+      "title": "How the design lines up with the six Well-Architected pillars",
+      "text": "Each pillar is explained and tied to a choice in the design. No formal pillar review has been done, and the deck says so."
+    },
+    {
+      "title": "What it would cost, and what drives the cost",
+      "text": "A live estimate from AWS's public prices. Change the visits, page weight and cache hit ratio and watch which line dominates."
+    }
+  ],
+  "audience": "You have used a website but never built the hosting behind one. You do not need to know AWS."
 }
