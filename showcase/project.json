@@ -154,7 +154,7 @@
     }
   ],
   "code": {
-    "repoName": "aws-resume-portfolio",
+    "repoName": "cloud-with-nadir-resume-portfolio",
     "files": [
       {
         "path": "infrastructure/certificate.yaml",
