@@ -332,6 +332,8 @@
       ],
       "youtube": null,
       "serviceIds": [
+        "github-actions",
+        "oidc",
         "iam"
       ],
       "componentIds": [
@@ -381,6 +383,18 @@
       "name": "AWS CloudFormation",
       "icon": "cloudformation",
       "role": "Creates everything from two templates"
+    },
+    {
+      "id": "github-actions",
+      "name": "GitHub Actions",
+      "icon": "github-actions",
+      "role": "Runs the deploy when you push"
+    },
+    {
+      "id": "oidc",
+      "name": "OpenID Connect (OIDC)",
+      "icon": "oidc",
+      "role": "Lets GitHub prove who it is, with no stored AWS key"
     }
   ]
 }
