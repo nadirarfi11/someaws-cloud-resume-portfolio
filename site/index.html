@@ -3,12 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Your Name, resume</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="A fictional resume, used to demo a static site on AWS.">
+  <title>Jordan Example, cloud engineer</title>
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <main>
-    <h1>Your Name</h1>
-    <p>Sample page. Replace it with your own resume.</p>
-  </main>
+  <div class="wrap">
+    <header>
+      <h1>Jordan Example</h1>
+      <p class="role">Cloud engineer</p>
+      <p class="now">Currently: <b>learning how DNS really works</b></p>
+    </header>
+
+    <main>
+      <section aria-labelledby="about">
+        <h2 id="about">About</h2>
+        <p>I build small, boring, reliable things on the cloud and write down why I chose them. I like private by default, one job per service, and changes that can be undone.</p>
+      </section>
+
+      <section aria-labelledby="work">
+        <h2 id="work">Experience</h2>
+        <div class="job">
+          <h3>Platform engineer, Sample Systems</h3>
+          <p class="when">2023 to now</p>
+          <ul>
+            <li>Moved the team's static sites to a CDN with signed access to private storage.</li>
+            <li>Replaced stored deploy keys with short-lived credentials in the build pipeline.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <h3>Systems engineer, Example Corp</h3>
+          <p class="when">2020 to 2023</p>
+          <ul>
+            <li>Wrote the infrastructure as code for three internal tools.</li>
+            <li>Kept the monthly cloud bill flat while traffic doubled.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="skills">
+        <h2 id="skills">Skills</h2>
+        <ul class="skills">
+          <li>Terraform</li><li>Networking</li><li>CI/CD</li><li>Linux</li><li>Python</li><li>Cost control</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="contact">
+        <h2 id="contact">Contact</h2>
+        <p><a href="mailto:jordan@example.com">jordan@example.com</a></p>
+      </section>
+    </main>
+
+    <footer>A fictional resume, used to demo a static site on AWS. Any resemblance to a real person is a coincidence.</footer>
+  </div>
 </body>
 </html>

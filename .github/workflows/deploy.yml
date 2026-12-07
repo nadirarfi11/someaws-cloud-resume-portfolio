@@ -5,11 +5,15 @@ name: Deploy site
 on:
   push:
     branches: [main]
+    paths: ['site/**']
+  workflow_dispatch:
 permissions:
   id-token: write # lets GitHub create the OIDC token for this run
   contents: read
 jobs:
   deploy:
+    # Skipped until you have applied the Terraform and set the repository variables above.
+    if: ${{ vars.DEPLOY_ROLE_ARN != '' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

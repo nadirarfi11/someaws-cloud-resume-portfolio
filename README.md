@@ -30,7 +30,7 @@ Optional, only for the offline checks: Python 3.9+, `git`, `shellcheck`, and `ch
 | Path | What it is |
 |---|---|
 | `terraform/` | The whole infrastructure: `bucket.tf`, `certificate.tf`, `cdn.tf`, `dns.tf`, `deploy_role.tf`, `variables.tf`, `outputs.tf`, and `terraform.tfvars.example`. |
-| `site/` | A placeholder page to deploy, so you can see the whole path work. |
+| `site/` | A small fictional resume (Jordan Example) to deploy, so you can see the whole path work. Change the "Currently" line, push, and watch it go live. |
 | `.github/workflows/deploy.yml` | Optional: keeps the site updated after you push, with a short-lived token. |
 | `.github/workflows/checks.yml` | Runs `scripts/check.sh` on every pull request and push. No AWS access. |
 | `scripts/` | `check.sh` (offline checks), `secret-scan.sh` and `account-id-scan.sh`. |
@@ -80,7 +80,7 @@ curl -sI https://YOUR_DOMAIN/                                          # expect 
 curl -sI https://YOUR_BUCKET.s3.YOUR_REGION.amazonaws.com/index.html  # expect HTTP 403: the bucket refuses direct requests
 ```
 
-Open `https://YOUR_DOMAIN/` in a browser: you should see the placeholder page over HTTPS.
+Open `https://YOUR_DOMAIN/` in a browser: you should see the demo resume (a fictional "Jordan Example") over HTTPS.
 
 ## Remove everything
 
