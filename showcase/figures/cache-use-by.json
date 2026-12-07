@@ -1,0 +1,35 @@
+{
+  "id": "cache-use-by",
+  "type": "illustration",
+  "file": "cache-use-by.svg",
+  "alt": "A page copy sits in an edge cache with a clock for its TTL. After the TTL ends, an arrow runs from the cache to the origin, your S3 bucket. The origin answers 304 Not Modified if the copy is current, or 200 with the new file.",
+  "caption": "A cached copy has a use-by date. When it passes, the next request asks the origin whether the copy is still good.",
+  "origin": "own",
+  "steps": [
+    {
+      "t": "Kept until the TTL ends",
+      "x": "A Cache-Control max-age on an object tells CloudFront how long to keep it, within the bounds the cache policy sets.",
+      "claims": [
+        "C-26"
+      ]
+    },
+    {
+      "t": "After expiry it asks again",
+      "x": "After an object expires, the next request makes CloudFront check with the origin.",
+      "claims": [
+        "C-27"
+      ]
+    },
+    {
+      "t": "Two possible answers",
+      "x": "The origin returns 304 Not Modified if the cached copy is current, or 200 with the new file.",
+      "claims": [
+        "C-27"
+      ]
+    }
+  ],
+  "claims": [
+    "C-26",
+    "C-27"
+  ]
+}

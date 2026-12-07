@@ -1,0 +1,201 @@
+{
+ "id": "services-intro",
+ "title": "The AWS services",
+ "nodes": [
+  {
+   "id": "dns",
+   "icon": "route53",
+   "x": 40,
+   "y": 240,
+   "s": 72,
+   "label": "Route 53",
+   "sub": "DNS",
+   "tip": [
+    "Route 53",
+    "The AWS service that handles DNS: it turns your domain name into an address."
+   ]
+  },
+  {
+   "id": "cdn",
+   "icon": "cloudfront",
+   "x": 230,
+   "y": 240,
+   "s": 72,
+   "label": "CloudFront",
+   "sub": "the CDN",
+   "tip": [
+    "CloudFront",
+    "AWS's content delivery network: copies of your files, served from near the visitor."
+   ]
+  },
+  {
+   "id": "site-bucket",
+   "icon": "s3",
+   "x": 420,
+   "y": 240,
+   "s": 72,
+   "label": "S3",
+   "sub": "the storage",
+   "tip": [
+    "S3",
+    "The AWS service that stores files. Your site's files sit in a private bucket."
+   ]
+  },
+  {
+   "id": "cert",
+   "icon": "acm",
+   "x": 610,
+   "y": 240,
+   "s": 72,
+   "label": "ACM",
+   "sub": "the HTTPS certificate",
+   "tip": [
+    "ACM",
+    "Issues the certificate that gives your site HTTPS."
+   ]
+  },
+  {
+   "id": "deploy-role",
+   "icon": "iam",
+   "x": 800,
+   "y": 240,
+   "s": 72,
+   "label": "IAM",
+   "sub": "the deploy role",
+   "tip": [
+    "IAM",
+    "Decides who may do what. Here: a role GitHub can use to update the site, with no stored key."
+   ]
+  }
+ ],
+ "edges": {
+  "e1": {
+   "pts": [
+    [
+     112,
+     276
+    ],
+    [
+     230,
+     276
+    ]
+   ],
+   "label": "points at",
+   "at": [
+    171,
+    250
+   ]
+  },
+  "e2": {
+   "pts": [
+    [
+     302,
+     276
+    ],
+    [
+     420,
+     276
+    ]
+   ],
+   "label": "reads from",
+   "at": [
+    361,
+    250
+   ]
+  }
+ },
+ "variants": {
+  "main": {
+   "label": "The AWS services",
+   "chip": "Services",
+   "steps": [
+    {
+     "t": "Route 53 is the DNS",
+     "x": "It turns your domain name into an address a browser can reach.",
+     "focus": [
+      "dns"
+     ],
+     "reveal": [
+      "dns"
+     ]
+    },
+    {
+     "t": "CloudFront is the CDN",
+     "x": "It serves your site from copies kept near the visitor. Route 53 points your domain at it.",
+     "focus": [
+      "dns",
+      "cdn"
+     ],
+     "reveal": [
+      "cdn",
+      "e1"
+     ],
+     "moves": [
+      {
+       "e": "e1",
+       "label": "points at"
+      }
+     ],
+     "claims": [
+      "C-15",
+      "C-19"
+     ]
+    },
+    {
+     "t": "S3 holds the files",
+     "x": "Your site's files live in a bucket. In this design the bucket is private and only CloudFront reads it.",
+     "focus": [
+      "cdn",
+      "site-bucket"
+     ],
+     "reveal": [
+      "site-bucket",
+      "e2"
+     ],
+     "moves": [
+      {
+       "e": "e2",
+       "label": "reads from"
+      }
+     ],
+     "claims": [
+      "R-01"
+     ]
+    },
+    {
+     "t": "ACM gives you HTTPS",
+     "x": "The certificate that secures the connection. For CloudFront it is requested in us-east-1.",
+     "focus": [
+      "cert"
+     ],
+     "reveal": [
+      "cert"
+     ],
+     "claims": [
+      "C-07"
+     ]
+    },
+    {
+     "t": "IAM lets GitHub deploy",
+     "x": "A role GitHub Actions can use to update your site, with no stored AWS key.",
+     "focus": [
+      "deploy-role"
+     ],
+     "reveal": [
+      "deploy-role"
+     ],
+     "claims": [
+      "C-10"
+     ]
+    }
+   ]
+  }
+ },
+ "src": [
+  {
+   "label": "Route 53: routing traffic to CloudFront",
+   "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-to-cloudfront-distribution.html"
+  }
+ ],
+ "hint": "Press Play, or use the arrow keys."
+}

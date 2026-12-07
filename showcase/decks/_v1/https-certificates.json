@@ -47,7 +47,10 @@
       "notes": [
         "The us-east-1 rule (C-07, R-05) is why FR-06 asks for two templates."
       ],
-      "claims": []
+      "claims": [
+        "C-07",
+        "R-05"
+      ]
     },
     {
       "id": "s04-ad-002",
@@ -62,11 +65,7 @@
       "alternative": "Import a third-party certificate.",
       "tradeoff": "It needs its own template in us-east-1, apart from the rest.",
       "change": "Needing a certificate that is not from ACM.",
-      "claims": [
-        "C-07",
-        "C-08",
-        "C-29"
-      ]
+      "claims": []
     },
     {
       "id": "s05-acm-dns-validation-and-renewal-answer",
@@ -111,7 +110,7 @@
         "This is a complete template for the one thing that must be in us-east-1."
       ],
       "claims": [
-        "C-29"
+        "C-44"
       ]
     },
     {
@@ -142,7 +141,20 @@
         "Link back to video 1: these services' control planes are in us-east-1 too. Say clearly that the documentation states the rule, not the reason."
       ],
       "concept": true,
-      "title": "Two stacks, two Regions"
+      "title": "Two stacks, two Regions",
+      "claims": [
+        "C-33"
+      ]
+    },
+    {
+      "id": "s10a-figure",
+      "kind": "figure",
+      "figure": "two-templates",
+      "notes": [
+        "Show the two boxes first, then the rule, then the arrow.",
+        "The reason AWS gives for the rule is not stated in the documentation; do not invent one."
+      ],
+      "title": "Why there are two templates"
     },
     {
       "id": "s11-the-us-east-1-rule-traps",
@@ -168,10 +180,7 @@
       "tradeoff": "Verbose YAML, and a value that crosses Regions is passed as a parameter because Export and ImportValue work only within one Region (C-35).",
       "change": "Needing loops and abstractions; then CDK.",
       "claims": [
-        "C-07",
-        "C-35",
-        "R-05",
-        "R-08"
+        "C-35"
       ]
     },
     {
@@ -192,7 +201,10 @@
         "Three steps. The key one: exports stay in their Region."
       ],
       "concept": true,
-      "title": "Passing a value between Regions"
+      "title": "Passing a value between Regions",
+      "claims": [
+        "C-35"
+      ]
     },
     {
       "id": "s15-code",
@@ -217,8 +229,7 @@
         "You pass this value to the site stack as a parameter."
       ],
       "claims": [
-        "C-35",
-        "R-08"
+        "C-35"
       ]
     },
     {
@@ -260,6 +271,11 @@
       "teaser": "Next: how a change gets to the site with no stored AWS key, and what the whole design costs.",
       "notes": [
         "Check question: why can't the site stack import the certificate's ARN?"
+      ],
+      "claims": [
+        "C-07",
+        "C-29",
+        "C-35"
       ]
     }
   ]

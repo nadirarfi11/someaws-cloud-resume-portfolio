@@ -1,0 +1,132 @@
+{
+ "id": "story-padlock",
+ "title": "The padlock",
+ "nodes": [
+  {
+   "id": "browser",
+   "x": 40,
+   "y": 230,
+   "label": "Her browser",
+   "sub": "address bar",
+   "tip": [
+    "Her browser",
+    "address bar"
+   ],
+   "box": true,
+   "w": 220,
+   "h": 84
+  },
+  {
+   "id": "padlock",
+   "x": 380,
+   "y": 230,
+   "label": "🔒 The padlock",
+   "sub": "HTTPS",
+   "tip": [
+    "🔒 The padlock",
+    "HTTPS"
+   ],
+   "box": true,
+   "w": 200,
+   "h": 84
+  },
+  {
+   "id": "cert",
+   "icon": "acm",
+   "x": 780,
+   "y": 230,
+   "s": 72,
+   "label": "ACM certificate",
+   "sub": "requested in us-east-1",
+   "tip": [
+    "ACM",
+    "Issues and renews the certificate."
+   ]
+  }
+ ],
+ "edges": {
+  "e1": {
+   "pts": [
+    [
+     260,
+     272
+    ],
+    [
+     380,
+     272
+    ]
+   ],
+   "label": "shows",
+   "at": [
+    320,
+    250
+   ]
+  },
+  "e2": {
+   "pts": [
+    [
+     580,
+     272
+    ],
+    [
+     780,
+     272
+    ]
+   ],
+   "label": "needs",
+   "at": [
+    680,
+    250
+   ]
+  }
+ },
+ "variants": {
+  "main": {
+   "label": "The padlock",
+   "chip": "Story",
+   "steps": [
+    {
+     "t": "Padlock or warning",
+     "x": "Her browser shows a padlock, or a warning.",
+     "focus": [
+      "browser",
+      "padlock"
+     ],
+     "reveal": [
+      "browser",
+      "padlock",
+      "e1"
+     ],
+     "moves": [
+      {
+       "e": "e1",
+       "label": "shows"
+      }
+     ]
+    },
+    {
+     "t": "The certificate",
+     "x": "The padlock needs a certificate that proves the site is yours. ACM issues and renews it, in us-east-1 for CloudFront.",
+     "focus": [
+      "padlock",
+      "cert"
+     ],
+     "reveal": [
+      "cert",
+      "e2"
+     ],
+     "moves": [
+      {
+       "e": "e2",
+       "label": "needs"
+      }
+     ],
+     "claims": [
+      "C-07"
+     ]
+    }
+   ]
+  }
+ },
+ "hint": "Press Play, or use the arrow keys."
+}

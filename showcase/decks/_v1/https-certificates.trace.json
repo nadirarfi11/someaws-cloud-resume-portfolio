@@ -1,0 +1,1498 @@
+{
+ "deck": "https-certificates",
+ "writerModel": "sonnet",
+ "entries": [
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/0/bullets/0#0",
+   "hash": "67fa3a0b1796",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/0/notes/0#0",
+   "hash": "6ea26450d0f7",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/0/notes/0#1",
+   "hash": "5b5bd5801cd9",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/1/bullets/0#0",
+   "hash": "6bef96555c53",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/1/bullets/1#0",
+   "hash": "c22b8f382ac4",
+   "kind": "project",
+   "ref": "docs/requirements.md"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/1/bullets/2#0",
+   "hash": "7d924c65e27a",
+   "kind": "claim",
+   "claims": [
+    "C-07"
+   ]
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/1/notes/0#0",
+   "hash": "3efa6b5db845",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/2/bullets/0#0",
+   "hash": "b94a2af6ee08",
+   "kind": "project",
+   "ref": "docs/requirements.md"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/2/bullets/1#0",
+   "hash": "5f7e9980ddec",
+   "kind": "project",
+   "ref": "docs/requirements.md"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/2/bullets/2#0",
+   "hash": "f0b976b3311f",
+   "kind": "project",
+   "ref": "docs/requirements.md"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/2/notes/0#0",
+   "hash": "a4a40225d3e4",
+   "kind": "claim",
+   "claims": [
+    "C-07",
+    "R-05"
+   ]
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/3/notes/0#0",
+   "hash": "e06830c5e86b",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/3/problem#0",
+   "hash": "97c15571e441",
+   "kind": "project",
+   "ref": "docs/requirements.md"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/3/choice#0",
+   "hash": "503269c063f2",
+   "kind": "project",
+   "ref": "docs/decisions.md"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/3/alternative#0",
+   "hash": "071ead2e75c5",
+   "kind": "project",
+   "ref": "docs/decisions.md"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/3/tradeoff#0",
+   "hash": "29d8d7305987",
+   "kind": "project",
+   "ref": "docs/decisions.md"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/3/change#0",
+   "hash": "dc61a077e38e",
+   "kind": "project",
+   "ref": "docs/decisions.md"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/4/notes/0#0",
+   "hash": "349833afb56f",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/4/notes/0#1",
+   "hash": "ff3af4f368e8",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/5/notes/0#0",
+   "hash": "1a233e384eeb",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/5/notes/0#1",
+   "hash": "a554cd09e554",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/6/bullets/0#0",
+   "hash": "9c5762a08f37",
+   "kind": "project",
+   "ref": "infrastructure/certificate.yaml"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/6/bullets/0#1",
+   "hash": "f727fec3f72a",
+   "kind": "claim",
+   "claims": [
+    "C-44"
+   ]
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/6/bullets/1#0",
+   "hash": "5f3cd4a76d15",
+   "kind": "project",
+   "ref": "infrastructure/certificate.yaml"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/6/notes/0#0",
+   "hash": "7d4375882679",
+   "kind": "project",
+   "ref": "infrastructure/certificate.yaml"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/7/notes/0#0",
+   "hash": "ec988b128f24",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/8/notes/0#0",
+   "hash": "7e582237b395",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/8/notes/0#1",
+   "hash": "a997c5c77994",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/9/notes/0#0",
+   "hash": "c6db4aa2603e",
+   "kind": "claim",
+   "claims": [
+    "C-33"
+   ]
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/9/notes/0#1",
+   "hash": "2324cbe285cb",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/10/notes/0#0",
+   "hash": "0ad87670a9fe",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/10/notes/1#0",
+   "hash": "b78c2097e403",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/11/notes/0#0",
+   "hash": "8122b36ba4cb",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/12/notes/0#0",
+   "hash": "44eed92a88e8",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/12/problem#0",
+   "hash": "ba8d5c884caf",
+   "kind": "project",
+   "ref": "docs/requirements.md"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/12/choice#0",
+   "hash": "c901e9a2c226",
+   "kind": "project",
+   "ref": "docs/decisions.md"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/12/alternative#0",
+   "hash": "8a0413282f58",
+   "kind": "project",
+   "ref": "docs/decisions.md"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/12/tradeoff#0",
+   "hash": "d050cf34a478",
+   "kind": "claim",
+   "claims": [
+    "C-35"
+   ]
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/12/change#0",
+   "hash": "2a92414f3270",
+   "kind": "project",
+   "ref": "docs/decisions.md"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/13/notes/0#0",
+   "hash": "3c496ae9b2e8",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/13/notes/0#1",
+   "hash": "4dda2e1c3f8c",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/14/notes/0#0",
+   "hash": "39384e35bed5",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/14/notes/0#1",
+   "hash": "447c1d4efd65",
+   "kind": "claim",
+   "claims": [
+    "C-35"
+   ]
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/15/bullets/0#0",
+   "hash": "23b756eb32d0",
+   "kind": "project",
+   "ref": "infrastructure/certificate.yaml"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/15/bullets/1#0",
+   "hash": "5ce4cf5b777d",
+   "kind": "claim",
+   "claims": [
+    "C-35"
+   ]
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/15/notes/0#0",
+   "hash": "60a649c46fe3",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/16/notes/0#0",
+   "hash": "6b586d06160a",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/16/notes/0#1",
+   "hash": "96168ba7da81",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/17/bullets/0#0",
+   "hash": "18aedafd7fbf",
+   "kind": "project",
+   "ref": "docs/requirements.md"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/17/bullets/1#0",
+   "hash": "ebc40e9df1cc",
+   "kind": "claim",
+   "claims": [
+    "C-16"
+   ]
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/17/bullets/2#0",
+   "hash": "d197c0caa1be",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/17/notes/0#0",
+   "hash": "425dc090223a",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/18/bullets/0#0",
+   "hash": "55d1324adf65",
+   "kind": "claim",
+   "claims": [
+    "C-07"
+   ]
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/18/bullets/1#0",
+   "hash": "3facd29e9182",
+   "kind": "claim",
+   "claims": [
+    "C-29"
+   ]
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/18/bullets/2#0",
+   "hash": "22b936f1f16b",
+   "kind": "claim",
+   "claims": [
+    "C-35"
+   ]
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/18/teaser#0",
+   "hash": "e53f86da1626",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/https-certificates.json",
+   "pointer": "/slides/18/notes/0#0",
+   "hash": "f7e66cab4826",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/acm-dns-validation-and-renewal.json",
+   "pointer": "/tagline#0",
+   "hash": "3f7169a4b267",
+   "kind": "claim",
+   "claims": [
+    "C-29"
+   ]
+  },
+  {
+   "file": "concepts/acm-dns-validation-and-renewal.json",
+   "pointer": "/answer#0",
+   "hash": "d6fd5bb8cc52",
+   "kind": "claim",
+   "claims": [
+    "C-29"
+   ]
+  },
+  {
+   "file": "concepts/acm-dns-validation-and-renewal.json",
+   "pointer": "/answer#1",
+   "hash": "eb38ba4ccf1f",
+   "kind": "claim",
+   "claims": [
+    "C-29"
+   ]
+  },
+  {
+   "file": "concepts/acm-dns-validation-and-renewal.json",
+   "pointer": "/analogy/text#0",
+   "hash": "171bff935d2e",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/acm-dns-validation-and-renewal.json",
+   "pointer": "/analogy/text#1",
+   "hash": "6a27fa803bfa",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/acm-dns-validation-and-renewal.json",
+   "pointer": "/analogy/limits#0",
+   "hash": "45feaf9a815a",
+   "kind": "claim",
+   "claims": [
+    "C-31"
+   ]
+  },
+  {
+   "file": "concepts/acm-dns-validation-and-renewal.json",
+   "pointer": "/how/0/text#0",
+   "hash": "e1a620f7a681",
+   "kind": "claim",
+   "claims": [
+    "C-29"
+   ]
+  },
+  {
+   "file": "concepts/acm-dns-validation-and-renewal.json",
+   "pointer": "/how/0/text#1",
+   "hash": "d3db7e79a622",
+   "kind": "claim",
+   "claims": [
+    "C-29"
+   ]
+  },
+  {
+   "file": "concepts/acm-dns-validation-and-renewal.json",
+   "pointer": "/how/1/text#0",
+   "hash": "960ba4fc5c40",
+   "kind": "claim",
+   "claims": [
+    "C-29"
+   ]
+  },
+  {
+   "file": "concepts/acm-dns-validation-and-renewal.json",
+   "pointer": "/how/1/text#1",
+   "hash": "ec2860ed422a",
+   "kind": "claim",
+   "claims": [
+    "C-44"
+   ]
+  },
+  {
+   "file": "concepts/acm-dns-validation-and-renewal.json",
+   "pointer": "/how/1/text#2",
+   "hash": "012a1a1560ac",
+   "kind": "claim",
+   "claims": [
+    "C-30"
+   ]
+  },
+  {
+   "file": "concepts/acm-dns-validation-and-renewal.json",
+   "pointer": "/how/2/text#0",
+   "hash": "21d03c6a7a3e",
+   "kind": "claim",
+   "claims": [
+    "C-29"
+   ]
+  },
+  {
+   "file": "concepts/acm-dns-validation-and-renewal.json",
+   "pointer": "/how/2/text#1",
+   "hash": "39c5ba10859a",
+   "kind": "claim",
+   "claims": [
+    "C-30"
+   ]
+  },
+  {
+   "file": "concepts/acm-dns-validation-and-renewal.json",
+   "pointer": "/how/3/text#0",
+   "hash": "b584425b5bb6",
+   "kind": "claim",
+   "claims": [
+    "C-29"
+   ]
+  },
+  {
+   "file": "concepts/acm-dns-validation-and-renewal.json",
+   "pointer": "/limits/0/text#0",
+   "hash": "c42b29673941",
+   "kind": "claim",
+   "claims": [
+    "C-30"
+   ]
+  },
+  {
+   "file": "concepts/acm-dns-validation-and-renewal.json",
+   "pointer": "/limits/1/text#0",
+   "hash": "d9c1e2eb7902",
+   "kind": "claim",
+   "claims": [
+    "C-31"
+   ]
+  },
+  {
+   "file": "concepts/acm-dns-validation-and-renewal.json",
+   "pointer": "/failure/0/symptom#0",
+   "hash": "3084c0ac8404",
+   "kind": "claim",
+   "claims": [
+    "C-30"
+   ]
+  },
+  {
+   "file": "concepts/acm-dns-validation-and-renewal.json",
+   "pointer": "/failure/0/cause#0",
+   "hash": "2d707f58acae",
+   "kind": "claim",
+   "claims": [
+    "C-30"
+   ]
+  },
+  {
+   "file": "concepts/acm-dns-validation-and-renewal.json",
+   "pointer": "/failure/0/fix#0",
+   "hash": "4395f78c2fc3",
+   "kind": "claim",
+   "claims": [
+    "C-30"
+   ]
+  },
+  {
+   "file": "concepts/acm-dns-validation-and-renewal.json",
+   "pointer": "/failure/1/symptom#0",
+   "hash": "cd0e08ca926d",
+   "kind": "claim",
+   "claims": [
+    "C-31"
+   ]
+  },
+  {
+   "file": "concepts/acm-dns-validation-and-renewal.json",
+   "pointer": "/failure/1/cause#0",
+   "hash": "373c2d86ebe5",
+   "kind": "claim",
+   "claims": [
+    "C-31"
+   ]
+  },
+  {
+   "file": "concepts/acm-dns-validation-and-renewal.json",
+   "pointer": "/failure/1/fix#0",
+   "hash": "0c7eeb428301",
+   "kind": "claim",
+   "claims": [
+    "C-29",
+    "C-31"
+   ]
+  },
+  {
+   "file": "concepts/acm-dns-validation-and-renewal.json",
+   "pointer": "/misconceptions/0/wrong#0",
+   "hash": "8fd40cf30052",
+   "kind": "myth"
+  },
+  {
+   "file": "concepts/acm-dns-validation-and-renewal.json",
+   "pointer": "/misconceptions/0/right#0",
+   "hash": "3c96c79b04fd",
+   "kind": "claim",
+   "claims": [
+    "C-29"
+   ]
+  },
+  {
+   "file": "concepts/acm-dns-validation-and-renewal.json",
+   "pointer": "/misconceptions/1/wrong#0",
+   "hash": "ac5d52da9613",
+   "kind": "myth"
+  },
+  {
+   "file": "concepts/acm-dns-validation-and-renewal.json",
+   "pointer": "/misconceptions/1/right#0",
+   "hash": "59cd4ace1f08",
+   "kind": "claim",
+   "claims": [
+    "C-31"
+   ]
+  },
+  {
+   "file": "concepts/acm-dns-validation-and-renewal.json",
+   "pointer": "/notUseWhen/0#0",
+   "hash": "b2bddb7ace60",
+   "kind": "opinion"
+  },
+  {
+   "file": "concepts/acm-dns-validation-and-renewal.json",
+   "pointer": "/alternatives/0#0",
+   "hash": "7558550a7813",
+   "kind": "project",
+   "ref": "docs/decisions.md"
+  },
+  {
+   "file": "scenes/certificate-issuance.json",
+   "pointer": "/variants/main/steps/0/t#0",
+   "hash": "29e880914a9f",
+   "kind": "claim",
+   "claims": [
+    "C-29"
+   ]
+  },
+  {
+   "file": "scenes/certificate-issuance.json",
+   "pointer": "/variants/main/steps/0/x#0",
+   "hash": "e1a620f7a681",
+   "kind": "claim",
+   "claims": [
+    "C-29"
+   ]
+  },
+  {
+   "file": "scenes/certificate-issuance.json",
+   "pointer": "/variants/main/steps/0/x#1",
+   "hash": "ada17a0f33ca",
+   "kind": "claim",
+   "claims": [
+    "C-29"
+   ]
+  },
+  {
+   "file": "scenes/certificate-issuance.json",
+   "pointer": "/variants/main/steps/1/t#0",
+   "hash": "732a76150f60",
+   "kind": "claim",
+   "claims": [
+    "C-29",
+    "C-30",
+    "C-44"
+   ]
+  },
+  {
+   "file": "scenes/certificate-issuance.json",
+   "pointer": "/variants/main/steps/1/x#0",
+   "hash": "a95af6371725",
+   "kind": "claim",
+   "claims": [
+    "C-29",
+    "C-30",
+    "C-44"
+   ]
+  },
+  {
+   "file": "scenes/certificate-issuance.json",
+   "pointer": "/variants/main/steps/1/x#1",
+   "hash": "c8292b269f3b",
+   "kind": "claim",
+   "claims": [
+    "C-29",
+    "C-30",
+    "C-44"
+   ]
+  },
+  {
+   "file": "scenes/certificate-issuance.json",
+   "pointer": "/variants/main/steps/1/x#2",
+   "hash": "90241c2b296f",
+   "kind": "claim",
+   "claims": [
+    "C-29",
+    "C-30",
+    "C-44"
+   ]
+  },
+  {
+   "file": "scenes/certificate-issuance.json",
+   "pointer": "/variants/main/steps/1/badges/0/text#0",
+   "hash": "0082b878e871",
+   "kind": "claim",
+   "claims": [
+    "C-29",
+    "C-30",
+    "C-44"
+   ]
+  },
+  {
+   "file": "scenes/certificate-issuance.json",
+   "pointer": "/variants/main/steps/2/t#0",
+   "hash": "a104ce503345",
+   "kind": "claim",
+   "claims": [
+    "C-30"
+   ]
+  },
+  {
+   "file": "scenes/certificate-issuance.json",
+   "pointer": "/variants/main/steps/2/x#0",
+   "hash": "ee444a3c9ec4",
+   "kind": "claim",
+   "claims": [
+    "C-30"
+   ]
+  },
+  {
+   "file": "scenes/certificate-issuance.json",
+   "pointer": "/variants/main/steps/2/x#1",
+   "hash": "d048b3ac60f9",
+   "kind": "claim",
+   "claims": [
+    "C-30"
+   ]
+  },
+  {
+   "file": "scenes/certificate-issuance.json",
+   "pointer": "/variants/main/steps/2/badges/0/text#0",
+   "hash": "c91a3cc769f8",
+   "kind": "claim",
+   "claims": [
+    "C-30"
+   ]
+  },
+  {
+   "file": "scenes/certificate-issuance.json",
+   "pointer": "/variants/main/steps/3/t#0",
+   "hash": "d818ad3bf8f1",
+   "kind": "claim",
+   "claims": [
+    "C-07"
+   ]
+  },
+  {
+   "file": "scenes/certificate-issuance.json",
+   "pointer": "/variants/main/steps/3/x#0",
+   "hash": "9f70c924e303",
+   "kind": "claim",
+   "claims": [
+    "C-07"
+   ]
+  },
+  {
+   "file": "scenes/certificate-issuance.json",
+   "pointer": "/variants/main/steps/4/t#0",
+   "hash": "ff210e41b627",
+   "kind": "claim",
+   "claims": [
+    "C-29",
+    "C-31"
+   ]
+  },
+  {
+   "file": "scenes/certificate-issuance.json",
+   "pointer": "/variants/main/steps/4/x#0",
+   "hash": "70d6accce12b",
+   "kind": "claim",
+   "claims": [
+    "C-29",
+    "C-31"
+   ]
+  },
+  {
+   "file": "scenes/certificate-issuance.json",
+   "pointer": "/variants/main/steps/4/x#1",
+   "hash": "f803b5562ce0",
+   "kind": "claim",
+   "claims": [
+    "C-29",
+    "C-31"
+   ]
+  },
+  {
+   "file": "scenes/certificate-issuance.json",
+   "pointer": "/variants/main/steps/4/badges/0/text#0",
+   "hash": "432cc3b6c5df",
+   "kind": "claim",
+   "claims": [
+    "C-29",
+    "C-31"
+   ]
+  },
+  {
+   "file": "concepts/the-us-east-1-rule.json",
+   "pointer": "/tagline#0",
+   "hash": "a4a2bc3f86c7",
+   "kind": "claim",
+   "claims": [
+    "C-07"
+   ]
+  },
+  {
+   "file": "concepts/the-us-east-1-rule.json",
+   "pointer": "/answer#0",
+   "hash": "84ba3d0e0d4f",
+   "kind": "claim",
+   "claims": [
+    "C-07"
+   ]
+  },
+  {
+   "file": "concepts/the-us-east-1-rule.json",
+   "pointer": "/answer#1",
+   "hash": "a8e00e49334e",
+   "kind": "claim",
+   "claims": [
+    "C-07"
+   ]
+  },
+  {
+   "file": "concepts/the-us-east-1-rule.json",
+   "pointer": "/analogy/text#0",
+   "hash": "5a633332f129",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/the-us-east-1-rule.json",
+   "pointer": "/analogy/text#1",
+   "hash": "05aa2264ebd9",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/the-us-east-1-rule.json",
+   "pointer": "/analogy/limits#0",
+   "hash": "190f1eb9c365",
+   "kind": "claim",
+   "claims": [
+    "C-07"
+   ]
+  },
+  {
+   "file": "concepts/the-us-east-1-rule.json",
+   "pointer": "/how/0/text#0",
+   "hash": "394bc66f212b",
+   "kind": "claim",
+   "claims": [
+    "C-07"
+   ]
+  },
+  {
+   "file": "concepts/the-us-east-1-rule.json",
+   "pointer": "/how/1/text#0",
+   "hash": "6c74fa738351",
+   "kind": "project",
+   "ref": "infrastructure/certificate.yaml"
+  },
+  {
+   "file": "concepts/the-us-east-1-rule.json",
+   "pointer": "/how/2/text#0",
+   "hash": "eb536a9ae332",
+   "kind": "claim",
+   "claims": [
+    "C-33"
+   ]
+  },
+  {
+   "file": "concepts/the-us-east-1-rule.json",
+   "pointer": "/how/2/text#1",
+   "hash": "89956d415ba5",
+   "kind": "claim",
+   "claims": [
+    "C-07"
+   ]
+  },
+  {
+   "file": "concepts/the-us-east-1-rule.json",
+   "pointer": "/limits/0/text#0",
+   "hash": "55d1324adf65",
+   "kind": "claim",
+   "claims": [
+    "C-07"
+   ]
+  },
+  {
+   "file": "concepts/the-us-east-1-rule.json",
+   "pointer": "/limits/1/text#0",
+   "hash": "ba70ca5142f9",
+   "kind": "claim",
+   "claims": [
+    "C-09"
+   ]
+  },
+  {
+   "file": "concepts/the-us-east-1-rule.json",
+   "pointer": "/failure/0/symptom#0",
+   "hash": "11d47cbcf1ac",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/the-us-east-1-rule.json",
+   "pointer": "/failure/0/cause#0",
+   "hash": "dd8104769918",
+   "kind": "claim",
+   "claims": [
+    "C-07"
+   ]
+  },
+  {
+   "file": "concepts/the-us-east-1-rule.json",
+   "pointer": "/failure/0/fix#0",
+   "hash": "cceb29884926",
+   "kind": "claim",
+   "claims": [
+    "C-07"
+   ]
+  },
+  {
+   "file": "concepts/the-us-east-1-rule.json",
+   "pointer": "/failure/1/symptom#0",
+   "hash": "38bff2b77f52",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/the-us-east-1-rule.json",
+   "pointer": "/failure/1/cause#0",
+   "hash": "9033a471abdd",
+   "kind": "claim",
+   "claims": [
+    "C-09"
+   ]
+  },
+  {
+   "file": "concepts/the-us-east-1-rule.json",
+   "pointer": "/failure/1/fix#0",
+   "hash": "ad70f35af41b",
+   "kind": "claim",
+   "claims": [
+    "C-09"
+   ]
+  },
+  {
+   "file": "concepts/the-us-east-1-rule.json",
+   "pointer": "/misconceptions/0/wrong#0",
+   "hash": "fb76c5f322e0",
+   "kind": "myth"
+  },
+  {
+   "file": "concepts/the-us-east-1-rule.json",
+   "pointer": "/misconceptions/0/right#0",
+   "hash": "31abb1039e18",
+   "kind": "claim",
+   "claims": [
+    "C-07"
+   ]
+  },
+  {
+   "file": "concepts/the-us-east-1-rule.json",
+   "pointer": "/notUseWhen/0#0",
+   "hash": "5d6b82c1a6c5",
+   "kind": "framing"
+  },
+  {
+   "file": "scenes/two-regions.json",
+   "pointer": "/variants/main/steps/0/t#0",
+   "hash": "6183fa532bb7",
+   "kind": "claim",
+   "claims": [
+    "C-07",
+    "C-46",
+    "R-05"
+   ]
+  },
+  {
+   "file": "scenes/two-regions.json",
+   "pointer": "/variants/main/steps/0/x#0",
+   "hash": "ebeb1c821ab0",
+   "kind": "claim",
+   "claims": [
+    "C-07",
+    "C-46",
+    "R-05"
+   ]
+  },
+  {
+   "file": "scenes/two-regions.json",
+   "pointer": "/variants/main/steps/0/x#1",
+   "hash": "03d28b10b3b9",
+   "kind": "claim",
+   "claims": [
+    "C-07",
+    "C-46",
+    "R-05"
+   ]
+  },
+  {
+   "file": "scenes/two-regions.json",
+   "pointer": "/variants/main/steps/1/t#0",
+   "hash": "9751a7c399f3",
+   "kind": "claim",
+   "claims": [
+    "C-07"
+   ]
+  },
+  {
+   "file": "scenes/two-regions.json",
+   "pointer": "/variants/main/steps/1/x#0",
+   "hash": "e0a91838b9cb",
+   "kind": "claim",
+   "claims": [
+    "C-07"
+   ]
+  },
+  {
+   "file": "scenes/two-regions.json",
+   "pointer": "/variants/main/steps/1/badges/0/text#0",
+   "hash": "487d653406a6",
+   "kind": "claim",
+   "claims": [
+    "C-07"
+   ]
+  },
+  {
+   "file": "scenes/two-regions.json",
+   "pointer": "/variants/main/steps/2/t#0",
+   "hash": "91a80bccf9f6",
+   "kind": "claim",
+   "claims": [
+    "C-33"
+   ]
+  },
+  {
+   "file": "scenes/two-regions.json",
+   "pointer": "/variants/main/steps/2/x#0",
+   "hash": "8388d5ecf544",
+   "kind": "claim",
+   "claims": [
+    "C-33"
+   ]
+  },
+  {
+   "file": "scenes/two-regions.json",
+   "pointer": "/variants/main/steps/2/x#1",
+   "hash": "c679df0cddba",
+   "kind": "claim",
+   "claims": [
+    "C-33"
+   ]
+  },
+  {
+   "file": "figures/two-templates.json",
+   "pointer": "/alt#0",
+   "hash": "7b49d0765e9c",
+   "kind": "framing"
+  },
+  {
+   "file": "figures/two-templates.json",
+   "pointer": "/alt#1",
+   "hash": "f8192de8a831",
+   "kind": "project",
+   "ref": "infrastructure/certificate.yaml"
+  },
+  {
+   "file": "figures/two-templates.json",
+   "pointer": "/alt#2",
+   "hash": "e65fa2535dc6",
+   "kind": "project",
+   "ref": "infrastructure/site.yaml"
+  },
+  {
+   "file": "figures/two-templates.json",
+   "pointer": "/alt#3",
+   "hash": "e5de16f58e11",
+   "kind": "framing"
+  },
+  {
+   "file": "figures/two-templates.json",
+   "pointer": "/caption#0",
+   "hash": "0ef94a332d28",
+   "kind": "claim",
+   "claims": [
+    "C-07"
+   ]
+  },
+  {
+   "file": "figures/two-templates.json",
+   "pointer": "/steps/0/t#0",
+   "hash": "af334b6455bc",
+   "kind": "claim",
+   "claims": [
+    "C-07"
+   ]
+  },
+  {
+   "file": "figures/two-templates.json",
+   "pointer": "/steps/0/x#0",
+   "hash": "394bc66f212b",
+   "kind": "claim",
+   "claims": [
+    "C-07"
+   ]
+  },
+  {
+   "file": "figures/two-templates.json",
+   "pointer": "/steps/1/t#0",
+   "hash": "0fe81f6dc582",
+   "kind": "claim",
+   "claims": [
+    "C-07"
+   ]
+  },
+  {
+   "file": "figures/two-templates.json",
+   "pointer": "/steps/1/x#0",
+   "hash": "6c74fa738351",
+   "kind": "claim",
+   "claims": [
+    "C-07"
+   ]
+  },
+  {
+   "file": "figures/two-templates.json",
+   "pointer": "/steps/2/t#0",
+   "hash": "d818ad3bf8f1",
+   "kind": "claim",
+   "claims": [
+    "C-07"
+   ]
+  },
+  {
+   "file": "figures/two-templates.json",
+   "pointer": "/steps/2/x#0",
+   "hash": "9f70c924e303",
+   "kind": "claim",
+   "claims": [
+    "C-07"
+   ]
+  },
+  {
+   "file": "figures/two-templates.svg",
+   "pointer": "#text/0#0",
+   "hash": "487d653406a6",
+   "kind": "framing"
+  },
+  {
+   "file": "figures/two-templates.svg",
+   "pointer": "#text/1#0",
+   "hash": "927d4d960141",
+   "kind": "framing"
+  },
+  {
+   "file": "figures/two-templates.svg",
+   "pointer": "#text/2#0",
+   "hash": "0cc8ae7f96d4",
+   "kind": "framing"
+  },
+  {
+   "file": "figures/two-templates.svg",
+   "pointer": "#text/3#0",
+   "hash": "8771da410c93",
+   "kind": "framing"
+  },
+  {
+   "file": "figures/two-templates.svg",
+   "pointer": "#text/4#0",
+   "hash": "b9187fe310da",
+   "kind": "framing"
+  },
+  {
+   "file": "figures/two-templates.svg",
+   "pointer": "#text/5#0",
+   "hash": "e3e6d060aab0",
+   "kind": "framing"
+  },
+  {
+   "file": "figures/two-templates.svg",
+   "pointer": "#text/6#0",
+   "hash": "16cd32309843",
+   "kind": "framing"
+  },
+  {
+   "file": "figures/two-templates.svg",
+   "pointer": "#text/7#0",
+   "hash": "3bf8478fbd2f",
+   "kind": "framing"
+  },
+  {
+   "file": "figures/two-templates.svg",
+   "pointer": "#text/8#0",
+   "hash": "3e1943522517",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/cloudformation-stacks-and-cross-region-values.json",
+   "pointer": "/tagline#0",
+   "hash": "7b6df5c5c325",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/cloudformation-stacks-and-cross-region-values.json",
+   "pointer": "/answer#0",
+   "hash": "8cad70b1094a",
+   "kind": "claim",
+   "claims": [
+    "C-46"
+   ]
+  },
+  {
+   "file": "concepts/cloudformation-stacks-and-cross-region-values.json",
+   "pointer": "/answer#1",
+   "hash": "4e974c72d58b",
+   "kind": "claim",
+   "claims": [
+    "C-35"
+   ]
+  },
+  {
+   "file": "concepts/cloudformation-stacks-and-cross-region-values.json",
+   "pointer": "/analogy/text#0",
+   "hash": "3c496ae9b2e8",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/cloudformation-stacks-and-cross-region-values.json",
+   "pointer": "/analogy/text#1",
+   "hash": "1183090c85ce",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/cloudformation-stacks-and-cross-region-values.json",
+   "pointer": "/analogy/limits#0",
+   "hash": "37218fae09bb",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/cloudformation-stacks-and-cross-region-values.json",
+   "pointer": "/analogy/limits#1",
+   "hash": "ce3553ab3411",
+   "kind": "claim",
+   "claims": [
+    "C-36"
+   ]
+  },
+  {
+   "file": "concepts/cloudformation-stacks-and-cross-region-values.json",
+   "pointer": "/how/0/text#0",
+   "hash": "8d0ac352f280",
+   "kind": "project",
+   "ref": "docs/decisions.md"
+  },
+  {
+   "file": "concepts/cloudformation-stacks-and-cross-region-values.json",
+   "pointer": "/how/1/text#0",
+   "hash": "db40b8739848",
+   "kind": "claim",
+   "claims": [
+    "C-35"
+   ]
+  },
+  {
+   "file": "concepts/cloudformation-stacks-and-cross-region-values.json",
+   "pointer": "/how/2/text#0",
+   "hash": "5565c9796643",
+   "kind": "project",
+   "ref": "infrastructure/site.yaml"
+  },
+  {
+   "file": "concepts/cloudformation-stacks-and-cross-region-values.json",
+   "pointer": "/how/2/text#1",
+   "hash": "6b1488f5f792",
+   "kind": "claim",
+   "claims": [
+    "C-35"
+   ]
+  },
+  {
+   "file": "concepts/cloudformation-stacks-and-cross-region-values.json",
+   "pointer": "/how/3/text#0",
+   "hash": "8a019763cadc",
+   "kind": "claim",
+   "claims": [
+    "C-36"
+   ]
+  },
+  {
+   "file": "concepts/cloudformation-stacks-and-cross-region-values.json",
+   "pointer": "/how/3/text#1",
+   "hash": "a51831665045",
+   "kind": "claim",
+   "claims": [
+    "C-36"
+   ]
+  },
+  {
+   "file": "concepts/cloudformation-stacks-and-cross-region-values.json",
+   "pointer": "/limits/0/text#0",
+   "hash": "779cfc4671b2",
+   "kind": "claim",
+   "claims": [
+    "C-35"
+   ]
+  },
+  {
+   "file": "concepts/cloudformation-stacks-and-cross-region-values.json",
+   "pointer": "/limits/1/text#0",
+   "hash": "2be169176c75",
+   "kind": "claim",
+   "claims": [
+    "C-36"
+   ]
+  },
+  {
+   "file": "concepts/cloudformation-stacks-and-cross-region-values.json",
+   "pointer": "/failure/0/symptom#0",
+   "hash": "a1565bc86c7e",
+   "kind": "claim",
+   "claims": [
+    "C-35"
+   ]
+  },
+  {
+   "file": "concepts/cloudformation-stacks-and-cross-region-values.json",
+   "pointer": "/failure/0/cause#0",
+   "hash": "c72070c48917",
+   "kind": "claim",
+   "claims": [
+    "C-35"
+   ]
+  },
+  {
+   "file": "concepts/cloudformation-stacks-and-cross-region-values.json",
+   "pointer": "/failure/0/fix#0",
+   "hash": "3fca1040c66b",
+   "kind": "claim",
+   "claims": [
+    "C-35"
+   ]
+  },
+  {
+   "file": "concepts/cloudformation-stacks-and-cross-region-values.json",
+   "pointer": "/failure/1/symptom#0",
+   "hash": "20932cb0fb49",
+   "kind": "claim",
+   "claims": [
+    "C-36"
+   ]
+  },
+  {
+   "file": "concepts/cloudformation-stacks-and-cross-region-values.json",
+   "pointer": "/failure/1/cause#0",
+   "hash": "989db6380f79",
+   "kind": "claim",
+   "claims": [
+    "C-36"
+   ]
+  },
+  {
+   "file": "concepts/cloudformation-stacks-and-cross-region-values.json",
+   "pointer": "/failure/1/fix#0",
+   "hash": "bd49fa8ba407",
+   "kind": "claim",
+   "claims": [
+    "C-36"
+   ]
+  },
+  {
+   "file": "concepts/cloudformation-stacks-and-cross-region-values.json",
+   "pointer": "/misconceptions/0/wrong#0",
+   "hash": "562ed81b332f",
+   "kind": "myth"
+  },
+  {
+   "file": "concepts/cloudformation-stacks-and-cross-region-values.json",
+   "pointer": "/misconceptions/0/right#0",
+   "hash": "42ada552f954",
+   "kind": "claim",
+   "claims": [
+    "C-35"
+   ]
+  },
+  {
+   "file": "concepts/cloudformation-stacks-and-cross-region-values.json",
+   "pointer": "/notUseWhen/0#0",
+   "hash": "363080202018",
+   "kind": "project",
+   "ref": "docs/decisions.md"
+  },
+  {
+   "file": "concepts/cloudformation-stacks-and-cross-region-values.json",
+   "pointer": "/alternatives/0#0",
+   "hash": "ec561659bb52",
+   "kind": "project",
+   "ref": "docs/decisions.md"
+  },
+  {
+   "file": "scenes/cross-region-values.json",
+   "pointer": "/variants/main/steps/0/t#0",
+   "hash": "6c637b632e96",
+   "kind": "claim",
+   "claims": [
+    "C-35"
+   ]
+  },
+  {
+   "file": "scenes/cross-region-values.json",
+   "pointer": "/variants/main/steps/0/x#0",
+   "hash": "483530f38019",
+   "kind": "claim",
+   "claims": [
+    "C-35"
+   ]
+  },
+  {
+   "file": "scenes/cross-region-values.json",
+   "pointer": "/variants/main/steps/1/t#0",
+   "hash": "9e7b8535e08d",
+   "kind": "claim",
+   "claims": [
+    "C-35",
+    "R-08"
+   ]
+  },
+  {
+   "file": "scenes/cross-region-values.json",
+   "pointer": "/variants/main/steps/1/x#0",
+   "hash": "34f72df65f22",
+   "kind": "claim",
+   "claims": [
+    "C-35",
+    "R-08"
+   ]
+  },
+  {
+   "file": "scenes/cross-region-values.json",
+   "pointer": "/variants/main/steps/1/x#1",
+   "hash": "8462fde06f53",
+   "kind": "claim",
+   "claims": [
+    "C-35",
+    "R-08"
+   ]
+  },
+  {
+   "file": "scenes/cross-region-values.json",
+   "pointer": "/variants/main/steps/1/badges/0/text#0",
+   "hash": "6390361dfdff",
+   "kind": "claim",
+   "claims": [
+    "C-35",
+    "R-08"
+   ]
+  },
+  {
+   "file": "scenes/cross-region-values.json",
+   "pointer": "/variants/main/steps/2/t#0",
+   "hash": "f02c84b64713",
+   "kind": "claim",
+   "claims": [
+    "C-36"
+   ]
+  },
+  {
+   "file": "scenes/cross-region-values.json",
+   "pointer": "/variants/main/steps/2/x#0",
+   "hash": "834349dd0421",
+   "kind": "claim",
+   "claims": [
+    "C-36"
+   ]
+  },
+  {
+   "file": "scenes/cross-region-values.json",
+   "pointer": "/variants/main/steps/2/x#1",
+   "hash": "e18d999f088f",
+   "kind": "claim",
+   "claims": [
+    "C-36"
+   ]
+  }
+ ]
+}

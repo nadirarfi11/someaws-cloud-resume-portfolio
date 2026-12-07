@@ -1,0 +1,109 @@
+{
+ "id": "story-name-address",
+ "title": "A name is not an address",
+ "nodes": [
+  {
+   "id": "name",
+   "x": 40,
+   "y": 230,
+   "label": "Your domain name",
+   "sub": "what she typed",
+   "tip": [
+    "Your domain name",
+    "what she typed"
+   ],
+   "box": true,
+   "w": 230,
+   "h": 84
+  },
+  {
+   "id": "unknown",
+   "x": 380,
+   "y": 230,
+   "label": "???",
+   "sub": "who turns it into an address?",
+   "tip": [
+    "???",
+    "who turns it into an address?"
+   ],
+   "box": true,
+   "w": 230,
+   "h": 84
+  },
+  {
+   "id": "address",
+   "x": 720,
+   "y": 230,
+   "label": "An address",
+   "sub": "a number a browser can reach",
+   "tip": [
+    "An address",
+    "a number a browser can reach"
+   ],
+   "box": true,
+   "w": 230,
+   "h": 84
+  }
+ ],
+ "edges": {
+  "e1": {
+   "pts": [
+    [
+     270,
+     272
+    ],
+    [
+     380,
+     272
+    ]
+   ],
+   "label": "",
+   "at": [
+    325,
+    250
+   ]
+  },
+  "e2": {
+   "pts": [
+    [
+     610,
+     272
+    ],
+    [
+     720,
+     272
+    ]
+   ],
+   "label": "",
+   "at": [
+    665,
+    250
+   ]
+  }
+ },
+ "variants": {
+  "main": {
+   "label": "A name is not an address",
+   "chip": "Story",
+   "steps": [
+    {
+     "t": "Who translates?",
+     "x": "A browser cannot connect to a name. It needs an address. Turning one into the other is DNS.",
+     "focus": [
+      "name",
+      "unknown",
+      "address"
+     ],
+     "reveal": [
+      "name",
+      "unknown",
+      "address",
+      "e1",
+      "e2"
+     ]
+    }
+   ]
+  }
+ },
+ "hint": "Press Play, or use the arrow keys."
+}

@@ -1,0 +1,118 @@
+{
+ "id": "story-monday",
+ "title": "Monday morning",
+ "nodes": [
+  {
+   "id": "recruiter",
+   "x": 40,
+   "y": 230,
+   "label": "The recruiter",
+   "sub": "coffee in hand",
+   "tip": [
+    "The recruiter",
+    "coffee in hand"
+   ],
+   "icon": "client",
+   "s": 72
+  },
+  {
+   "id": "search",
+   "x": 330,
+   "y": 235,
+   "label": "🔍 Search box",
+   "sub": "your name",
+   "tip": [
+    "🔍 Search box",
+    "your name"
+   ],
+   "box": true,
+   "w": 210,
+   "h": 84
+  },
+  {
+   "id": "result",
+   "x": 660,
+   "y": 235,
+   "label": "The first result",
+   "sub": "your page?",
+   "tip": [
+    "The first result",
+    "your page?"
+   ],
+   "box": true,
+   "w": 230,
+   "h": 84
+  }
+ ],
+ "edges": {
+  "e1": {
+   "pts": [
+    [
+     112,
+     266
+    ],
+    [
+     330,
+     277
+    ]
+   ],
+   "label": "types your name",
+   "at": [
+    221,
+    240
+   ]
+  },
+  "e2": {
+   "pts": [
+    [
+     540,
+     277
+    ],
+    [
+     660,
+     277
+    ]
+   ],
+   "label": "clicks",
+   "at": [
+    600,
+    250
+   ]
+  }
+ },
+ "variants": {
+  "main": {
+   "label": "Monday morning",
+   "chip": "Story",
+   "steps": [
+    {
+     "t": "She looks you up and clicks",
+     "x": "A recruiter types your name into a search box and clicks the first result. What has to happen for your page to appear?",
+     "focus": [
+      "recruiter",
+      "search",
+      "result"
+     ],
+     "reveal": [
+      "recruiter",
+      "search",
+      "result",
+      "e1",
+      "e2"
+     ],
+     "moves": [
+      {
+       "e": "e1",
+       "label": "types your name"
+      },
+      {
+       "e": "e2",
+       "label": "clicks"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "hint": "Press Play, or use the arrow keys."
+}

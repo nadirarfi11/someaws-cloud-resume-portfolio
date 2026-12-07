@@ -1,0 +1,236 @@
+{
+  "id": "response-headers-policy",
+  "title": "Headers added on the way out",
+  "nodes": [
+    {
+      "id": "origin",
+      "icon": "s3",
+      "x": 60,
+      "y": 240,
+      "s": 72,
+      "label": "Your bucket",
+      "sub": "the origin",
+      "tip": [
+        "Origin: your S3 bucket",
+        "Its files are not changed by the policy."
+      ]
+    },
+    {
+      "id": "cdn",
+      "icon": "cloudfront",
+      "x": 460,
+      "y": 240,
+      "s": 72,
+      "label": "CloudFront",
+      "sub": "your distribution",
+      "tip": [
+        "CloudFront",
+        "Adds the headers to the responses of the cache behavior the policy is attached to."
+      ]
+    },
+    {
+      "id": "policy",
+      "box": true,
+      "x": 371,
+      "y": 70,
+      "w": 250,
+      "h": 72,
+      "label": "Response headers policy",
+      "sub": "the headers to add",
+      "tip": [
+        "Response headers policy",
+        "A set of headers you define once, such as security headers."
+      ]
+    },
+    {
+      "id": "visitor",
+      "icon": "client",
+      "x": 820,
+      "y": 240,
+      "s": 72,
+      "label": "Visitor",
+      "sub": "a browser",
+      "tip": [
+        "Visitor",
+        "Receives the file together with the headers."
+      ]
+    }
+  ],
+  "edges": {
+    "h1": {
+      "pts": [
+        [
+          132,
+          276
+        ],
+        [
+          460,
+          276
+        ]
+      ],
+      "label": "file",
+      "at": [
+        296,
+        276
+      ]
+    },
+    "h2": {
+      "pts": [
+        [
+          532,
+          276
+        ],
+        [
+          820,
+          276
+        ]
+      ],
+      "label": "file + headers",
+      "at": [
+        676,
+        276
+      ]
+    },
+    "h3": {
+      "pts": [
+        [
+          496,
+          148
+        ],
+        [
+          496,
+          230
+        ]
+      ],
+      "label": "attached to a behavior",
+      "at": [
+        496,
+        190
+      ],
+      "dash": true
+    }
+  },
+  "variants": {
+    "main": {
+      "label": "Headers added on the way out",
+      "chip": "Headers",
+      "steps": [
+        {
+          "t": "Define the headers once",
+          "x": "A response headers policy adds or removes HTTP response headers, including security headers such as Strict-Transport-Security, Content-Security-Policy and X-Frame-Options.",
+          "focus": [
+            "policy"
+          ],
+          "claims": [
+            "C-14"
+          ],
+          "src": [
+            {
+              "label": "Add or remove HTTP headers with a response headers policy",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/adding-response-headers.html"
+            }
+          ]
+        },
+        {
+          "t": "Attach it to a cache behavior",
+          "x": "You attach the policy to one or more cache behaviors of the distribution.",
+          "focus": [
+            "policy",
+            "cdn"
+          ],
+          "moves": [
+            {
+              "e": "h3",
+              "label": "attached"
+            }
+          ],
+          "claims": [
+            "C-14"
+          ],
+          "src": [
+            {
+              "label": "Add or remove HTTP headers with a response headers policy",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/adding-response-headers.html"
+            }
+          ]
+        },
+        {
+          "t": "The origin stays as it is",
+          "x": "Making these changes does not require writing code or changing the origin. The file leaves the bucket unchanged.",
+          "focus": [
+            "origin",
+            "cdn"
+          ],
+          "moves": [
+            {
+              "e": "h1",
+              "label": "file"
+            }
+          ],
+          "claims": [
+            "C-14"
+          ],
+          "src": [
+            {
+              "label": "Add or remove HTTP headers with a response headers policy",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/adding-response-headers.html"
+            }
+          ]
+        },
+        {
+          "t": "The response carries the headers",
+          "x": "CloudFront adds the headers to the responses of that cache behavior on the way back to the visitor.",
+          "focus": [
+            "cdn",
+            "visitor"
+          ],
+          "moves": [
+            {
+              "e": "h2",
+              "label": "file + headers"
+            }
+          ],
+          "badges": [
+            {
+              "n": "cdn",
+              "text": "headers added"
+            }
+          ],
+          "claims": [
+            "C-14"
+          ],
+          "src": [
+            {
+              "label": "Add or remove HTTP headers with a response headers policy",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/adding-response-headers.html"
+            }
+          ]
+        },
+        {
+          "t": "Origin header or policy header",
+          "x": "If the origin response already has one of those headers, the policy can specify whether CloudFront uses the header it received from the origin or overwrites it with the header in the policy.",
+          "focus": [
+            "policy",
+            "cdn"
+          ],
+          "claims": [
+            "C-63"
+          ],
+          "src": [
+            {
+              "label": "Add or remove HTTP headers with a response headers policy",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/adding-response-headers.html"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "src": [
+    {
+      "label": "Add or remove HTTP headers with a response headers policy",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/adding-response-headers.html"
+    }
+  ],
+  "hint": "Press Play, or use the arrow keys."
+}

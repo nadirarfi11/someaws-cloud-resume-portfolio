@@ -1,0 +1,269 @@
+{
+  "id": "global-vs-regional",
+  "title": "Control plane and data plane",
+  "zones": [
+    {
+      "x": 30,
+      "y": 60,
+      "w": 340,
+      "h": 450,
+      "color": "#8C4FFF",
+      "label": "One Region: us-east-1",
+      "id": "one-region"
+    },
+    {
+      "x": 420,
+      "y": 60,
+      "w": 560,
+      "h": 450,
+      "color": "#00A4A6",
+      "label": "Spread across the world",
+      "id": "worldwide"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "r53",
+      "icon": "route53",
+      "x": 50,
+      "y": 110,
+      "s": 64,
+      "label": "Route 53",
+      "sub": "public DNS",
+      "tip": [
+        "Route 53 public DNS",
+        "Its control plane is in us-east-1; its data plane is spread across points of presence."
+      ]
+    },
+    {
+      "id": "cf",
+      "icon": "cloudfront",
+      "x": 170,
+      "y": 110,
+      "s": 64,
+      "label": "CloudFront",
+      "sub": "CDN",
+      "tip": [
+        "CloudFront",
+        "Control plane in us-east-1; data plane in points of presence."
+      ]
+    },
+    {
+      "id": "acm",
+      "icon": "acm",
+      "x": 290,
+      "y": 110,
+      "s": 64,
+      "label": "ACM",
+      "sub": "for CloudFront",
+      "tip": [
+        "ACM for CloudFront",
+        "Control plane in us-east-1."
+      ]
+    },
+    {
+      "id": "ctl",
+      "box": true,
+      "x": 60,
+      "y": 330,
+      "w": 270,
+      "h": 80,
+      "label": "Control plane",
+      "sub": "create, change, delete",
+      "tip": [
+        "Control plane",
+        "Where you create, change and delete resources."
+      ]
+    },
+    {
+      "id": "pop1",
+      "box": true,
+      "x": 450,
+      "y": 150,
+      "w": 170,
+      "h": 80,
+      "label": "Edge location",
+      "sub": "data plane",
+      "tip": [
+        "Edge location",
+        "Part of the data plane: it serves requests."
+      ]
+    },
+    {
+      "id": "pop2",
+      "box": true,
+      "x": 660,
+      "y": 150,
+      "w": 170,
+      "h": 80,
+      "label": "Edge location",
+      "sub": "data plane",
+      "tip": [
+        "Edge location",
+        "Part of the data plane: it serves requests."
+      ]
+    },
+    {
+      "id": "reg1",
+      "box": true,
+      "x": 450,
+      "y": 330,
+      "w": 170,
+      "h": 80,
+      "label": "Region",
+      "sub": "IAM data plane",
+      "tip": [
+        "A Region",
+        "IAM has an isolated data plane in each Region."
+      ]
+    },
+    {
+      "id": "reg2",
+      "box": true,
+      "x": 660,
+      "y": 330,
+      "w": 170,
+      "h": 80,
+      "label": "Region",
+      "sub": "IAM data plane",
+      "tip": [
+        "A Region",
+        "IAM has an isolated data plane in each Region."
+      ]
+    }
+  ],
+  "edges": {},
+  "variants": {
+    "main": {
+      "label": "Control plane and data plane",
+      "chip": "Planes",
+      "steps": [
+        {
+          "t": "Two planes",
+          "x": "AWS services keep a control plane, where you create and change things, apart from a data plane, which serves requests. Global services follow the same pattern.",
+          "focus": [
+            "ctl",
+            "pop1",
+            "pop2"
+          ],
+          "src": [
+            {
+              "label": "AWS fault isolation boundaries: global services",
+              "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/global-services.html"
+            }
+          ],
+          "claims": [
+            "C-41"
+          ],
+          "reveal": [
+            "one-region",
+            "worldwide",
+            "ctl",
+            "pop1",
+            "pop2"
+          ]
+        },
+        {
+          "t": "Global services keep one control plane",
+          "x": "For global services the control plane is hosted in a single Region, while the data plane is distributed globally.",
+          "focus": [
+            "ctl",
+            "pop1",
+            "pop2",
+            "reg1",
+            "reg2"
+          ],
+          "badges": [
+            {
+              "n": "ctl",
+              "text": "one Region"
+            }
+          ],
+          "src": [
+            {
+              "label": "AWS fault isolation boundaries: global services",
+              "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/global-services.html"
+            }
+          ],
+          "claims": [
+            "C-32"
+          ],
+          "reveal": [
+            "reg1",
+            "reg2"
+          ]
+        },
+        {
+          "t": "Where they live for this project",
+          "x": "In the aws partition the control planes of Route 53 public DNS, CloudFront and ACM for CloudFront are in us-east-1, with data planes across points of presence. IAM's control plane is in us-east-1 too, with an isolated data plane in each Region.",
+          "focus": [
+            "r53",
+            "cf",
+            "acm",
+            "ctl",
+            "reg1",
+            "reg2"
+          ],
+          "src": [
+            {
+              "label": "AWS fault isolation boundaries: global services",
+              "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/global-services.html"
+            }
+          ],
+          "claims": [
+            "C-33"
+          ],
+          "reveal": [
+            "r53",
+            "cf",
+            "acm"
+          ]
+        },
+        {
+          "t": "Why it matters",
+          "x": "AWS recommends not relying on those control planes in a recovery path, and relying on their data plane operations instead.",
+          "focus": [
+            "ctl",
+            "pop1",
+            "pop2"
+          ],
+          "badges": [
+            {
+              "n": "ctl",
+              "text": "avoid in recovery"
+            },
+            {
+              "n": "pop1",
+              "text": "rely on this"
+            }
+          ],
+          "src": [
+            {
+              "label": "AWS fault isolation boundaries: global services",
+              "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/global-services.html"
+            }
+          ],
+          "claims": [
+            "C-34"
+          ]
+        }
+      ],
+      "deeper": [
+        "A certificate for CloudFront is requested in us-east-1, even when your bucket is in another Region. The same Region hosts these services' control planes, but the documentation does not say one causes the other."
+      ],
+      "deeperClaims": [
+        [
+          "C-07",
+          "C-33"
+        ]
+      ]
+    }
+  },
+  "src": [
+    {
+      "label": "AWS fault isolation boundaries: global services",
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/global-services.html"
+    }
+  ],
+  "hint": "Press Play, or use the arrow keys."
+}

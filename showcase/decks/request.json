@@ -1,21 +1,20 @@
 {
   "id": "request",
-  "title": "From address to page",
-  "playlist": "Build a resume site on AWS",
+  "title": "Follow One Visitor Through AWS",
+  "playlist": "Your Personal Resume Website on AWS",
   "episode": 1,
   "minutes": 8,
   "slides": [
     {
       "id": "s01-title",
       "kind": "title",
-      "title": "From address to page",
-      "kicker": "Video 1 of 5 · Build a resume site on AWS",
+      "title": "Follow One Visitor Through AWS",
+      "kicker": "Video 1 of 5 · Your Personal Resume Website on AWS",
       "bullets": [
-        "Follow one visitor from typing your address to seeing your page, and learn what DNS and \"global\" services really do."
+        "See the whole design in one picture and follow one visitor from typing your address to seeing your page."
       ],
       "notes": [
-        "Welcome. I build a resume site on AWS to share what I learn, and explaining it is part of how I learn.",
-        "This first video: what happens between typing the address and seeing the page."
+        "Welcome. This is the map for the whole playlist: no code yet, only the path a request takes."
       ]
     },
     {
@@ -24,17 +23,17 @@
       "title": "The question",
       "kicker": "The problem",
       "bullets": [
-        "You type an address and a page appears.",
-        "Between the two, DNS decides where your request goes (C-19).",
-        "A CDN answers from a nearby copy when it can (C-19).",
-        "Your bucket is mostly asked only when no nearby cache has a fresh copy (C-19, C-27)."
+        "You type an address and a page appears. What does AWS do in between?",
+        "DNS sends you to the CloudFront location that can best serve you (C-19). It answers from a cache, and only goes to the bucket when it has to (C-19, C-20, C-21)."
       ],
       "notes": [
-        "Ask the audience: how many steps do you think there are?",
-        "Promise: by the end they can name every step and what each service does."
+        "Answer first: DNS, then the edge, then a regional cache, then the bucket.",
+        "Promise: by the end they can draw the path from memory."
       ],
       "claims": [
-        "C-19"
+        "C-19",
+        "C-20",
+        "C-21"
       ]
     },
     {
@@ -65,89 +64,92 @@
       "title": "One visitor, one request"
     },
     {
-      "id": "s05-ad-006",
-      "kind": "decision",
-      "decision": "AD-006",
+      "id": "s05-figure",
+      "kind": "figure",
+      "figure": "alias-answer",
       "notes": [
-        "First decision: how the domain points at CloudFront.",
-        "Say the alternative out loud: a CNAME."
+        "Visitor asks, DNS answers with the alias, the alias points at CloudFront.",
+        "The CNAME comparison comes in the next animated scene."
       ],
-      "title": "Route 53 alias records to the distribution",
-      "problem": "The domain, including the bare domain, must point at CloudFront.",
-      "choice": "Create alias A and AAAA records in Route 53 that point at the distribution.",
-      "alternative": "A CNAME at a subdomain.",
-      "tradeoff": "It needs a public hosted zone in Route 53.",
-      "change": "The zone is hosted somewhere else.",
-      "claims": [
-        "C-15",
-        "C-16",
-        "C-17",
-        "C-18"
-      ]
+      "title": "Who answers the visitor"
     },
     {
-      "id": "s06-dns-alias-vs-cname-answer",
+      "id": "s06-cdn-answer",
       "kind": "concept",
-      "concept": "dns-alias-vs-cname",
+      "concept": "cdn-cache-hit-and-miss",
       "part": "answer",
       "notes": [
-        "State the one-sentence answer first.",
-        "Use the analogy, then say where it stops."
+        "The shop, the warehouse and the factory. Say where the analogy stops."
       ],
       "conceptSlide": true
     },
     {
       "id": "s07-scene",
       "kind": "scene",
-      "scene": "alias-vs-cname",
+      "scene": "cloudfront",
       "notes": [
-        "Six small steps. The fourth is the one to remember: a CNAME cannot be used at the bare domain.",
-        "The fifth is the odd one: a fixed hosted zone ID for CloudFront."
+        "Same path as the miss, but the picture builds one part at a time. Let each part appear before you name it."
       ],
       "concept": true,
-      "title": "Alias record or CNAME?"
+      "variant": "build",
+      "title": "Build it up"
     },
     {
-      "id": "s08-code",
-      "kind": "code",
-      "title": "The alias records in the template",
-      "code": {
-        "file": "infrastructure/site.yaml",
-        "start": "  # Alias records (not CNAME)",
-        "end": "  # GitHub Actions deploys with a short-lived",
-        "text": "  # Alias records (not CNAME) so the root domain works; one for IPv4 and one for IPv6.\n  # Z2FDTNDATAQYW2 is the fixed hosted zone ID for CloudFront alias targets.\n  DnsRecordA:\n    Type: AWS::Route53::RecordSet\n    Properties:\n      HostedZoneId: !Ref HostedZoneId\n      Name: !Ref DomainName\n      Type: A\n      AliasTarget:\n        DNSName: !GetAtt Distribution.DomainName\n        HostedZoneId: Z2FDTNDATAQYW2\n        EvaluateTargetHealth: false\n\n  DnsRecordAAAA:\n    Type: AWS::Route53::RecordSet\n    Properties:\n      HostedZoneId: !Ref HostedZoneId\n      Name: !Ref DomainName\n      Type: AAAA\n      AliasTarget:\n        DNSName: !GetAtt Distribution.DomainName\n        HostedZoneId: Z2FDTNDATAQYW2\n        EvaluateTargetHealth: false",
-        "lines": [
-          170,
-          192
-        ],
-        "lang": "yaml"
-      },
-      "bullets": [
-        "An A record for IPv4 and an AAAA record for IPv6, both aliases.",
-        "EvaluateTargetHealth is false, as AWS requires for a CloudFront target (C-18).",
-        "The hosted zone ID is the fixed one for CloudFront (C-17)."
-      ],
+      "id": "s08-scene",
+      "kind": "scene",
+      "scene": "cloudfront",
       "notes": [
-        "Read it line by line, slowly. Point at the alias target."
+        "Hit at the edge: the best case. Slow down on the cache boxes lighting up."
       ],
+      "concept": true,
+      "variant": "edge",
+      "title": "Edge hit"
+    },
+    {
+      "id": "s09-scene",
+      "kind": "scene",
+      "scene": "cloudfront",
+      "notes": [
+        "Hit at the regional cache: the middle case. Why a bigger cache keeps things longer (C-20)."
+      ],
+      "concept": true,
+      "variant": "regional",
+      "title": "Regional hit",
       "claims": [
-        "C-16",
-        "C-17",
-        "C-18"
+        "C-20"
       ]
     },
     {
-      "id": "s09-dns-alias-vs-cname-traps",
-      "kind": "concept",
-      "concept": "dns-alias-vs-cname",
-      "part": "traps",
+      "id": "s10-scene",
+      "kind": "scene",
+      "scene": "cloudfront",
       "notes": [
-        "Two failures and two myths. Say them plainly."
+        "The answer is cached on the way back, so it can be answered from the cache next time (C-21)."
       ],
-      "conceptSlide": true
+      "concept": true,
+      "variant": "miss",
+      "title": "Cache miss",
+      "claims": [
+        "C-21"
+      ]
     },
     {
-      "id": "s10-global-vs-regional-services-answer",
+      "id": "s11-cdn-traps",
+      "kind": "concept",
+      "concept": "cdn-cache-hit-and-miss",
+      "part": "traps",
+      "notes": [
+        "The exceptions are real: S3 in the same Region, dynamic and proxy requests (C-22).",
+        "Myth: a visitor can force a fresh copy with a Cache-Control or Pragma header; CloudFront ignores them (C-28)."
+      ],
+      "conceptSlide": true,
+      "claims": [
+        "C-22",
+        "C-28"
+      ]
+    },
+    {
+      "id": "s12-global-answer",
       "kind": "concept",
       "concept": "global-vs-regional-services",
       "part": "answer",
@@ -157,7 +159,7 @@
       "conceptSlide": true
     },
     {
-      "id": "s11-scene",
+      "id": "s13-scene",
       "kind": "scene",
       "scene": "global-vs-regional",
       "notes": [
@@ -165,10 +167,13 @@
         "Name the three services in this project that have their control plane in us-east-1."
       ],
       "concept": true,
-      "title": "Control plane and data plane"
+      "title": "Control plane and data plane",
+      "claims": [
+        "C-32"
+      ]
     },
     {
-      "id": "s12-global-vs-regional-services-traps",
+      "id": "s14-global-traps",
       "kind": "concept",
       "concept": "global-vs-regional-services",
       "part": "traps",
@@ -178,34 +183,42 @@
       "conceptSlide": true
     },
     {
-      "id": "s13-text",
+      "id": "s15-text",
       "kind": "text",
       "title": "Limits and what is not tested",
       "kicker": "Limits",
       "bullets": [
-        "Alias queries to CloudFront are not charged (C-15, C-43); Route 53 lists $0.50 per hosted zone per month for the first 25 (C-42).",
-        "Nothing here has been deployed or tested live yet; live checks are marked AWAITING OWNER RUN.",
+        "This is a design. Nothing here has been deployed or tested live yet.",
+        "The private bucket is a design choice (R-01), not a documented requirement.",
         "The domain in all public material is a placeholder."
       ],
       "notes": [
-        "Be honest: this is a design. Say what has and has not been verified."
+        "The honest close: a map, not a measurement."
       ],
       "claims": [
-        "C-15"
+        "R-01"
       ]
     },
     {
-      "id": "s14-recap",
+      "id": "s99-recap",
       "kind": "recap",
       "title": "Recap",
       "bullets": [
-        "The visitor's address is resolved by DNS; CloudFront answers (C-19).",
-        "An alias record is how your domain points at it, even the bare domain (C-15).",
-        "Global services keep one control plane in one Region and serve worldwide (C-32)."
+        "DNS points your name at CloudFront with an alias record (C-15).",
+        "CloudFront answers from the edge or a regional cache and goes to the bucket only on a miss (C-19, C-20, C-21).",
+        "Global services keep their control plane in one Region, the data plane is spread out (C-32, C-33)."
       ],
-      "teaser": "Next: inside CloudFront. What happens when a page is already cached, half cached, or not cached at all?",
+      "teaser": "Next: how the bucket stays private and your site still works.",
       "notes": [
-        "Recap in three lines. Check question: why can't a CNAME be used for the bare domain?"
+        "Check question: where does a request end when the page is cached at the edge?"
+      ],
+      "claims": [
+        "C-15",
+        "C-19",
+        "C-20",
+        "C-21",
+        "C-32",
+        "C-33"
       ]
     }
   ]

@@ -47,6 +47,17 @@
       "conceptSlide": true
     },
     {
+      "id": "s03a-scene",
+      "kind": "scene",
+      "scene": "cloudfront",
+      "notes": [
+        "Same path as the miss, but the picture builds one part at a time. Let each part appear before you name it."
+      ],
+      "concept": true,
+      "variant": "build",
+      "title": "Build it up"
+    },
+    {
       "id": "s04-scene",
       "kind": "scene",
       "scene": "cloudfront",
@@ -66,7 +77,10 @@
       ],
       "concept": true,
       "variant": "regional",
-      "title": "Regional hit"
+      "title": "Regional hit",
+      "claims": [
+        "C-20"
+      ]
     },
     {
       "id": "s06-scene",
@@ -77,7 +91,10 @@
       ],
       "concept": true,
       "variant": "miss",
-      "title": "Cache miss"
+      "title": "Cache miss",
+      "claims": [
+        "C-21"
+      ]
     },
     {
       "id": "s07-cdn-cache-hit-and-miss-traps",
@@ -86,9 +103,13 @@
       "part": "traps",
       "notes": [
         "The exceptions are real: S3 in the same Region, dynamic and proxy requests (C-22).",
-        "Myth: a visitor cannot force a fresh copy with a header (C-28)."
+        "Myth: a visitor can force a fresh copy with a Cache-Control or Pragma header; CloudFront ignores them (C-28)."
       ],
-      "conceptSlide": true
+      "conceptSlide": true,
+      "claims": [
+        "C-22",
+        "C-28"
+      ]
     },
     {
       "id": "s08-cache-ttl-and-invalidation-answer",
@@ -98,7 +119,10 @@
       "notes": [
         "Caching is a trade between speed and freshness. Say it as a trade."
       ],
-      "conceptSlide": true
+      "conceptSlide": true,
+      "claims": [
+        "C-47"
+      ]
     },
     {
       "id": "s09-cache-ttl-and-invalidation-how",
@@ -109,6 +133,16 @@
         "Walk the four steps. Keep the numbers in the next slide."
       ],
       "conceptSlide": true
+    },
+    {
+      "id": "s09a-figure",
+      "kind": "figure",
+      "figure": "cache-use-by",
+      "notes": [
+        "Draw it as you talk: the copy, the clock, then the question to the origin.",
+        "Say what a TTL is before you say what it does."
+      ],
+      "title": "A copy with a use-by date"
     },
     {
       "id": "s10-code",
@@ -145,7 +179,7 @@
       "title": "Security headers from a response headers policy",
       "problem": "Every response should carry security headers, with no code to maintain.",
       "choice": "Attach a CloudFront response headers policy to the distribution.",
-      "alternative": "Headers set on the origin objects, or a CloudFront Function.",
+      "alternative": "The alternatives recorded in AD-005: headers in the origin objects, or a CloudFront Function.",
       "tradeoff": "A policy applies header values to the responses of the cache behaviors it is attached to (C-14); it runs no code.",
       "change": "Needing logic that depends on the request or the response content (inference).",
       "claims": [
@@ -183,9 +217,6 @@
       ],
       "notes": [
         "Name each header in one plain sentence."
-      ],
-      "claims": [
-        "C-14"
       ]
     },
     {
@@ -204,7 +235,7 @@
       "title": "Limits and what is not tested",
       "kicker": "Limits",
       "bullets": [
-        "A response header is only as good as its value; the policy does not check your content.",
+        "A response header is only as good as its value.",
         "Live behaviour (hit ratios, header output with curl -I) is AWAITING OWNER RUN.",
         "Cache numbers here are settings, not measurements."
       ],
@@ -225,6 +256,14 @@
       "teaser": "Next: why your files are not public, and what the bucket policy allows.",
       "notes": [
         "Check question: where does a miss end up, and what happens on the way back?"
+      ],
+      "claims": [
+        "C-14",
+        "C-19",
+        "C-21",
+        "C-23",
+        "C-25",
+        "C-26"
       ]
     }
   ]

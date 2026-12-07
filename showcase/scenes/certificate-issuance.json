@@ -1,0 +1,341 @@
+{
+  "id": "certificate-issuance",
+  "title": "A certificate, from request to renewal",
+  "zones": [
+    {
+      "x": 330,
+      "y": 50,
+      "w": 200,
+      "h": 200,
+      "color": "#8C4FFF",
+      "label": "us-east-1",
+      "id": "us-east-1"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "you",
+      "icon": "client",
+      "x": 50,
+      "y": 240,
+      "s": 72,
+      "label": "You",
+      "sub": "your template",
+      "tip": [
+        "You",
+        "You request the certificate, here through the certificate template."
+      ]
+    },
+    {
+      "id": "acm",
+      "icon": "acm",
+      "x": 380,
+      "y": 90,
+      "s": 72,
+      "label": "ACM",
+      "sub": "issues the certificate",
+      "tip": [
+        "AWS Certificate Manager",
+        "Issues and renews public certificates."
+      ]
+    },
+    {
+      "id": "dns",
+      "icon": "route53",
+      "x": 380,
+      "y": 400,
+      "s": 72,
+      "label": "Route 53",
+      "sub": "your hosted zone",
+      "tip": [
+        "Route 53",
+        "Where the validation record is added. CloudFormation creates it for you only if the domain is hosted in Route 53 in your account and you use DNS validation."
+      ]
+    },
+    {
+      "id": "cdn",
+      "icon": "cloudfront",
+      "x": 780,
+      "y": 240,
+      "s": 72,
+      "label": "CloudFront",
+      "sub": "your distribution",
+      "tip": [
+        "CloudFront",
+        "Serves your domain over HTTPS with the certificate."
+      ]
+    }
+  ],
+  "edges": {
+    "i1": {
+      "pts": [
+        [
+          122,
+          262
+        ],
+        [
+          250,
+          262
+        ],
+        [
+          250,
+          126
+        ],
+        [
+          380,
+          126
+        ]
+      ],
+      "label": "request, DNS validation",
+      "at": [
+        250,
+        190
+      ]
+    },
+    "i3": {
+      "pts": [
+        [
+          122,
+          290
+        ],
+        [
+          250,
+          290
+        ],
+        [
+          250,
+          436
+        ],
+        [
+          380,
+          436
+        ]
+      ],
+      "label": "add the CNAME",
+      "at": [
+        250,
+        360
+      ]
+    },
+    "i2": {
+      "pts": [
+        [
+          452,
+          112
+        ],
+        [
+          610,
+          112
+        ],
+        [
+          610,
+          424
+        ],
+        [
+          452,
+          424
+        ]
+      ],
+      "label": "check the record",
+      "at": [
+        610,
+        270
+      ]
+    },
+    "i5": {
+      "pts": [
+        [
+          452,
+          140
+        ],
+        [
+          700,
+          140
+        ],
+        [
+          700,
+          262
+        ],
+        [
+          780,
+          262
+        ]
+      ],
+      "label": "HTTPS",
+      "at": [
+        700,
+        200
+      ]
+    }
+  },
+  "variants": {
+    "main": {
+      "label": "Issue and renew",
+      "chip": "Certificate",
+      "steps": [
+        {
+          "t": "Request the certificate",
+          "x": "You request a public certificate for your domain and choose DNS validation. ACM gives you a CNAME record: a key and value that prove you control the domain.",
+          "focus": [
+            "you",
+            "acm"
+          ],
+          "moves": [
+            {
+              "e": "i1",
+              "label": "request"
+            }
+          ],
+          "src": [
+            {
+              "label": "ACM DNS validation",
+              "url": "https://docs.aws.amazon.com/acm/latest/userguide/dns-validation.html"
+            }
+          ],
+          "claims": [
+            "C-29"
+          ],
+          "reveal": [
+            "you",
+            "acm",
+            "us-east-1",
+            "i1"
+          ]
+        },
+        {
+          "t": "Add the record to your DNS",
+          "x": "The record goes into your DNS, here in Route 53, and you add it only once. CloudFormation can do it for you when the domain is hosted in Route 53 in your account and you use DNS validation; otherwise the stack waits until you add it. After the records are created in the Route 53 console the status may stay Pending validation for up to 30 minutes.",
+          "focus": [
+            "you",
+            "dns"
+          ],
+          "moves": [
+            {
+              "e": "i3",
+              "label": "add the CNAME"
+            }
+          ],
+          "badges": [
+            {
+              "n": "acm",
+              "text": "pending validation"
+            }
+          ],
+          "src": [
+            {
+              "label": "ACM DNS validation",
+              "url": "https://docs.aws.amazon.com/acm/latest/userguide/dns-validation.html"
+            }
+          ],
+          "claims": [
+            "C-29",
+            "C-30",
+            "C-44"
+          ],
+          "reveal": [
+            "dns",
+            "i3"
+          ]
+        },
+        {
+          "t": "ACM checks and issues",
+          "x": "ACM validates the domain from the record. If it cannot validate within 72 hours of generating the value, the status becomes Validation timed out and you must request a new certificate.",
+          "focus": [
+            "acm",
+            "dns"
+          ],
+          "moves": [
+            {
+              "e": "i2",
+              "label": "check"
+            }
+          ],
+          "badges": [
+            {
+              "n": "acm",
+              "text": "issued"
+            }
+          ],
+          "src": [
+            {
+              "label": "ACM DNS validation",
+              "url": "https://docs.aws.amazon.com/acm/latest/userguide/dns-validation.html"
+            }
+          ],
+          "claims": [
+            "C-30"
+          ],
+          "reveal": [
+            "i2"
+          ]
+        },
+        {
+          "t": "The distribution uses it",
+          "x": "CloudFront serves your domain over HTTPS with the certificate, which must be in us-east-1 to be used with CloudFront.",
+          "focus": [
+            "acm",
+            "cdn"
+          ],
+          "moves": [
+            {
+              "e": "i5",
+              "label": "HTTPS"
+            }
+          ],
+          "src": [
+            {
+              "label": "CloudFront: HTTPS requirements",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html"
+            }
+          ],
+          "claims": [
+            "C-07"
+          ],
+          "reveal": [
+            "cdn",
+            "i5"
+          ]
+        },
+        {
+          "t": "Renewal is automatic",
+          "x": "ACM renews the certificate automatically as long as it is in use and the CNAME record stays in place. Deleting the record, or removing the certificate from the service, stops automatic renewal.",
+          "focus": [
+            "acm",
+            "dns"
+          ],
+          "badges": [
+            {
+              "n": "acm",
+              "text": "renews"
+            }
+          ],
+          "src": [
+            {
+              "label": "ACM DNS validation",
+              "url": "https://docs.aws.amazon.com/acm/latest/userguide/dns-validation.html"
+            }
+          ],
+          "claims": [
+            "C-29",
+            "C-31"
+          ]
+        }
+      ],
+      "deeper": [
+        "The validation token works in any AWS Region, so the same certificate can be re-created in several Regions."
+      ],
+      "deeperClaims": [
+        [
+          "C-31"
+        ]
+      ]
+    }
+  },
+  "src": [
+    {
+      "label": "ACM DNS validation",
+      "url": "https://docs.aws.amazon.com/acm/latest/userguide/dns-validation.html"
+    }
+  ],
+  "hint": "Press Play, or use the arrow keys."
+}

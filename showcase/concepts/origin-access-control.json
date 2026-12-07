@@ -23,7 +23,7 @@
       "title": "CloudFront signs the request",
       "text": "With OAC set to always sign, CloudFront sends authenticated requests to S3, always over HTTPS.",
       "scene": "bucket/oac",
-      "step": 1,
+      "step": 2,
       "claims": [
         "C-01",
         "C-04"
@@ -33,7 +33,7 @@
       "title": "The bucket policy names the distribution",
       "text": "A bucket policy allows the CloudFront service principal with a condition on AWS:SourceArn, so only the named distribution can read.",
       "scene": "bucket/oac",
-      "step": 2,
+      "step": 3,
       "claims": [
         "C-03"
       ]
@@ -42,7 +42,7 @@
       "title": "What happens without signing",
       "text": "With the never-sign setting and a bucket that is not public, CloudFront cannot access the origin: S3 returns errors and CloudFront passes them to viewers.",
       "scene": "bucket/unsigned",
-      "step": 0,
+      "step": 2,
       "claims": [
         "C-06"
       ]
@@ -94,11 +94,13 @@
   ],
   "claims": [
     "C-01",
+    "C-02",
     "C-03",
     "C-04",
     "C-05",
     "C-06",
-    "C-37"
+    "C-37",
+    "R-07"
   ],
   "sources": [
     {

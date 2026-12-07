@@ -1,0 +1,167 @@
+{
+ "id": "analogy-head-office",
+ "title": "Head office and shops",
+ "zones": [
+  {
+   "x": 20,
+   "y": 50,
+   "w": 960,
+   "h": 160,
+   "color": "#F5A623",
+   "label": "In real life",
+   "id": "zone-real"
+  },
+  {
+   "x": 20,
+   "y": 250,
+   "w": 960,
+   "h": 240,
+   "color": "#8C4FFF",
+   "label": "On AWS",
+   "id": "zone-aws"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "real-1",
+   "box": true,
+   "x": 145,
+   "y": 95,
+   "w": 230,
+   "h": 84,
+   "label": "🏢 Head office",
+   "sub": "one city, decides the catalogue",
+   "tip": [
+    "🏢 Head office",
+    "one city, decides the catalogue"
+   ]
+  },
+  {
+   "id": "aws-1",
+   "icon": "cloudfront",
+   "x": 224,
+   "y": 305,
+   "s": 72,
+   "label": "The control plane",
+   "sub": "us-east-1, where you create and change things",
+   "tip": [
+    "The control plane",
+    "us-east-1, where you create and change things"
+   ]
+  },
+  {
+   "id": "real-2",
+   "box": true,
+   "x": 625,
+   "y": 95,
+   "w": 230,
+   "h": 84,
+   "label": "🏪 The shops",
+   "sub": "everywhere, serve customers",
+   "tip": [
+    "🏪 The shops",
+    "everywhere, serve customers"
+   ]
+  },
+  {
+   "id": "aws-2",
+   "icon": "cloudfront",
+   "x": 704,
+   "y": 305,
+   "s": 72,
+   "label": "The data plane",
+   "sub": "spread across the world, serves requests",
+   "tip": [
+    "The data plane",
+    "spread across the world, serves requests"
+   ]
+  }
+ ],
+ "edges": {
+  "link-1": {
+   "pts": [
+    [
+     260,
+     181
+    ],
+    [
+     260,
+     300
+    ]
+   ],
+   "label": "is",
+   "at": [
+    282,
+    240
+   ]
+  },
+  "link-2": {
+   "pts": [
+    [
+     740,
+     181
+    ],
+    [
+     740,
+     300
+    ]
+   ],
+   "label": "is",
+   "at": [
+    762,
+    240
+   ]
+  }
+ },
+ "variants": {
+  "main": {
+   "label": "Head office and shops",
+   "chip": "Compare",
+   "steps": [
+    {
+     "t": "Head office",
+     "x": "For Route 53, CloudFront and ACM for CloudFront, the control plane (where you create and change things) is in us-east-1.",
+     "focus": [
+      "real-1",
+      "aws-1"
+     ],
+     "reveal": [
+      "real-1",
+      "aws-1",
+      "link-1",
+      "zone-real",
+      "zone-aws"
+     ],
+     "claims": [
+      "C-32",
+      "C-33"
+     ]
+    },
+    {
+     "t": "The shops",
+     "x": "The data plane, what answers requests, is spread around the world. It does not call head office each time.",
+     "focus": [
+      "real-2",
+      "aws-2"
+     ],
+     "reveal": [
+      "real-2",
+      "aws-2",
+      "link-2"
+     ],
+     "claims": [
+      "C-32",
+      "C-41"
+     ]
+    }
+   ]
+  }
+ },
+ "hint": "Press Play, or use the arrow keys.",
+ "src": [
+  {
+   "label": "AWS fault isolation boundaries: global services",
+   "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/global-services.html"
+  }
+ ]
+}

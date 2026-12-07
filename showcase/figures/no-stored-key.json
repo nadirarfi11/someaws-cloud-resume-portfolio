@@ -1,0 +1,38 @@
+{
+  "id": "no-stored-key",
+  "type": "illustration",
+  "file": "no-stored-key.svg",
+  "alt": "A GitHub Actions workflow sends a short-lived token by arrow to an IAM role. A trust policy card under the role checks the sub claim. A second arrow returns temporary credentials to the workflow, with a note: no long-lived AWS key stored in GitHub.",
+  "caption": "The workflow proves who it is with a token that expires soon, and AWS answers with credentials that also expire.",
+  "origin": "own",
+  "steps": [
+    {
+      "t": "The workflow gets a token",
+      "x": "GitHub's OIDC token is used to authenticate with external services using a short-lived access token.",
+      "claims": [
+        "C-40"
+      ]
+    },
+    {
+      "t": "The trust policy checks the sub claim",
+      "x": "Evaluating the sub condition key in the role trust policy limits which GitHub actions can assume the role.",
+      "claims": [
+        "C-12"
+      ]
+    },
+    {
+      "t": "Temporary credentials, no stored key",
+      "x": "An IAM role assigned to an OIDC federated principal permits the identity provider to request temporary security credentials, so no long-lived AWS key is stored in GitHub.",
+      "claims": [
+        "C-10",
+        "C-59"
+      ]
+    }
+  ],
+  "claims": [
+    "C-10",
+    "C-12",
+    "C-40",
+    "C-59"
+  ]
+}

@@ -1,0 +1,835 @@
+{
+  "id": "system",
+  "title": "Your resume site, from above",
+  "ox": 55,
+  "nodes": [
+    {
+      "id": "visitor",
+      "icon": "client",
+      "x": 50,
+      "y": 250,
+      "s": 72,
+      "label": "Visitor",
+      "sub": "a browser",
+      "tip": [
+        "Visitor",
+        "Someone opening your resume. Everything they see is a static file."
+      ]
+    },
+    {
+      "id": "dns",
+      "icon": "route53",
+      "x": 270,
+      "y": 100,
+      "s": 72,
+      "label": "Route 53",
+      "sub": "DNS",
+      "tip": [
+        "Route 53 (DNS)",
+        "Turns your domain name into the address of your CloudFront distribution, with an alias record."
+      ]
+    },
+    {
+      "id": "cert",
+      "icon": "acm",
+      "x": 730,
+      "y": 62,
+      "s": 72,
+      "label": "Certificate",
+      "sub": "ACM, us-east-1",
+      "tip": [
+        "TLS certificate (ACM)",
+        "Lets the site use HTTPS. For CloudFront it has to be requested in us-east-1, and ACM renews it for you."
+      ]
+    },
+    {
+      "id": "cdn",
+      "icon": "cloudfront",
+      "x": 500,
+      "y": 250,
+      "s": 72,
+      "label": "CloudFront",
+      "sub": "serves your site",
+      "dive": "cloudfront",
+      "tip": [
+        "CloudFront (CDN)",
+        "Serves your site from locations close to visitors. It keeps copies (a cache), so a request that is cached never reaches your bucket.",
+        true
+      ]
+    },
+    {
+      "id": "bucket",
+      "icon": "s3",
+      "x": 730,
+      "y": 250,
+      "s": 72,
+      "label": "Private bucket",
+      "sub": "S3, your files",
+      "dive": "bucket",
+      "tip": [
+        "Private S3 bucket",
+        "Holds your site files. It is private: public access is blocked and the bucket policy lets your CloudFront distribution read it.",
+        true
+      ]
+    },
+    {
+      "id": "role",
+      "icon": "iam",
+      "x": 350,
+      "y": 470,
+      "s": 72,
+      "label": "Deploy role",
+      "sub": "IAM",
+      "tip": [
+        "Deploy role (IAM)",
+        "What your GitHub workflow assumes for the length of the deploy. Trusts one repository and branch (this design)."
+      ]
+    },
+    {
+      "id": "gh",
+      "box": true,
+      "x": 50,
+      "y": 470,
+      "w": 150,
+      "h": 72,
+      "label": "GitHub Actions",
+      "sub": "deploys on push",
+      "tip": [
+        "GitHub Actions",
+        "Your deploy workflow. With OIDC it gets short-lived access, so no AWS keys are stored in GitHub."
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "x": 230,
+      "y": 40,
+      "w": 400,
+      "h": 400,
+      "color": "#8C4FFF",
+      "label": "Global services"
+    },
+    {
+      "x": 690,
+      "y": 40,
+      "w": 150,
+      "h": 190,
+      "color": "#00A4A6",
+      "label": "us-east-1"
+    },
+    {
+      "x": 690,
+      "y": 240,
+      "w": 150,
+      "h": 205,
+      "color": "#00A4A6",
+      "label": "Your Region"
+    }
+  ],
+  "edges": {
+    "e1": {
+      "pts": [
+        [
+          122,
+          262
+        ],
+        [
+          190,
+          262
+        ],
+        [
+          190,
+          136
+        ],
+        [
+          270,
+          136
+        ]
+      ],
+      "label": "1 find the address",
+      "at": [
+        190,
+        214
+      ]
+    },
+    "e2": {
+      "pts": [
+        [
+          122,
+          286
+        ],
+        [
+          500,
+          286
+        ]
+      ],
+      "label": "2 ask for the page",
+      "at": [
+        311,
+        286
+      ]
+    },
+    "e3": {
+      "pts": [
+        [
+          572,
+          286
+        ],
+        [
+          730,
+          286
+        ]
+      ],
+      "label": "3 if not cached",
+      "at": [
+        634,
+        286
+      ]
+    },
+    "alias": {
+      "pts": [
+        [
+          342,
+          136
+        ],
+        [
+          536,
+          136
+        ],
+        [
+          536,
+          250
+        ]
+      ],
+      "label": "alias record",
+      "dash": true,
+      "at": [
+        440,
+        136
+      ]
+    },
+    "tls": {
+      "pts": [
+        [
+          730,
+          98
+        ],
+        [
+          612,
+          98
+        ],
+        [
+          612,
+          262
+        ],
+        [
+          572,
+          262
+        ]
+      ],
+      "label": "",
+      "dash": true
+    },
+    "d1": {
+      "pts": [
+        [
+          200,
+          506
+        ],
+        [
+          350,
+          506
+        ]
+      ],
+      "label": "push to main",
+      "kind": "dep",
+      "at": [
+        275,
+        506
+      ]
+    },
+    "d2": {
+      "pts": [
+        [
+          422,
+          506
+        ],
+        [
+          660,
+          506
+        ],
+        [
+          660,
+          310
+        ],
+        [
+          730,
+          310
+        ]
+      ],
+      "label": "upload the files",
+      "kind": "dep",
+      "at": [
+        540,
+        506
+      ]
+    }
+  },
+  "lenses": {
+    "request": {
+      "label": "A visitor's request",
+      "chip": "Request",
+      "edges": [
+        "e1",
+        "e2",
+        "e3",
+        "alias",
+        "tls"
+      ],
+      "steps": [
+        {
+          "t": "Someone opens your address",
+          "x": "First, DNS. Route 53 answers with an alias record that points your domain at CloudFront.",
+          "focus": [
+            "visitor",
+            "dns"
+          ],
+          "on": [
+            "e1",
+            "alias"
+          ],
+          "moves": [
+            {
+              "e": "e1"
+            }
+          ],
+          "src": [
+            {
+              "label": "Route 53: routing to CloudFront",
+              "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-to-cloudfront-distribution.html"
+            }
+          ],
+          "claims": [
+            "C-15"
+          ]
+        },
+        {
+          "t": "The browser connects",
+          "x": "The browser connects to CloudFront over HTTPS. DNS routes it to the edge location that can best serve it.",
+          "focus": [
+            "visitor",
+            "cdn",
+            "cert"
+          ],
+          "on": [
+            "e2",
+            "tls"
+          ],
+          "moves": [
+            {
+              "e": "e2"
+            }
+          ],
+          "src": [
+            {
+              "label": "How CloudFront delivers content",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html"
+            },
+            {
+              "label": "Certificates for CloudFront",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html"
+            }
+          ],
+          "claims": [
+            "C-19",
+            "C-07"
+          ]
+        },
+        {
+          "t": "If CloudFront doesn't have the file",
+          "x": "CloudFront keeps copies in a cache. If the file is not there, it asks your private bucket with a signed request.",
+          "focus": [
+            "cdn",
+            "bucket"
+          ],
+          "on": [
+            "e3"
+          ],
+          "moves": [
+            {
+              "e": "e3"
+            }
+          ],
+          "dive": "cloudfront",
+          "src": [
+            {
+              "label": "How CloudFront delivers content",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html"
+            }
+          ],
+          "claims": [
+            "C-19",
+            "C-01"
+          ]
+        },
+        {
+          "t": "The file comes back",
+          "x": "The bucket returns the file. CloudFront sends it on and keeps a copy for the next visitor.",
+          "focus": [
+            "bucket",
+            "cdn",
+            "visitor"
+          ],
+          "on": [
+            "e3",
+            "e2"
+          ],
+          "moves": [
+            {
+              "e": "e3",
+              "back": true
+            },
+            {
+              "e": "e2",
+              "back": true
+            }
+          ],
+          "src": [
+            {
+              "label": "How CloudFront delivers content",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html"
+            }
+          ],
+          "claims": [
+            "C-19"
+          ]
+        }
+      ]
+    },
+    "deploy": {
+      "label": "A deploy",
+      "chip": "Deploy",
+      "edges": [
+        "d1",
+        "d2"
+      ],
+      "steps": [
+        {
+          "t": "You push a change",
+          "x": "A push to the main branch starts the GitHub Actions workflow. It asks GitHub for a short-lived OIDC token, so AWS keys are never stored in GitHub as long-lived secrets. The job needs the id-token: write permission.",
+          "focus": [
+            "gh"
+          ],
+          "on": [
+            "d1"
+          ],
+          "moves": [
+            {
+              "e": "d1",
+              "kind": "dep"
+            }
+          ],
+          "src": [
+            {
+              "label": "GitHub: OIDC in AWS",
+              "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws"
+            }
+          ],
+          "claims": [
+            "C-10",
+            "C-11",
+            "C-40"
+          ],
+          "reveal": [
+            "gh",
+            "d1"
+          ]
+        },
+        {
+          "t": "AWS checks the token",
+          "x": "AWS lets the workflow assume the deploy role only if the token matches the role's trust policy. Checking the sub claim limits which GitHub actions can assume the role. This design scopes it to one repository and branch.",
+          "focus": [
+            "gh",
+            "role"
+          ],
+          "on": [
+            "d1"
+          ],
+          "moves": [],
+          "src": [
+            {
+              "label": "GitHub: OIDC in AWS",
+              "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws"
+            },
+            {
+              "label": "IAM: OIDC identity providers",
+              "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc.html"
+            }
+          ],
+          "claims": [
+            "C-12",
+            "C-39",
+            "C-59",
+            "R-03"
+          ],
+          "reveal": [
+            "role"
+          ]
+        },
+        {
+          "t": "The files go up",
+          "x": "With the role's permissions the workflow uploads the new files to the bucket. In this design the role's policy names only this bucket and this distribution (a design choice). Live behaviour is not tested yet.",
+          "focus": [
+            "role",
+            "bucket"
+          ],
+          "on": [
+            "d2"
+          ],
+          "moves": [
+            {
+              "e": "d2",
+              "kind": "dep"
+            }
+          ],
+          "src": [],
+          "claims": [
+            "R-02"
+          ],
+          "reveal": [
+            "d2"
+          ]
+        }
+      ]
+    },
+    "pillars": {
+      "label": "Well-Architected pillars",
+      "chip": "Pillars",
+      "edges": [],
+      "steps": [
+        {
+          "t": "Operational excellence",
+          "pillar": "1 of 6",
+          "x": "AWS describes this pillar as a commitment to build software correctly while consistently delivering a great customer experience, covering how you organize, design, operate at scale and evolve. In this design the whole stack is two CloudFormation templates and one workflow, so deploys are repeatable, and ACM manages certificate renewal, one chore less.",
+          "focus": [
+            "gh",
+            "role",
+            "cert"
+          ],
+          "badges": [
+            {
+              "n": "gh",
+              "text": "automated deploy"
+            },
+            {
+              "n": "cert",
+              "text": "renews itself"
+            }
+          ],
+          "src": [
+            {
+              "label": "Operational excellence pillar",
+              "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/operational-excellence.html"
+            },
+            {
+              "label": "Certificates for CloudFront",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html"
+            }
+          ],
+          "claims": [
+            "C-48",
+            "C-08"
+          ]
+        },
+        {
+          "t": "Security",
+          "pillar": "2 of 6",
+          "x": "The security pillar is the ability to protect data, systems and assets. Here the bucket is private and its policy lets your CloudFront distribution read it, visitors use HTTPS, headers can be added to the responses of a cache behavior, and the deploy uses a short-lived token instead of stored AWS keys.",
+          "focus": [
+            "bucket",
+            "cdn",
+            "role"
+          ],
+          "badges": [
+            {
+              "n": "bucket",
+              "text": "private"
+            },
+            {
+              "n": "role",
+              "text": "no stored keys"
+            }
+          ],
+          "src": [
+            {
+              "label": "Security pillar",
+              "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html"
+            },
+            {
+              "label": "CloudFront: restrict access to S3 (OAC)",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+            },
+            {
+              "label": "GitHub: OIDC in AWS",
+              "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws"
+            }
+          ],
+          "claims": [
+            "C-49",
+            "C-01",
+            "C-03",
+            "C-14",
+            "C-10"
+          ]
+        },
+        {
+          "t": "Reliability",
+          "pillar": "3 of 6",
+          "x": "This pillar is the ability of a workload to do its intended job correctly and consistently when it is expected to. Here, a cache hit is answered by CloudFront without asking your bucket. How the design behaves when something fails is designed, not yet tested: nothing is deployed.",
+          "focus": [
+            "cdn",
+            "bucket"
+          ],
+          "badges": [
+            {
+              "n": "cdn",
+              "text": "designed, not tested"
+            }
+          ],
+          "src": [
+            {
+              "label": "Reliability pillar",
+              "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html"
+            },
+            {
+              "label": "How CloudFront delivers content",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html"
+            }
+          ],
+          "claims": [
+            "C-50",
+            "C-19"
+          ]
+        },
+        {
+          "t": "Performance efficiency",
+          "pillar": "4 of 6",
+          "x": "This pillar is using cloud resources efficiently to meet performance requirements, and keeping that efficiency as demand changes. Here DNS routes each visitor to the CloudFront edge location that can best serve them, typically the nearest, and regional edge caches keep more content close.",
+          "focus": [
+            "cdn"
+          ],
+          "badges": [
+            {
+              "n": "cdn",
+              "text": "served near the visitor"
+            }
+          ],
+          "src": [
+            {
+              "label": "Performance efficiency pillar",
+              "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/performance-efficiency.html"
+            },
+            {
+              "label": "How CloudFront delivers content",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html"
+            }
+          ],
+          "claims": [
+            "C-51",
+            "C-19",
+            "C-20"
+          ]
+        },
+        {
+          "t": "Cost optimization",
+          "pillar": "5 of 6",
+          "x": "This pillar is running systems to deliver business value at the lowest price point. A static site has no servers of your own to run: the AWS price list charges for storage, requests and data transfer, and caching means fewer requests reach the bucket. Open the cost estimator to see the numbers.",
+          "focus": [
+            "cdn",
+            "bucket",
+            "dns"
+          ],
+          "badges": [
+            {
+              "n": "bucket",
+              "text": "priced per use"
+            }
+          ],
+          "cost": true,
+          "src": [
+            {
+              "label": "Cost optimization pillar",
+              "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-optimization.html"
+            }
+          ],
+          "claims": [
+            "C-52",
+            "C-54",
+            "C-55"
+          ]
+        },
+        {
+          "t": "Sustainability",
+          "pillar": "6 of 6",
+          "x": "This pillar focuses on environmental impact, especially energy use and efficiency. A static site has no always-on servers of your own to keep busy. That is design reasoning, not a measurement.",
+          "focus": [
+            "bucket",
+            "cdn"
+          ],
+          "badges": [
+            {
+              "n": "cdn",
+              "text": "no servers of your own"
+            }
+          ],
+          "src": [
+            {
+              "label": "Sustainability pillar",
+              "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/sustainability.html"
+            }
+          ],
+          "claims": [
+            "C-53"
+          ]
+        }
+      ]
+    },
+    "security": {
+      "label": "Who can do what",
+      "chip": "Security",
+      "edges": [],
+      "steps": [
+        {
+          "t": "The bucket is private",
+          "x": "The bucket is not public. A bucket policy lets this CloudFront distribution read it, for this one distribution. Dive into the bucket to see how that works.",
+          "focus": [
+            "bucket"
+          ],
+          "badges": [
+            {
+              "n": "bucket",
+              "text": "private"
+            }
+          ],
+          "dive": "bucket",
+          "src": [
+            {
+              "label": "CloudFront: restrict access to S3 (OAC)",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+            }
+          ],
+          "claims": [
+            "C-01",
+            "C-03",
+            "R-01"
+          ]
+        },
+        {
+          "t": "HTTPS, and headers on every response",
+          "x": "CloudFront can redirect visitors to HTTPS and add security headers to the responses of a cache behavior with a response headers policy, without any code and without touching the bucket.",
+          "focus": [
+            "cdn"
+          ],
+          "badges": [
+            {
+              "n": "cdn",
+              "text": "HTTPS + headers"
+            }
+          ],
+          "src": [
+            {
+              "label": "Response headers policies",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/adding-response-headers.html"
+            }
+          ],
+          "claims": [
+            "C-14"
+          ]
+        },
+        {
+          "t": "A certificate that renews itself",
+          "x": "The certificate comes from ACM. For CloudFront it must be requested in us-east-1. ACM manages the renewal of ACM-provided certificates.",
+          "focus": [
+            "cert"
+          ],
+          "badges": [
+            {
+              "n": "cert",
+              "text": "renewed by ACM"
+            }
+          ],
+          "src": [
+            {
+              "label": "Certificates for CloudFront",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html"
+            }
+          ],
+          "claims": [
+            "C-07",
+            "C-08"
+          ]
+        },
+        {
+          "t": "The deploy role is scoped",
+          "x": "In this design the deploy role trusts one repository and one branch, and its policy names only this bucket and this distribution. This is the design; it is not tested live yet.",
+          "focus": [
+            "role"
+          ],
+          "badges": [
+            {
+              "n": "role",
+              "text": "one repo + branch"
+            }
+          ],
+          "src": [
+            {
+              "label": "GitHub: OIDC in AWS",
+              "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws"
+            }
+          ],
+          "claims": [
+            "R-02",
+            "R-03"
+          ]
+        }
+      ]
+    },
+    "map": {
+      "label": "The whole site",
+      "chip": "Map",
+      "edges": [
+        "e1",
+        "e2",
+        "e3",
+        "alias",
+        "tls",
+        "d1",
+        "d2"
+      ],
+      "steps": [
+        {
+          "t": "The whole site, from above",
+          "x": "Five AWS services, one job each, plus a deploy path. Do not memorize it. We light it up one part at a time.",
+          "focus": [
+            "visitor",
+            "dns",
+            "cert",
+            "cdn",
+            "bucket",
+            "role",
+            "gh"
+          ],
+          "on": [
+            "e1",
+            "e2",
+            "e3",
+            "alias",
+            "tls",
+            "d1",
+            "d2"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -14,7 +14,7 @@
       "title": "Pick the Region by the service",
       "text": "An ACM certificate used with CloudFront must be in us-east-1, whichever Region holds your bucket.",
       "scene": "two-regions",
-      "step": 0,
+      "step": 1,
       "claims": [
         "C-07"
       ]
@@ -23,7 +23,7 @@
       "title": "Two templates",
       "text": "That is why the project has a separate certificate template to deploy in us-east-1, and a site template for everything else.",
       "scene": "two-regions",
-      "step": 1,
+      "step": 0,
       "claims": [
         "C-07"
       ]

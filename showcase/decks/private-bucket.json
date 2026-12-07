@@ -1,20 +1,20 @@
 {
   "id": "private-bucket",
-  "title": "A private bucket, read through CloudFront",
-  "playlist": "Build a resume site on AWS",
-  "episode": 3,
-  "minutes": 8,
+  "title": "Private Bucket, Public Site",
+  "playlist": "Your Personal Resume Website on AWS",
+  "episode": 2,
+  "minutes": 9,
   "slides": [
     {
       "id": "s01-title",
       "kind": "title",
-      "title": "A private bucket, read through CloudFront",
-      "kicker": "Video 3 of 5 · Build a resume site on AWS",
+      "title": "Private Bucket, Public Site",
+      "kicker": "Video 2 of 5 · Your Personal Resume Website on AWS",
       "bullets": [
-        "Learn why your files are not public, which request the bucket policy allows, and what happens without a signature."
+        "Keep the S3 bucket private and let only your CloudFront distribution read it."
       ],
       "notes": [
-        "Your files live in S3. Why can't I just open the bucket's address?"
+        "Today the site goes online without a public bucket."
       ]
     },
     {
@@ -23,15 +23,15 @@
       "title": "The question",
       "kicker": "The problem",
       "bullets": [
-        "A website needs to read your files.",
-        "But a public bucket lets anyone read them.",
-        "The design: keep it private and let CloudFront read it (R-01)."
+        "How can a bucket stay private when everyone can read the site?",
+        "CloudFront signs its requests to S3 with origin access control (C-01). A bucket policy lets only your distribution read (C-03)."
       ],
       "notes": [
-        "Frame it as a design choice, not a rule."
+        "Answer first. Then break it on purpose."
       ],
       "claims": [
-        "R-01"
+        "C-01",
+        "C-03"
       ]
     },
     {
@@ -62,11 +62,7 @@
       "tradeoff": "A website endpoint cannot be used with OAC (C-05), and OAC does not support origin redirects by Lambda@Edge. Index files are served with CloudFront's default root object.",
       "change": "Needing S3 website redirects.",
       "claims": [
-        "C-01",
-        "C-02",
-        "C-03",
-        "C-05",
-        "R-01"
+        "C-05"
       ]
     },
     {
@@ -101,7 +97,20 @@
       ],
       "concept": true,
       "variant": "unsigned",
-      "title": "Break it on purpose"
+      "title": "Break it on purpose",
+      "claims": [
+        "C-06"
+      ]
+    },
+    {
+      "id": "s07a-figure",
+      "kind": "figure",
+      "figure": "signed-pass",
+      "notes": [
+        "Three steps: the lock, the signed request, the policy that names one distribution.",
+        "Say private first. Then say who is allowed in."
+      ],
+      "title": "The bucket and its guest list"
     },
     {
       "id": "s08-code",
@@ -140,7 +149,11 @@
       "notes": [
         "The 403 versus 404 failure mode: say it is documented (C-37) but the exact result in this design is AWAITING OWNER RUN (R-07)."
       ],
-      "conceptSlide": true
+      "conceptSlide": true,
+      "claims": [
+        "C-37",
+        "R-07"
+      ]
     },
     {
       "id": "s10-oac-vs-oai-and-website-endpoints-answer",
@@ -150,17 +163,10 @@
       "notes": [
         "Two generations of the same idea. AWS recommends the newer."
       ],
-      "conceptSlide": true
-    },
-    {
-      "id": "s11-oac-vs-oai-and-website-endpoints-how",
-      "kind": "concept",
-      "concept": "oac-vs-oai-and-website-endpoints",
-      "part": "how",
-      "notes": [
-        "Three lines: two options, why OAC, and why a website endpoint is out."
-      ],
-      "conceptSlide": true
+      "conceptSlide": true,
+      "claims": [
+        "C-01"
+      ]
     },
     {
       "id": "s12-oac-vs-oai-and-website-endpoints-traps",
@@ -173,35 +179,149 @@
       "conceptSlide": true
     },
     {
-      "id": "s13-text",
+      "id": "s13-ttl-answer",
+      "kind": "concept",
+      "concept": "cache-ttl-and-invalidation",
+      "part": "answer",
+      "notes": [
+        "Caching is a trade between speed and freshness. Say it as a trade."
+      ],
+      "conceptSlide": true,
+      "claims": [
+        "C-47"
+      ]
+    },
+    {
+      "id": "s14-figure",
+      "kind": "figure",
+      "figure": "cache-use-by",
+      "notes": [
+        "Draw it as you talk: the copy, the clock, then the question to the origin.",
+        "Say what a TTL is before you say what it does."
+      ],
+      "title": "A copy with a use-by date"
+    },
+    {
+      "id": "s15-code",
+      "kind": "code",
+      "title": "The cache policy in the template",
+      "code": {
+        "file": "infrastructure/site.yaml",
+        "start": "  CachePolicy:",
+        "end": "  Distribution:",
+        "text": "  CachePolicy:\n    Type: AWS::CloudFront::CachePolicy\n    Properties:\n      CachePolicyConfig:\n        Name: !Sub \"${ProjectName}-static\"\n        Comment: Cache static files, forward nothing to the origin\n        DefaultTTL: 3600\n        MinTTL: 0\n        MaxTTL: 86400\n        ParametersInCacheKeyAndForwardedToOrigin:\n          EnableAcceptEncodingGzip: true\n          EnableAcceptEncodingBrotli: true\n          CookiesConfig:\n            CookieBehavior: none\n          HeadersConfig:\n            HeaderBehavior: none\n          QueryStringsConfig:\n            QueryStringBehavior: none",
+        "lines": [
+          113,
+          130
+        ],
+        "lang": "yaml"
+      },
+      "bullets": [
+        "Default TTL one hour, minimum 0, maximum one day.",
+        "Nothing is forwarded to the origin: no cookies, headers or query strings.",
+        "Compression is on for gzip and Brotli."
+      ],
+      "notes": [
+        "Say that these numbers are a choice for a static page, not a rule."
+      ],
+      "claims": []
+    },
+    {
+      "id": "s16-ad-005",
+      "kind": "decision",
+      "decision": "AD-005",
+      "notes": [
+        "Second decision: security headers without code."
+      ],
+      "title": "Security headers from a response headers policy",
+      "problem": "Every response should carry security headers, with no code to maintain.",
+      "choice": "Attach a CloudFront response headers policy to the distribution.",
+      "alternative": "The alternatives recorded in AD-005: headers in the origin objects, or a CloudFront Function.",
+      "tradeoff": "A policy applies header values to the responses of the cache behaviors it is attached to (C-14); it runs no code.",
+      "change": "Needing logic that depends on the request or the response content (inference).",
+      "claims": [
+        "C-14"
+      ]
+    },
+    {
+      "id": "s17-headers-answer",
+      "kind": "concept",
+      "concept": "response-headers-policy",
+      "part": "answer",
+      "notes": [
+        "The post office stamp. One policy, every response."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s18-code",
+      "kind": "code",
+      "title": "The headers policy in the template",
+      "code": {
+        "file": "infrastructure/site.yaml",
+        "start": "  # Security headers added",
+        "end": "  CachePolicy:",
+        "text": "  # Security headers added to the responses of the behavior this policy is attached to, without code and without touching the origin.\n  SecurityHeadersPolicy:\n    Type: AWS::CloudFront::ResponseHeadersPolicy\n    Properties:\n      ResponseHeadersPolicyConfig:\n        Name: !Sub \"${ProjectName}-security-headers\"\n        Comment: HSTS, content type options, frame options and referrer policy\n        SecurityHeadersConfig:\n          StrictTransportSecurity:\n            AccessControlMaxAgeSec: 31536000\n            # includeSubdomains is off: turn it on only if every subdomain of this domain is served over HTTPS (review before use).\n            IncludeSubdomains: false\n            Preload: false\n            Override: true\n          ContentTypeOptions:\n            Override: true\n          FrameOptions:\n            FrameOption: DENY\n            Override: true\n          ReferrerPolicy:\n            ReferrerPolicy: strict-origin-when-cross-origin\n            Override: true",
+        "lines": [
+          90,
+          111
+        ],
+        "lang": "yaml"
+      },
+      "bullets": [
+        "HSTS for one year, without includeSubdomains, plus content type options, frame options deny and a strict referrer policy.",
+        "Override is on, so the policy wins over the origin."
+      ],
+      "notes": [
+        "Name each header in one plain sentence."
+      ]
+    },
+    {
+      "id": "s19-headers-traps",
+      "kind": "concept",
+      "concept": "response-headers-policy",
+      "part": "traps",
+      "notes": [
+        "One failure mode (an inference to confirm) and one myth."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s20-text",
       "kind": "text",
       "title": "Limits and what is not tested",
       "kicker": "Limits",
       "bullets": [
         "The 403 versus 404 behaviour for a missing file is expected, not verified in this design (R-07).",
-        "The template maps both to the 404 page.",
+        "Header values are a starting point; best practice for values such as HSTS max-age is not sourced yet.",
         "Nothing is deployed; the live checks are for the Owner's sandbox."
       ],
       "notes": [
-        "Be explicit that this is the part with the most open verification."
+        "Be honest about what is inference."
       ],
       "claims": [
-        "C-37",
         "R-07"
       ]
     },
     {
-      "id": "s14-recap",
+      "id": "s99-recap",
       "kind": "recap",
       "title": "Recap",
       "bullets": [
-        "The bucket is private and not a website endpoint (C-05).",
-        "CloudFront signs its requests; the bucket policy names the distribution (C-03).",
-        "With the never-sign setting on a private bucket, CloudFront cannot read the origin (C-06)."
+        "The bucket stays private; OAC signs requests and the bucket policy allows only your distribution (C-01, C-03, C-04).",
+        "Without signing, CloudFront cannot read a private bucket and the errors reach viewers (C-06).",
+        "A response headers policy adds security headers with no code or origin change (C-14)."
       ],
-      "teaser": "Next: HTTPS on your own domain, the us-east-1 rule, and two stacks in two Regions.",
+      "teaser": "Next: put the site on your own domain, with HTTPS.",
       "notes": [
-        "Check question: what would happen if the bucket were a website endpoint?"
+        "Check question: what happens if OAC is set to never sign?"
+      ],
+      "claims": [
+        "C-01",
+        "C-03",
+        "C-04",
+        "C-06",
+        "C-14"
       ]
     }
   ]

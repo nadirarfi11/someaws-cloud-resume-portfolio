@@ -1,0 +1,183 @@
+{
+  "id": "cross-region-values",
+  "title": "Passing a value between Regions",
+  "zones": [
+    {
+      "x": 40,
+      "y": 120,
+      "w": 360,
+      "h": 300,
+      "color": "#8C4FFF",
+      "label": "us-east-1"
+    },
+    {
+      "x": 600,
+      "y": 120,
+      "w": 360,
+      "h": 300,
+      "color": "#00A4A6",
+      "label": "Your Region"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "stackA",
+      "box": true,
+      "x": 70,
+      "y": 200,
+      "w": 300,
+      "h": 80,
+      "label": "Certificate stack",
+      "sub": "outputs the certificate ARN",
+      "tip": [
+        "Certificate stack",
+        "Has one output: the ARN of the certificate."
+      ]
+    },
+    {
+      "id": "stackB",
+      "box": true,
+      "x": 630,
+      "y": 200,
+      "w": 300,
+      "h": 80,
+      "label": "Site stack",
+      "sub": "needs the ARN",
+      "tip": [
+        "Site stack",
+        "Needs the certificate ARN for the distribution."
+      ]
+    }
+  ],
+  "edges": {
+    "x1": {
+      "pts": [
+        [
+          370,
+          232
+        ],
+        [
+          630,
+          232
+        ]
+      ],
+      "label": "ImportValue",
+      "at": [
+        500,
+        232
+      ],
+      "dash": true
+    },
+    "x2": {
+      "pts": [
+        [
+          370,
+          262
+        ],
+        [
+          630,
+          262
+        ]
+      ],
+      "label": "ARN as a parameter",
+      "at": [
+        500,
+        262
+      ]
+    }
+  },
+  "variants": {
+    "main": {
+      "label": "Passing a value between Regions",
+      "chip": "Cross-Region",
+      "steps": [
+        {
+          "t": "Exports stay in their Region",
+          "x": "Export names are unique within a Region, and Export with Fn::ImportValue works only within the same account and Region.",
+          "focus": [
+            "stackA",
+            "stackB"
+          ],
+          "moves": [
+            {
+              "e": "x1",
+              "blocked": true,
+              "label": "ImportValue"
+            }
+          ],
+          "src": [
+            {
+              "label": "CloudFormation: exported outputs",
+              "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-exports.html"
+            }
+          ],
+          "claims": [
+            "C-35"
+          ]
+        },
+        {
+          "t": "Cross the gap with a parameter",
+          "x": "So the certificate stack outputs its ARN and you pass it to the site stack as a parameter. Fn::GetStackOutput can also reference outputs across Regions, without a parameter.",
+          "focus": [
+            "stackA",
+            "stackB"
+          ],
+          "moves": [
+            {
+              "e": "x2",
+              "label": "certificate ARN"
+            }
+          ],
+          "badges": [
+            {
+              "n": "stackB",
+              "text": "parameter"
+            }
+          ],
+          "src": [
+            {
+              "label": "CloudFormation: exported outputs",
+              "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-exports.html"
+            }
+          ],
+          "claims": [
+            "C-35",
+            "R-08"
+          ]
+        },
+        {
+          "t": "What you give up",
+          "x": "Once another stack imports an export, you cannot delete the exporting stack or change the value until all imports are removed. Fn::GetStackOutput is a weak reference, with no referential integrity.",
+          "focus": [
+            "stackA",
+            "stackB"
+          ],
+          "src": [
+            {
+              "label": "CloudFormation: exported outputs",
+              "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-exports.html"
+            }
+          ],
+          "claims": [
+            "C-36"
+          ]
+        }
+      ],
+      "deeper": [
+        "The template passes the ARN as a parameter because the two stacks are in different Regions (R-08)."
+      ],
+      "deeperClaims": [
+        [
+          "R-08"
+        ]
+      ]
+    }
+  },
+  "src": [
+    {
+      "label": "CloudFormation: exported outputs",
+      "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-exports.html"
+    }
+  ],
+  "hint": "Press Play, or use the arrow keys."
+}

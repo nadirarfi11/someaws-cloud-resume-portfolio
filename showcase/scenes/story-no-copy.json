@@ -1,0 +1,108 @@
+{
+ "id": "story-no-copy",
+ "title": "The nearest copy has no page",
+ "nodes": [
+  {
+   "id": "edge",
+   "x": 40,
+   "y": 230,
+   "label": "The nearest copy",
+   "sub": "no page here",
+   "tip": [
+    "The nearest copy",
+    "no page here"
+   ],
+   "box": true,
+   "w": 220,
+   "h": 84
+  },
+  {
+   "id": "question",
+   "x": 380,
+   "y": 230,
+   "label": "🤔 ???",
+   "sub": "does she wait? (spoiler: no)",
+   "tip": [
+    "🤔 ???",
+    "does she wait? (spoiler: no)"
+   ],
+   "box": true,
+   "w": 220,
+   "h": 84
+  },
+  {
+   "id": "files",
+   "icon": "s3",
+   "x": 800,
+   "y": 230,
+   "s": 72,
+   "label": "Your files",
+   "sub": "far away",
+   "tip": [
+    "Your files",
+    "The origin."
+   ]
+  }
+ ],
+ "edges": {
+  "e1": {
+   "pts": [
+    [
+     260,
+     272
+    ],
+    [
+     380,
+     272
+    ]
+   ],
+   "label": "",
+   "at": [
+    320,
+    250
+   ]
+  },
+  "e2": {
+   "pts": [
+    [
+     600,
+     272
+    ],
+    [
+     800,
+     272
+    ]
+   ],
+   "label": "",
+   "at": [
+    700,
+    250
+   ]
+  }
+ },
+ "variants": {
+  "main": {
+   "label": "The nearest copy has no page",
+   "chip": "Story",
+   "steps": [
+    {
+     "t": "Does your visitor wait?",
+     "x": "Maybe the page is new, or the copy expired. Does your visitor wait for a trip to your files?",
+     "focus": [
+      "edge",
+      "question",
+      "files"
+     ],
+     "reveal": [
+      "edge",
+      "question",
+      "files",
+      "e1",
+      "e2"
+     ]
+    }
+   ]
+  }
+ },
+ "hint": "Press Play, or use the arrow keys."
+}

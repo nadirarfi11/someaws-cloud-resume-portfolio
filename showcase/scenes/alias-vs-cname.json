@@ -1,0 +1,295 @@
+{
+  "id": "alias-vs-cname",
+  "title": "Alias record or CNAME?",
+  "nodes": [
+    {
+      "id": "visitor",
+      "icon": "client",
+      "x": 60,
+      "y": 240,
+      "s": 72,
+      "label": "Visitor",
+      "sub": "types your domain",
+      "tip": [
+        "Visitor",
+        "Someone who types your domain into a browser."
+      ]
+    },
+    {
+      "id": "dns",
+      "icon": "route53",
+      "x": 400,
+      "y": 90,
+      "s": 72,
+      "label": "Route 53",
+      "sub": "your public zone",
+      "tip": [
+        "Route 53",
+        "Holds the DNS records of your domain in a public hosted zone."
+      ]
+    },
+    {
+      "id": "cdn",
+      "icon": "cloudfront",
+      "x": 780,
+      "y": 240,
+      "s": 72,
+      "label": "CloudFront",
+      "sub": "your distribution",
+      "tip": [
+        "CloudFront",
+        "The distribution the alias record points at."
+      ]
+    },
+    {
+      "id": "cname",
+      "box": true,
+      "x": 380,
+      "y": 430,
+      "w": 200,
+      "h": 72,
+      "label": "CNAME",
+      "sub": "not for the bare domain",
+      "tip": [
+        "CNAME",
+        "Points one name at another name. It does not work for the root domain."
+      ]
+    }
+  ],
+  "edges": {
+    "a1": {
+      "pts": [
+        [
+          132,
+          262
+        ],
+        [
+          250,
+          262
+        ],
+        [
+          250,
+          126
+        ],
+        [
+          400,
+          126
+        ]
+      ],
+      "label": "where is it?",
+      "at": [
+        250,
+        190
+      ]
+    },
+    "a2": {
+      "pts": [
+        [
+          472,
+          126
+        ],
+        [
+          640,
+          126
+        ],
+        [
+          640,
+          276
+        ],
+        [
+          780,
+          276
+        ]
+      ],
+      "label": "alias A + AAAA",
+      "at": [
+        640,
+        190
+      ]
+    },
+    "a3": {
+      "pts": [
+        [
+          132,
+          290
+        ],
+        [
+          250,
+          290
+        ],
+        [
+          250,
+          466
+        ],
+        [
+          380,
+          466
+        ]
+      ],
+      "label": "CNAME at the root",
+      "at": [
+        250,
+        380
+      ]
+    }
+  },
+  "variants": {
+    "main": {
+      "label": "Alias record or CNAME?",
+      "chip": "Alias",
+      "steps": [
+        {
+          "t": "A visitor types your domain",
+          "x": "The browser asks DNS where your domain lives. Your records are in a public Route 53 hosted zone.",
+          "focus": [
+            "visitor",
+            "dns"
+          ],
+          "moves": [
+            {
+              "e": "a1",
+              "label": "where is it?"
+            }
+          ],
+          "src": [
+            {
+              "label": "Route 53: routing traffic to CloudFront",
+              "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-to-cloudfront-distribution.html"
+            }
+          ],
+          "claims": [
+            "C-15",
+            "C-16"
+          ]
+        },
+        {
+          "t": "An alias record answers",
+          "x": "An alias record on your domain points at the CloudFront distribution. With IPv6 enabled you create two: an A record and an AAAA record.",
+          "focus": [
+            "dns",
+            "cdn"
+          ],
+          "moves": [
+            {
+              "e": "a2",
+              "label": "alias A + AAAA"
+            }
+          ],
+          "badges": [
+            {
+              "n": "dns",
+              "text": "alias records"
+            }
+          ],
+          "src": [
+            {
+              "label": "Route 53: routing traffic to CloudFront",
+              "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-to-cloudfront-distribution.html"
+            }
+          ],
+          "claims": [
+            "C-15",
+            "C-16"
+          ]
+        },
+        {
+          "t": "It works for the bare domain",
+          "x": "Unlike a CNAME, an alias record works for the root domain, so example.com itself can point at CloudFront.",
+          "focus": [
+            "dns",
+            "cdn"
+          ],
+          "badges": [
+            {
+              "n": "dns",
+              "text": "works at the root"
+            }
+          ],
+          "src": [
+            {
+              "label": "Route 53: routing traffic to CloudFront",
+              "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-to-cloudfront-distribution.html"
+            }
+          ],
+          "claims": [
+            "C-15"
+          ]
+        },
+        {
+          "t": "A CNAME cannot do that",
+          "x": "A CNAME does not work for the root domain. That is why this design uses an alias.",
+          "focus": [
+            "visitor",
+            "cname"
+          ],
+          "moves": [
+            {
+              "e": "a3",
+              "blocked": true,
+              "label": "CNAME at the root"
+            }
+          ],
+          "src": [
+            {
+              "label": "Route 53: routing traffic to CloudFront",
+              "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-to-cloudfront-distribution.html"
+            }
+          ],
+          "claims": [
+            "C-15"
+          ]
+        },
+        {
+          "t": "The target is fixed for CloudFront",
+          "x": "The alias target's hosted zone ID for a CloudFront distribution is Z2FDTNDATAQYW2. The record can be created only in a public hosted zone, and EvaluateTargetHealth cannot be true.",
+          "focus": [
+            "dns",
+            "cdn"
+          ],
+          "src": [
+            {
+              "label": "Route 53 API: AliasTarget",
+              "url": "https://docs.aws.amazon.com/Route53/latest/APIReference/API_AliasTarget.html"
+            }
+          ],
+          "claims": [
+            "C-17",
+            "C-18"
+          ]
+        },
+        {
+          "t": "No extra charge for the queries",
+          "x": "Route 53 does not charge for alias queries to CloudFront distributions.",
+          "focus": [
+            "dns"
+          ],
+          "src": [
+            {
+              "label": "Route 53: routing traffic to CloudFront",
+              "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-to-cloudfront-distribution.html"
+            }
+          ],
+          "claims": [
+            "C-15",
+            "C-43"
+          ]
+        }
+      ],
+      "deeper": [
+        "Alias records are also how the template points both IPv4 and IPv6 visitors at the distribution."
+      ],
+      "deeperClaims": [
+        [
+          "C-16"
+        ]
+      ]
+    }
+  },
+  "src": [
+    {
+      "label": "Route 53: routing traffic to CloudFront",
+      "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-to-cloudfront-distribution.html"
+    }
+  ],
+  "hint": "Press Play, or use the arrow keys."
+}

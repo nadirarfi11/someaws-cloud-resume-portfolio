@@ -1,0 +1,1523 @@
+{
+ "deck": "deploy-and-cost",
+ "writerModel": "sonnet",
+ "entries": [
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/0/bullets/0#0",
+   "hash": "835bdbe88405",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/0/notes/0#0",
+   "hash": "c5cfe9d527c7",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/1/bullets/0#0",
+   "hash": "b3ef91438645",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/1/bullets/1#0",
+   "hash": "dc281b59d59f",
+   "kind": "claim",
+   "claims": [
+    "C-40",
+    "R-03"
+   ]
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/1/bullets/1#1",
+   "hash": "df3115b8e8fb",
+   "kind": "claim",
+   "claims": [
+    "C-10"
+   ]
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/1/notes/0#0",
+   "hash": "c2098e23aba0",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/2/bullets/0#0",
+   "hash": "71e3b45d45db",
+   "kind": "project",
+   "ref": "docs/requirements.md"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/2/bullets/1#0",
+   "hash": "492aed57a2af",
+   "kind": "project",
+   "ref": "docs/requirements.md"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/2/notes/0#0",
+   "hash": "e0be26bb4a15",
+   "kind": "project",
+   "ref": "docs/requirements.md"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/2/notes/0#1",
+   "hash": "b176b3173a69",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/3/notes/0#0",
+   "hash": "b4f156c9c9fc",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/4/notes/0#0",
+   "hash": "ef5fad95709b",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/4/problem#0",
+   "hash": "6e75ec7b85b0",
+   "kind": "project",
+   "ref": "docs/requirements.md"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/4/choice#0",
+   "hash": "f7fd6e5f3beb",
+   "kind": "project",
+   "ref": "docs/decisions.md"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/4/alternative#0",
+   "hash": "15470f729a5e",
+   "kind": "project",
+   "ref": "docs/decisions.md"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/4/tradeoff#0",
+   "hash": "f5edbb514ceb",
+   "kind": "opinion"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/4/change#0",
+   "hash": "998b34c21e36",
+   "kind": "project",
+   "ref": "docs/decisions.md"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/5/notes/0#0",
+   "hash": "2396ad0bd783",
+   "kind": "claim",
+   "claims": [
+    "C-13"
+   ]
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/5/problem#0",
+   "hash": "a159e68827ab",
+   "kind": "claim",
+   "claims": [
+    "C-13"
+   ]
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/5/choice#0",
+   "hash": "75ab88fcbda2",
+   "kind": "project",
+   "ref": "docs/decisions.md"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/5/alternative#0",
+   "hash": "87229767b2b6",
+   "kind": "project",
+   "ref": "docs/decisions.md"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/5/tradeoff#0",
+   "hash": "c8c835ae31ec",
+   "kind": "project",
+   "ref": "docs/decisions.md"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/5/change#0",
+   "hash": "ffa64b9b69c6",
+   "kind": "project",
+   "ref": "docs/decisions.md"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/6/notes/0#0",
+   "hash": "da84da12b566",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/6/notes/0#1",
+   "hash": "c54d068773ba",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/7/notes/0#0",
+   "hash": "7fd00a199622",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/8/notes/0#0",
+   "hash": "1594720c2f32",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/8/notes/1#0",
+   "hash": "f27c279c4959",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/9/bullets/0#0",
+   "hash": "c9d316b53f59",
+   "kind": "claim",
+   "claims": [
+    "C-38"
+   ]
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/9/bullets/1#0",
+   "hash": "41abed9889e3",
+   "kind": "claim",
+   "claims": [
+    "C-12",
+    "R-03"
+   ]
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/9/bullets/2#0",
+   "hash": "fce2dacc0ffc",
+   "kind": "claim",
+   "claims": [
+    "C-13"
+   ]
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/9/notes/0#0",
+   "hash": "42fa2e9a4a07",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/10/notes/0#0",
+   "hash": "3e1414770a62",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/11/notes/0#0",
+   "hash": "29f9dbf2779c",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/12/bullets/0#0",
+   "hash": "3240a975376b",
+   "kind": "project",
+   "ref": "infrastructure/site.yaml"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/12/bullets/1#0",
+   "hash": "24abf7f5376c",
+   "kind": "claim",
+   "claims": [
+    "R-02"
+   ]
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/12/bullets/1#1",
+   "hash": "3acac2f77618",
+   "kind": "project",
+   "ref": "infrastructure/site.yaml"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/12/bullets/2#0",
+   "hash": "872fa698e7be",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/12/notes/0#0",
+   "hash": "3c93eabe0dfd",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/13/notes/0#0",
+   "hash": "4ba49bbe7fb3",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/14/notes/0#0",
+   "hash": "11116f178282",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/15/notes/0#0",
+   "hash": "3f2854871ba1",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/15/notes/0#1",
+   "hash": "2961a8763dd4",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/16/notes/0#0",
+   "hash": "a8b5f0ddde21",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/16/notes/0#1",
+   "hash": "3740b6ff9fcf",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/16/notes/1#0",
+   "hash": "9e02d9bed13e",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/17/bullets/0#0",
+   "hash": "675fec531b4f",
+   "kind": "project",
+   "ref": "docs/requirements.md"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/17/bullets/1#0",
+   "hash": "7b9a66d10be3",
+   "kind": "claim",
+   "claims": [
+    "C-54",
+    "C-55"
+   ]
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/17/bullets/2#0",
+   "hash": "a34122c4280f",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/17/notes/0#0",
+   "hash": "7047b40dacaf",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/18/bullets/0#0",
+   "hash": "8bc00c70fb6a",
+   "kind": "claim",
+   "claims": [
+    "C-10",
+    "C-40"
+   ]
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/18/bullets/1#0",
+   "hash": "81d078c344c3",
+   "kind": "claim",
+   "claims": [
+    "C-12"
+   ]
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/18/bullets/2#0",
+   "hash": "3d55c92742ff",
+   "kind": "project",
+   "ref": "infrastructure/site.yaml"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/18/bullets/3#0",
+   "hash": "3a7e4a9066bb",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/18/teaser#0",
+   "hash": "5c01ff4048f3",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/18/teaser#1",
+   "hash": "be4015c069d5",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/18/teaser#2",
+   "hash": "501a7a122a60",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/18/notes/0#0",
+   "hash": "4cdb8e626aa3",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/deploy-and-cost.json",
+   "pointer": "/slides/18/notes/1#0",
+   "hash": "f575fb03bae7",
+   "kind": "framing"
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/deploy/steps/0/t#0",
+   "hash": "98c48d027232",
+   "kind": "claim",
+   "claims": [
+    "C-10",
+    "C-11",
+    "C-40"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/deploy/steps/0/x#0",
+   "hash": "3515de348424",
+   "kind": "claim",
+   "claims": [
+    "C-10",
+    "C-11",
+    "C-40"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/deploy/steps/0/x#1",
+   "hash": "f3394af3915b",
+   "kind": "claim",
+   "claims": [
+    "C-10",
+    "C-11",
+    "C-40"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/deploy/steps/0/x#2",
+   "hash": "091e565f87e9",
+   "kind": "claim",
+   "claims": [
+    "C-10",
+    "C-11",
+    "C-40"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/deploy/steps/1/t#0",
+   "hash": "9d07da96883c",
+   "kind": "claim",
+   "claims": [
+    "C-12",
+    "C-39",
+    "C-59",
+    "R-03"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/deploy/steps/1/x#0",
+   "hash": "a6940fbd53ff",
+   "kind": "claim",
+   "claims": [
+    "C-12",
+    "C-39",
+    "C-59",
+    "R-03"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/deploy/steps/1/x#1",
+   "hash": "d61895457c24",
+   "kind": "claim",
+   "claims": [
+    "C-12",
+    "C-39",
+    "C-59",
+    "R-03"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/deploy/steps/1/x#2",
+   "hash": "377d7fa96d74",
+   "kind": "claim",
+   "claims": [
+    "C-12",
+    "C-39",
+    "C-59",
+    "R-03"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/deploy/steps/2/t#0",
+   "hash": "e9ba9b792834",
+   "kind": "claim",
+   "claims": [
+    "R-02"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/deploy/steps/2/x#0",
+   "hash": "9bc67c64f5ce",
+   "kind": "claim",
+   "claims": [
+    "R-02"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/deploy/steps/2/x#1",
+   "hash": "e429231a1146",
+   "kind": "claim",
+   "claims": [
+    "R-02"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/deploy/steps/2/x#2",
+   "hash": "cfb89420f60d",
+   "kind": "claim",
+   "claims": [
+    "R-02"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/pillars/steps/0/t#0",
+   "hash": "69fc3de95e02",
+   "kind": "claim",
+   "claims": [
+    "C-08",
+    "C-48"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/pillars/steps/0/x#0",
+   "hash": "1c4b8eb1e4a8",
+   "kind": "claim",
+   "claims": [
+    "C-08",
+    "C-48"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/pillars/steps/0/x#1",
+   "hash": "ba507089a5ca",
+   "kind": "claim",
+   "claims": [
+    "C-08",
+    "C-48"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/pillars/steps/0/badges/0/text#0",
+   "hash": "93b63235709c",
+   "kind": "claim",
+   "claims": [
+    "C-08",
+    "C-48"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/pillars/steps/0/badges/1/text#0",
+   "hash": "68ab2e231789",
+   "kind": "claim",
+   "claims": [
+    "C-08",
+    "C-48"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/pillars/steps/1/t#0",
+   "hash": "5d2d3ceb7abe",
+   "kind": "claim",
+   "claims": [
+    "C-01",
+    "C-03",
+    "C-10",
+    "C-14",
+    "C-49"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/pillars/steps/1/x#0",
+   "hash": "f9e40d64d7be",
+   "kind": "claim",
+   "claims": [
+    "C-01",
+    "C-03",
+    "C-10",
+    "C-14",
+    "C-49"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/pillars/steps/1/x#1",
+   "hash": "214e7e121987",
+   "kind": "claim",
+   "claims": [
+    "C-01",
+    "C-03",
+    "C-10",
+    "C-14",
+    "C-49"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/pillars/steps/1/badges/0/text#0",
+   "hash": "715dc8493c36",
+   "kind": "claim",
+   "claims": [
+    "C-01",
+    "C-03",
+    "C-10",
+    "C-14",
+    "C-49"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/pillars/steps/1/badges/1/text#0",
+   "hash": "c2947a9ea1af",
+   "kind": "claim",
+   "claims": [
+    "C-01",
+    "C-03",
+    "C-10",
+    "C-14",
+    "C-49"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/pillars/steps/2/t#0",
+   "hash": "819bb986f419",
+   "kind": "claim",
+   "claims": [
+    "C-19",
+    "C-50"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/pillars/steps/2/x#0",
+   "hash": "3ffa69237166",
+   "kind": "claim",
+   "claims": [
+    "C-19",
+    "C-50"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/pillars/steps/2/x#1",
+   "hash": "384e9bdd92d1",
+   "kind": "claim",
+   "claims": [
+    "C-19",
+    "C-50"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/pillars/steps/2/x#2",
+   "hash": "ef531cb8b83f",
+   "kind": "claim",
+   "claims": [
+    "C-19",
+    "C-50"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/pillars/steps/2/badges/0/text#0",
+   "hash": "199453d264aa",
+   "kind": "claim",
+   "claims": [
+    "C-19",
+    "C-50"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/pillars/steps/3/t#0",
+   "hash": "34accf3c1b0d",
+   "kind": "claim",
+   "claims": [
+    "C-19",
+    "C-20",
+    "C-51"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/pillars/steps/3/x#0",
+   "hash": "692fe82546eb",
+   "kind": "claim",
+   "claims": [
+    "C-19",
+    "C-20",
+    "C-51"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/pillars/steps/3/x#1",
+   "hash": "2204e9d0b748",
+   "kind": "claim",
+   "claims": [
+    "C-19",
+    "C-20",
+    "C-51"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/pillars/steps/3/badges/0/text#0",
+   "hash": "6d9f7b2b4c9a",
+   "kind": "claim",
+   "claims": [
+    "C-19",
+    "C-20",
+    "C-51"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/pillars/steps/4/t#0",
+   "hash": "d0e4a734a4d5",
+   "kind": "claim",
+   "claims": [
+    "C-52",
+    "C-54",
+    "C-55"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/pillars/steps/4/x#0",
+   "hash": "89031447d220",
+   "kind": "claim",
+   "claims": [
+    "C-52",
+    "C-54",
+    "C-55"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/pillars/steps/4/x#1",
+   "hash": "1706c240e782",
+   "kind": "claim",
+   "claims": [
+    "C-52",
+    "C-54",
+    "C-55"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/pillars/steps/4/x#2",
+   "hash": "1fbdc968c8a4",
+   "kind": "claim",
+   "claims": [
+    "C-52",
+    "C-54",
+    "C-55"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/pillars/steps/4/badges/0/text#0",
+   "hash": "adad42611644",
+   "kind": "claim",
+   "claims": [
+    "C-52",
+    "C-54",
+    "C-55"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/pillars/steps/5/t#0",
+   "hash": "43029a964b51",
+   "kind": "claim",
+   "claims": [
+    "C-53"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/pillars/steps/5/x#0",
+   "hash": "bd7dafa53c1c",
+   "kind": "claim",
+   "claims": [
+    "C-53"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/pillars/steps/5/x#1",
+   "hash": "ea315dc24bb4",
+   "kind": "claim",
+   "claims": [
+    "C-53"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/pillars/steps/5/x#2",
+   "hash": "1bd96c509077",
+   "kind": "claim",
+   "claims": [
+    "C-53"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/pillars/steps/5/badges/0/text#0",
+   "hash": "6255e895457e",
+   "kind": "claim",
+   "claims": [
+    "C-53"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/security/steps/0/t#0",
+   "hash": "abd854c112b0",
+   "kind": "claim",
+   "claims": [
+    "C-01",
+    "C-03",
+    "R-01"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/security/steps/0/x#0",
+   "hash": "bcbe3b4da7aa",
+   "kind": "claim",
+   "claims": [
+    "C-01",
+    "C-03",
+    "R-01"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/security/steps/0/x#1",
+   "hash": "044105ef3672",
+   "kind": "claim",
+   "claims": [
+    "C-01",
+    "C-03",
+    "R-01"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/security/steps/0/x#2",
+   "hash": "4422897922e3",
+   "kind": "claim",
+   "claims": [
+    "C-01",
+    "C-03",
+    "R-01"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/security/steps/0/badges/0/text#0",
+   "hash": "715dc8493c36",
+   "kind": "claim",
+   "claims": [
+    "C-01",
+    "C-03",
+    "R-01"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/security/steps/1/t#0",
+   "hash": "7e79156463c6",
+   "kind": "claim",
+   "claims": [
+    "C-14"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/security/steps/1/x#0",
+   "hash": "b10cfa6f121a",
+   "kind": "claim",
+   "claims": [
+    "C-14"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/security/steps/1/badges/0/text#0",
+   "hash": "a6012b4e3cb7",
+   "kind": "claim",
+   "claims": [
+    "C-14"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/security/steps/2/t#0",
+   "hash": "2cfa78e8ad0f",
+   "kind": "claim",
+   "claims": [
+    "C-07",
+    "C-08"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/security/steps/2/x#0",
+   "hash": "61df067edd4c",
+   "kind": "claim",
+   "claims": [
+    "C-07",
+    "C-08"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/security/steps/2/x#1",
+   "hash": "fa4e350f99c8",
+   "kind": "claim",
+   "claims": [
+    "C-07",
+    "C-08"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/security/steps/2/x#2",
+   "hash": "313fece82b5c",
+   "kind": "claim",
+   "claims": [
+    "C-07",
+    "C-08"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/security/steps/2/badges/0/text#0",
+   "hash": "37f0fdf5e751",
+   "kind": "claim",
+   "claims": [
+    "C-07",
+    "C-08"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/security/steps/3/t#0",
+   "hash": "acb2efb2109e",
+   "kind": "claim",
+   "claims": [
+    "R-02",
+    "R-03"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/security/steps/3/x#0",
+   "hash": "d42b6505b97f",
+   "kind": "claim",
+   "claims": [
+    "R-02",
+    "R-03"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/security/steps/3/x#1",
+   "hash": "a7ae1ed674b3",
+   "kind": "claim",
+   "claims": [
+    "R-02",
+    "R-03"
+   ]
+  },
+  {
+   "file": "scenes/system.json",
+   "pointer": "/lenses/security/steps/3/badges/0/text#0",
+   "hash": "4802f7ce7fdb",
+   "kind": "claim",
+   "claims": [
+    "R-02",
+    "R-03"
+   ]
+  },
+  {
+   "file": "concepts/oidc-trust-and-the-sub-condition.json",
+   "pointer": "/tagline#0",
+   "hash": "52628a68305c",
+   "kind": "claim",
+   "claims": [
+    "C-40",
+    "C-59",
+    "R-03"
+   ]
+  },
+  {
+   "file": "concepts/oidc-trust-and-the-sub-condition.json",
+   "pointer": "/answer#0",
+   "hash": "ce197316f02f",
+   "kind": "claim",
+   "claims": [
+    "C-40",
+    "C-59"
+   ]
+  },
+  {
+   "file": "concepts/oidc-trust-and-the-sub-condition.json",
+   "pointer": "/answer#1",
+   "hash": "1ccd8bd439df",
+   "kind": "claim",
+   "claims": [
+    "C-12"
+   ]
+  },
+  {
+   "file": "concepts/oidc-trust-and-the-sub-condition.json",
+   "pointer": "/analogy/text#0",
+   "hash": "675b67beea44",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/oidc-trust-and-the-sub-condition.json",
+   "pointer": "/analogy/limits#0",
+   "hash": "040a923dd42b",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/oidc-trust-and-the-sub-condition.json",
+   "pointer": "/how/0/text#0",
+   "hash": "087de9fc7bb5",
+   "kind": "claim",
+   "claims": [
+    "C-11"
+   ]
+  },
+  {
+   "file": "concepts/oidc-trust-and-the-sub-condition.json",
+   "pointer": "/how/1/text#0",
+   "hash": "1d74723d9ef5",
+   "kind": "claim",
+   "claims": [
+    "C-13",
+    "R-04"
+   ]
+  },
+  {
+   "file": "concepts/oidc-trust-and-the-sub-condition.json",
+   "pointer": "/how/2/text#0",
+   "hash": "f31fd1cdd415",
+   "kind": "claim",
+   "claims": [
+    "C-38",
+    "C-39"
+   ]
+  },
+  {
+   "file": "concepts/oidc-trust-and-the-sub-condition.json",
+   "pointer": "/how/2/text#1",
+   "hash": "ee5c8b9364e8",
+   "kind": "claim",
+   "claims": [
+    "C-12"
+   ]
+  },
+  {
+   "file": "concepts/oidc-trust-and-the-sub-condition.json",
+   "pointer": "/how/3/text#0",
+   "hash": "e4976252a59d",
+   "kind": "claim",
+   "claims": [
+    "C-40"
+   ]
+  },
+  {
+   "file": "concepts/oidc-trust-and-the-sub-condition.json",
+   "pointer": "/limits/0/text#0",
+   "hash": "1be2c8d99f58",
+   "kind": "claim",
+   "claims": [
+    "C-13"
+   ]
+  },
+  {
+   "file": "concepts/oidc-trust-and-the-sub-condition.json",
+   "pointer": "/failure/0/symptom#0",
+   "hash": "75f729c9c6f8",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/oidc-trust-and-the-sub-condition.json",
+   "pointer": "/failure/0/cause#0",
+   "hash": "d4ae848842c8",
+   "kind": "claim",
+   "claims": [
+    "C-11",
+    "C-12"
+   ]
+  },
+  {
+   "file": "concepts/oidc-trust-and-the-sub-condition.json",
+   "pointer": "/failure/0/fix#0",
+   "hash": "4925e36aec93",
+   "kind": "claim",
+   "claims": [
+    "C-11",
+    "C-12"
+   ]
+  },
+  {
+   "file": "concepts/oidc-trust-and-the-sub-condition.json",
+   "pointer": "/failure/1/symptom#0",
+   "hash": "744c0075a48d",
+   "kind": "claim",
+   "claims": [
+    "C-13"
+   ]
+  },
+  {
+   "file": "concepts/oidc-trust-and-the-sub-condition.json",
+   "pointer": "/failure/1/cause#0",
+   "hash": "516d11028215",
+   "kind": "claim",
+   "claims": [
+    "C-13"
+   ]
+  },
+  {
+   "file": "concepts/oidc-trust-and-the-sub-condition.json",
+   "pointer": "/failure/1/fix#0",
+   "hash": "70e07994d95a",
+   "kind": "claim",
+   "claims": [
+    "C-13"
+   ]
+  },
+  {
+   "file": "concepts/oidc-trust-and-the-sub-condition.json",
+   "pointer": "/misconceptions/0/wrong#0",
+   "hash": "c6f6aa3f6684",
+   "kind": "myth"
+  },
+  {
+   "file": "concepts/oidc-trust-and-the-sub-condition.json",
+   "pointer": "/misconceptions/0/right#0",
+   "hash": "9ed5122569bc",
+   "kind": "claim",
+   "claims": [
+    "C-10",
+    "C-59"
+   ]
+  },
+  {
+   "file": "concepts/oidc-trust-and-the-sub-condition.json",
+   "pointer": "/misconceptions/1/wrong#0",
+   "hash": "bbfbd8290102",
+   "kind": "myth"
+  },
+  {
+   "file": "concepts/oidc-trust-and-the-sub-condition.json",
+   "pointer": "/misconceptions/1/right#0",
+   "hash": "1f739d3fe241",
+   "kind": "claim",
+   "claims": [
+    "C-12",
+    "R-03"
+   ]
+  },
+  {
+   "file": "concepts/oidc-trust-and-the-sub-condition.json",
+   "pointer": "/notUseWhen/0#0",
+   "hash": "de4f1d4d70d7",
+   "kind": "project",
+   "ref": "docs/decisions.md"
+  },
+  {
+   "file": "concepts/oidc-trust-and-the-sub-condition.json",
+   "pointer": "/alternatives/0#0",
+   "hash": "3a0632e6307c",
+   "kind": "project",
+   "ref": "docs/decisions.md"
+  },
+  {
+   "file": "figures/no-stored-key.json",
+   "pointer": "/alt#0",
+   "hash": "0bbb1cb2dadb",
+   "kind": "claim",
+   "claims": [
+    "C-40"
+   ]
+  },
+  {
+   "file": "figures/no-stored-key.json",
+   "pointer": "/alt#1",
+   "hash": "0d9e8db94fb9",
+   "kind": "claim",
+   "claims": [
+    "C-12"
+   ]
+  },
+  {
+   "file": "figures/no-stored-key.json",
+   "pointer": "/alt#2",
+   "hash": "52a7fd3beda8",
+   "kind": "claim",
+   "claims": [
+    "C-10",
+    "C-59"
+   ]
+  },
+  {
+   "file": "figures/no-stored-key.json",
+   "pointer": "/caption#0",
+   "hash": "7026bf4ad487",
+   "kind": "claim",
+   "claims": [
+    "C-40",
+    "C-59"
+   ]
+  },
+  {
+   "file": "figures/no-stored-key.json",
+   "pointer": "/steps/0/t#0",
+   "hash": "e7e655852988",
+   "kind": "claim",
+   "claims": [
+    "C-40"
+   ]
+  },
+  {
+   "file": "figures/no-stored-key.json",
+   "pointer": "/steps/0/x#0",
+   "hash": "3f71b6f1d7ec",
+   "kind": "claim",
+   "claims": [
+    "C-40"
+   ]
+  },
+  {
+   "file": "figures/no-stored-key.json",
+   "pointer": "/steps/1/t#0",
+   "hash": "1a835f853176",
+   "kind": "claim",
+   "claims": [
+    "C-12"
+   ]
+  },
+  {
+   "file": "figures/no-stored-key.json",
+   "pointer": "/steps/1/x#0",
+   "hash": "145b8319c136",
+   "kind": "claim",
+   "claims": [
+    "C-12"
+   ]
+  },
+  {
+   "file": "figures/no-stored-key.json",
+   "pointer": "/steps/2/t#0",
+   "hash": "dd4e99febcc2",
+   "kind": "claim",
+   "claims": [
+    "C-10",
+    "C-59"
+   ]
+  },
+  {
+   "file": "figures/no-stored-key.json",
+   "pointer": "/steps/2/x#0",
+   "hash": "5ee3b2e5a89b",
+   "kind": "claim",
+   "claims": [
+    "C-10",
+    "C-59"
+   ]
+  },
+  {
+   "file": "figures/no-stored-key.svg",
+   "pointer": "#text/0#0",
+   "hash": "dce316af5efc",
+   "kind": "framing"
+  },
+  {
+   "file": "figures/no-stored-key.svg",
+   "pointer": "#text/1#0",
+   "hash": "f6414608d972",
+   "kind": "framing"
+  },
+  {
+   "file": "figures/no-stored-key.svg",
+   "pointer": "#text/2#0",
+   "hash": "32075968bc95",
+   "kind": "framing"
+  },
+  {
+   "file": "figures/no-stored-key.svg",
+   "pointer": "#text/3#0",
+   "hash": "e99a759a3029",
+   "kind": "framing"
+  },
+  {
+   "file": "figures/no-stored-key.svg",
+   "pointer": "#text/4#0",
+   "hash": "cb2050e539e2",
+   "kind": "claim",
+   "claims": [
+    "C-40"
+   ]
+  },
+  {
+   "file": "figures/no-stored-key.svg",
+   "pointer": "#text/5#0",
+   "hash": "f8176c250ab4",
+   "kind": "framing"
+  },
+  {
+   "file": "figures/no-stored-key.svg",
+   "pointer": "#text/6#0",
+   "hash": "b0e80f589c05",
+   "kind": "claim",
+   "claims": [
+    "C-12"
+   ]
+  },
+  {
+   "file": "figures/no-stored-key.svg",
+   "pointer": "#text/7#0",
+   "hash": "5881567b82d1",
+   "kind": "claim",
+   "claims": [
+    "C-59"
+   ]
+  },
+  {
+   "file": "figures/no-stored-key.svg",
+   "pointer": "#text/8#0",
+   "hash": "abdebd476a98",
+   "kind": "claim",
+   "claims": [
+    "C-10"
+   ]
+  },
+  {
+   "file": "figures/no-stored-key.svg",
+   "pointer": "#text/9#0",
+   "hash": "1a649010c308",
+   "kind": "claim",
+   "claims": [
+    "C-10"
+   ]
+  },
+  {
+   "file": "concepts/least-privilege-deploy-role.json",
+   "pointer": "/tagline#0",
+   "hash": "81e02806b5da",
+   "kind": "project",
+   "ref": "infrastructure/site.yaml"
+  },
+  {
+   "file": "concepts/least-privilege-deploy-role.json",
+   "pointer": "/answer#0",
+   "hash": "f14f1a9a5a89",
+   "kind": "claim",
+   "claims": [
+    "R-02"
+   ]
+  },
+  {
+   "file": "concepts/least-privilege-deploy-role.json",
+   "pointer": "/answer#1",
+   "hash": "45adfa9fb021",
+   "kind": "project",
+   "ref": "infrastructure/site.yaml"
+  },
+  {
+   "file": "concepts/least-privilege-deploy-role.json",
+   "pointer": "/answer#2",
+   "hash": "86757f73b01e",
+   "kind": "claim",
+   "claims": [
+    "R-02"
+   ]
+  },
+  {
+   "file": "concepts/least-privilege-deploy-role.json",
+   "pointer": "/analogy/text#0",
+   "hash": "99f40ba5140b",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/least-privilege-deploy-role.json",
+   "pointer": "/analogy/limits#0",
+   "hash": "af188352154f",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/least-privilege-deploy-role.json",
+   "pointer": "/how/0/text#0",
+   "hash": "2b2f7c83ed44",
+   "kind": "project",
+   "ref": "infrastructure/site.yaml"
+  },
+  {
+   "file": "concepts/least-privilege-deploy-role.json",
+   "pointer": "/how/1/text#0",
+   "hash": "77a8ae63bef7",
+   "kind": "project",
+   "ref": "infrastructure/site.yaml"
+  },
+  {
+   "file": "concepts/least-privilege-deploy-role.json",
+   "pointer": "/how/1/text#1",
+   "hash": "7aaa5f50bd73",
+   "kind": "project",
+   "ref": "infrastructure/site.yaml"
+  },
+  {
+   "file": "concepts/least-privilege-deploy-role.json",
+   "pointer": "/how/2/text#0",
+   "hash": "f44120af9339",
+   "kind": "project",
+   "ref": "infrastructure/site.yaml"
+  },
+  {
+   "file": "concepts/least-privilege-deploy-role.json",
+   "pointer": "/how/2/text#1",
+   "hash": "08de171cc8e4",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/least-privilege-deploy-role.json",
+   "pointer": "/how/3/text#0",
+   "hash": "f18db23d8903",
+   "kind": "project",
+   "ref": "infrastructure/site.yaml"
+  },
+  {
+   "file": "concepts/least-privilege-deploy-role.json",
+   "pointer": "/limits/0/text#0",
+   "hash": "b271634ab34f",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/least-privilege-deploy-role.json",
+   "pointer": "/failure/0/symptom#0",
+   "hash": "1d225591885a",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/least-privilege-deploy-role.json",
+   "pointer": "/failure/0/cause#0",
+   "hash": "3ecea65fdbfc",
+   "kind": "opinion"
+  },
+  {
+   "file": "concepts/least-privilege-deploy-role.json",
+   "pointer": "/failure/0/fix#0",
+   "hash": "2083b56244f7",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/least-privilege-deploy-role.json",
+   "pointer": "/misconceptions/0/wrong#0",
+   "hash": "7ac28e74b571",
+   "kind": "myth"
+  },
+  {
+   "file": "concepts/least-privilege-deploy-role.json",
+   "pointer": "/misconceptions/0/right#0",
+   "hash": "d4e9b0c6200a",
+   "kind": "claim",
+   "claims": [
+    "R-02"
+   ]
+  },
+  {
+   "file": "concepts/least-privilege-deploy-role.json",
+   "pointer": "/notUseWhen/0#0",
+   "hash": "dbf64cdda3f3",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/least-privilege-deploy-role.json",
+   "pointer": "/alternatives/0#0",
+   "hash": "0411d2fcd2bc",
+   "kind": "opinion"
+  }
+ ]
+}

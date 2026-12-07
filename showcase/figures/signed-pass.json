@@ -1,0 +1,38 @@
+{
+  "id": "signed-pass",
+  "type": "illustration",
+  "file": "signed-pass.svg",
+  "alt": "CloudFront, on the left, sends a signed request by arrow to a private bucket on the right, which has a lock. A bucket policy card under the arrow allows the CloudFront service principal only if AWS:SourceArn is your distribution.",
+  "caption": "The bucket stays private. It opens only for requests that CloudFront signs, and only for the distribution its policy names.",
+  "origin": "own",
+  "steps": [
+    {
+      "t": "Keep the bucket private",
+      "x": "Keep the bucket private and let only the distribution read it.",
+      "claims": [
+        "R-01"
+      ]
+    },
+    {
+      "t": "CloudFront signs the request",
+      "x": "With OAC set to always sign, CloudFront sends authenticated requests to S3, always over HTTPS.",
+      "claims": [
+        "C-01",
+        "C-04"
+      ]
+    },
+    {
+      "t": "The bucket policy names the distribution",
+      "x": "A bucket policy allows the CloudFront service principal with a condition on AWS:SourceArn, so only the named distribution can read.",
+      "claims": [
+        "C-03"
+      ]
+    }
+  ],
+  "claims": [
+    "C-01",
+    "C-03",
+    "C-04",
+    "R-01"
+  ]
+}

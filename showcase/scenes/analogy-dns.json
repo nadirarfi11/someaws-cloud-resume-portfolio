@@ -1,0 +1,162 @@
+{
+ "id": "analogy-dns",
+ "title": "DNS is a phone book",
+ "zones": [
+  {
+   "x": 20,
+   "y": 50,
+   "w": 960,
+   "h": 160,
+   "color": "#F5A623",
+   "label": "In real life",
+   "id": "zone-real"
+  },
+  {
+   "x": 20,
+   "y": 250,
+   "w": 960,
+   "h": 240,
+   "color": "#8C4FFF",
+   "label": "On AWS",
+   "id": "zone-aws"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "real-1",
+   "box": true,
+   "x": 145,
+   "y": 95,
+   "w": 230,
+   "h": 84,
+   "label": "📖 You look up a name",
+   "sub": "in a phone book",
+   "tip": [
+    "📖 You look up a name",
+    "in a phone book"
+   ]
+  },
+  {
+   "id": "aws-1",
+   "icon": "client",
+   "x": 224,
+   "y": 305,
+   "s": 72,
+   "label": "A browser asks DNS",
+   "sub": "for your domain",
+   "tip": [
+    "A browser asks DNS",
+    "for your domain"
+   ]
+  },
+  {
+   "id": "real-2",
+   "box": true,
+   "x": 625,
+   "y": 95,
+   "w": 230,
+   "h": 84,
+   "label": "📖 The book answers",
+   "sub": "with a number",
+   "tip": [
+    "📖 The book answers",
+    "with a number"
+   ]
+  },
+  {
+   "id": "aws-2",
+   "icon": "route53",
+   "x": 704,
+   "y": 305,
+   "s": 72,
+   "label": "Route 53 answers",
+   "sub": "with an address",
+   "tip": [
+    "Route 53 answers",
+    "with an address"
+   ]
+  }
+ ],
+ "edges": {
+  "link-1": {
+   "pts": [
+    [
+     260,
+     181
+    ],
+    [
+     260,
+     300
+    ]
+   ],
+   "label": "is",
+   "at": [
+    282,
+    240
+   ]
+  },
+  "link-2": {
+   "pts": [
+    [
+     740,
+     181
+    ],
+    [
+     740,
+     300
+    ]
+   ],
+   "label": "is",
+   "at": [
+    762,
+    240
+   ]
+  }
+ },
+ "variants": {
+  "main": {
+   "label": "DNS is a phone book",
+   "chip": "Compare",
+   "steps": [
+    {
+     "t": "Look up a name",
+     "x": "A browser only has your domain name. It asks DNS where that name lives, like a phone book.",
+     "focus": [
+      "real-1",
+      "aws-1"
+     ],
+     "reveal": [
+      "real-1",
+      "aws-1",
+      "link-1",
+      "zone-real",
+      "zone-aws"
+     ]
+    },
+    {
+     "t": "The book answers",
+     "x": "Route 53 is the AWS service that holds those answers for your domain, in a public hosted zone.",
+     "focus": [
+      "real-2",
+      "aws-2"
+     ],
+     "reveal": [
+      "real-2",
+      "aws-2",
+      "link-2"
+     ],
+     "claims": [
+      "C-16"
+     ]
+    }
+   ]
+  }
+ },
+ "hint": "Press Play, or use the arrow keys.",
+ "src": [
+  {
+   "label": "Route 53: routing traffic to CloudFront",
+   "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-to-cloudfront-distribution.html"
+  }
+ ]
+}

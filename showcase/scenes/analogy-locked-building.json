@@ -1,0 +1,208 @@
+{
+ "id": "analogy-locked-building",
+ "title": "A locked building with a guest list",
+ "zones": [
+  {
+   "x": 20,
+   "y": 50,
+   "w": 960,
+   "h": 160,
+   "color": "#F5A623",
+   "label": "In real life",
+   "id": "zone-real"
+  },
+  {
+   "x": 20,
+   "y": 250,
+   "w": 960,
+   "h": 240,
+   "color": "#8C4FFF",
+   "label": "On AWS",
+   "id": "zone-aws"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "real-1",
+   "box": true,
+   "x": 65,
+   "y": 95,
+   "w": 230,
+   "h": 84,
+   "label": "🔒 A locked building",
+   "sub": "no walk-ins",
+   "tip": [
+    "🔒 A locked building",
+    "no walk-ins"
+   ]
+  },
+  {
+   "id": "aws-1",
+   "icon": "s3",
+   "x": 144,
+   "y": 305,
+   "s": 72,
+   "label": "A private bucket",
+   "sub": "no public access",
+   "tip": [
+    "A private bucket",
+    "no public access"
+   ]
+  },
+  {
+   "id": "real-2",
+   "box": true,
+   "x": 385,
+   "y": 95,
+   "w": 230,
+   "h": 84,
+   "label": "📋 A guest list",
+   "sub": "names one courier",
+   "tip": [
+    "📋 A guest list",
+    "names one courier"
+   ]
+  },
+  {
+   "id": "aws-2",
+   "icon": "iam",
+   "x": 464,
+   "y": 305,
+   "s": 72,
+   "label": "A bucket policy",
+   "sub": "names one distribution",
+   "tip": [
+    "A bucket policy",
+    "names one distribution"
+   ]
+  },
+  {
+   "id": "real-3",
+   "box": true,
+   "x": 705,
+   "y": 95,
+   "w": 230,
+   "h": 84,
+   "label": "🚚 The courier",
+   "sub": "delivers to visitors",
+   "tip": [
+    "🚚 The courier",
+    "delivers to visitors"
+   ]
+  },
+  {
+   "id": "aws-3",
+   "icon": "cloudfront",
+   "x": 784,
+   "y": 305,
+   "s": 72,
+   "label": "CloudFront",
+   "sub": "the only reader",
+   "tip": [
+    "CloudFront",
+    "the only reader"
+   ]
+  }
+ ],
+ "edges": {
+  "link-1": {
+   "pts": [
+    [
+     180,
+     181
+    ],
+    [
+     180,
+     300
+    ]
+   ],
+   "label": "is",
+   "at": [
+    202,
+    240
+   ]
+  },
+  "link-2": {
+   "pts": [
+    [
+     500,
+     181
+    ],
+    [
+     500,
+     300
+    ]
+   ],
+   "label": "is",
+   "at": [
+    522,
+    240
+   ]
+  },
+  "link-3": {
+   "pts": [
+    [
+     820,
+     181
+    ],
+    [
+     820,
+     300
+    ]
+   ],
+   "label": "is",
+   "at": [
+    842,
+    240
+   ]
+  }
+ },
+ "variants": {
+  "main": {
+   "label": "A locked building with a guest list",
+   "chip": "Compare",
+   "steps": [
+    {
+     "t": "The locked building",
+     "x": "In this design nobody can open the bucket directly: public access is blocked. (Design statement, R-01.)",
+     "focus": [
+      "real-1",
+      "aws-1"
+     ],
+     "reveal": [
+      "real-1",
+      "aws-1",
+      "link-1",
+      "zone-real",
+      "zone-aws"
+     ],
+     "claims": [
+      "R-01"
+     ]
+    },
+    {
+     "t": "The guest list · The courier",
+     "x": "A bucket policy lets only your CloudFront distribution read the files. How it proves who it is: a later video.",
+     "focus": [
+      "real-2",
+      "aws-2",
+      "real-3",
+      "aws-3"
+     ],
+     "reveal": [
+      "real-2",
+      "aws-2",
+      "link-2",
+      "real-3",
+      "aws-3",
+      "link-3"
+     ],
+     "claims": [
+      "R-01"
+     ]
+    }
+   ]
+  }
+ },
+ "hint": "Press Play, or use the arrow keys."
+}

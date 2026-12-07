@@ -1,0 +1,215 @@
+{
+ "id": "analogy-shop",
+ "title": "Shop, warehouse, factory",
+ "zones": [
+  {
+   "x": 20,
+   "y": 50,
+   "w": 960,
+   "h": 160,
+   "color": "#F5A623",
+   "label": "In real life",
+   "id": "zone-real"
+  },
+  {
+   "x": 20,
+   "y": 250,
+   "w": 960,
+   "h": 240,
+   "color": "#8C4FFF",
+   "label": "On AWS",
+   "id": "zone-aws"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "real-1",
+   "box": true,
+   "x": 65,
+   "y": 95,
+   "w": 230,
+   "h": 84,
+   "label": "🏪 The shop",
+   "sub": "sells from its shelf",
+   "tip": [
+    "🏪 The shop",
+    "sells from its shelf"
+   ]
+  },
+  {
+   "id": "aws-1",
+   "icon": "cloudfront",
+   "x": 144,
+   "y": 305,
+   "s": 72,
+   "label": "Edge location",
+   "sub": "answers from its cache",
+   "tip": [
+    "Edge location",
+    "answers from its cache"
+   ]
+  },
+  {
+   "id": "real-2",
+   "box": true,
+   "x": 385,
+   "y": 95,
+   "w": 230,
+   "h": 84,
+   "label": "🏬 The warehouse",
+   "sub": "the shop asks it next",
+   "tip": [
+    "🏬 The warehouse",
+    "the shop asks it next"
+   ]
+  },
+  {
+   "id": "aws-2",
+   "icon": "cloudfront",
+   "x": 464,
+   "y": 305,
+   "s": 72,
+   "label": "Regional edge cache",
+   "sub": "larger, files stay longer",
+   "tip": [
+    "Regional edge cache",
+    "larger, files stay longer"
+   ]
+  },
+  {
+   "id": "real-3",
+   "box": true,
+   "x": 705,
+   "y": 95,
+   "w": 230,
+   "h": 84,
+   "label": "🏭 The factory",
+   "sub": "phoned only as a last resort",
+   "tip": [
+    "🏭 The factory",
+    "phoned only as a last resort"
+   ]
+  },
+  {
+   "id": "aws-3",
+   "icon": "s3",
+   "x": 784,
+   "y": 305,
+   "s": 72,
+   "label": "Your origin",
+   "sub": "the private S3 bucket",
+   "tip": [
+    "Your origin",
+    "the private S3 bucket"
+   ]
+  }
+ ],
+ "edges": {
+  "link-1": {
+   "pts": [
+    [
+     180,
+     181
+    ],
+    [
+     180,
+     300
+    ]
+   ],
+   "label": "is",
+   "at": [
+    202,
+    240
+   ]
+  },
+  "link-2": {
+   "pts": [
+    [
+     500,
+     181
+    ],
+    [
+     500,
+     300
+    ]
+   ],
+   "label": "is",
+   "at": [
+    522,
+    240
+   ]
+  },
+  "link-3": {
+   "pts": [
+    [
+     820,
+     181
+    ],
+    [
+     820,
+     300
+    ]
+   ],
+   "label": "is",
+   "at": [
+    842,
+    240
+   ]
+  }
+ },
+ "variants": {
+  "main": {
+   "label": "Shop, warehouse, factory",
+   "chip": "Compare",
+   "steps": [
+    {
+     "t": "The shop",
+     "x": "The edge location answers from its own cache. A hit means nothing else is asked.",
+     "focus": [
+      "real-1",
+      "aws-1"
+     ],
+     "reveal": [
+      "real-1",
+      "aws-1",
+      "link-1",
+      "zone-real",
+      "zone-aws"
+     ],
+     "claims": [
+      "C-19"
+     ]
+    },
+    {
+     "t": "The warehouse · The factory",
+     "x": "No file at the edge? It usually asks a larger regional cache. Only if both miss does CloudFront ask your bucket.",
+     "focus": [
+      "real-2",
+      "aws-2",
+      "real-3",
+      "aws-3"
+     ],
+     "reveal": [
+      "real-2",
+      "aws-2",
+      "link-2",
+      "real-3",
+      "aws-3",
+      "link-3"
+     ],
+     "claims": [
+      "C-20",
+      "C-21"
+     ]
+    }
+   ]
+  }
+ },
+ "hint": "Press Play, or use the arrow keys.",
+ "src": [
+  {
+   "label": "How CloudFront delivers content",
+   "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html"
+  }
+ ]
+}

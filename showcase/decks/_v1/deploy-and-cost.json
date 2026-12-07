@@ -73,12 +73,7 @@
       "alternative": "Long-lived IAM user keys stored as GitHub secrets.",
       "tradeoff": "The trust policy must match the token, or deploys fail (inference).",
       "change": "Moving to another CI system.",
-      "claims": [
-        "C-10",
-        "C-11",
-        "C-12",
-        "R-03"
-      ]
+      "claims": []
     },
     {
       "id": "s06-ad-004",
@@ -94,8 +89,7 @@
       "tradeoff": "One more parameter to supply.",
       "change": "Starting in a fresh account.",
       "claims": [
-        "C-13",
-        "R-04"
+        "C-13"
       ]
     },
     {
@@ -117,6 +111,16 @@
         "Four steps from workflow permission to a short-lived token and temporary credentials."
       ],
       "conceptSlide": true
+    },
+    {
+      "id": "s08a-figure",
+      "kind": "figure",
+      "figure": "no-stored-key",
+      "notes": [
+        "Token out, trust policy check, temporary credentials back.",
+        "End on the point of the slide: nothing long lived is stored in GitHub."
+      ],
+      "title": "A day key, not a house key"
     },
     {
       "id": "s09-code",
@@ -144,6 +148,7 @@
       "claims": [
         "C-12",
         "C-13",
+        "C-38",
         "R-03"
       ]
     },
@@ -250,7 +255,10 @@
       "notes": [
         "The honest close."
       ],
-      "claims": []
+      "claims": [
+        "C-54",
+        "C-55"
+      ]
     },
     {
       "id": "s18-recap",
@@ -266,6 +274,11 @@
       "notes": [
         "Check question: what would happen if the sub condition named a different branch?",
         "Point to the source code on the project page."
+      ],
+      "claims": [
+        "C-10",
+        "C-12",
+        "C-40"
       ]
     }
   ]

@@ -1,0 +1,80 @@
+{
+ "id": "story-key-risk",
+ "title": "A stored key never expires",
+ "nodes": [
+  {
+   "id": "github",
+   "x": 60,
+   "y": 230,
+   "label": "GitHub repository",
+   "sub": "with an AWS key inside",
+   "tip": [
+    "GitHub repository",
+    "with an AWS key inside"
+   ],
+   "box": true,
+   "w": 240,
+   "h": 84
+  },
+  {
+   "id": "aws",
+   "icon": "iam",
+   "x": 820,
+   "y": 230,
+   "s": 72,
+   "label": "Your AWS account",
+   "sub": "",
+   "tip": [
+    "Your AWS account",
+    "What the key opens."
+   ]
+  }
+ ],
+ "edges": {
+  "e1": {
+   "pts": [
+    [
+     300,
+     272
+    ],
+    [
+     820,
+     272
+    ]
+   ],
+   "label": "a key that never expires, like that gym membership",
+   "at": [
+    560,
+    242
+   ]
+  }
+ },
+ "variants": {
+  "main": {
+   "label": "A stored key never expires",
+   "chip": "Story",
+   "steps": [
+    {
+     "t": "The easy answer",
+     "x": "The easy way: store an AWS key in GitHub. The risk: the key sits there forever.",
+     "focus": [
+      "github",
+      "aws"
+     ],
+     "reveal": [
+      "github",
+      "aws",
+      "e1"
+     ],
+     "moves": [
+      {
+       "e": "e1",
+       "label": "a key that never expires, like that gym membership"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "hint": "Press Play, or use the arrow keys."
+}

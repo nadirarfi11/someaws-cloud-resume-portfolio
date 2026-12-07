@@ -1,0 +1,1073 @@
+{
+ "deck": "private-bucket",
+ "writerModel": "sonnet",
+ "entries": [
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/0/bullets/0#0",
+   "hash": "666fc5a768f8",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/0/notes/0#0",
+   "hash": "748ebac8f106",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/0/notes/0#1",
+   "hash": "33db184b5f5d",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/1/bullets/0#0",
+   "hash": "8644af831da3",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/1/bullets/1#0",
+   "hash": "9aa4adfc1de1",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/1/bullets/2#0",
+   "hash": "62026c329e3f",
+   "kind": "claim",
+   "claims": [
+    "R-01"
+   ]
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/1/notes/0#0",
+   "hash": "3a44bdfd807a",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/2/bullets/0#0",
+   "hash": "2302c6aaa588",
+   "kind": "project",
+   "ref": "docs/requirements.md"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/2/bullets/1#0",
+   "hash": "806e8f15b969",
+   "kind": "project",
+   "ref": "docs/requirements.md"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/2/notes/0#0",
+   "hash": "cf002c31615e",
+   "kind": "project",
+   "ref": "docs/requirements.md"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/2/notes/0#1",
+   "hash": "b176b3173a69",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/3/notes/0#0",
+   "hash": "9ad44e09be37",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/3/problem#0",
+   "hash": "836d78bfc71a",
+   "kind": "project",
+   "ref": "docs/requirements.md"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/3/choice#0",
+   "hash": "e1f9ad17e478",
+   "kind": "project",
+   "ref": "docs/decisions.md"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/3/alternative#0",
+   "hash": "3e5a5f2330fe",
+   "kind": "project",
+   "ref": "docs/decisions.md"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/3/tradeoff#0",
+   "hash": "b2412023f8ad",
+   "kind": "claim",
+   "claims": [
+    "C-05"
+   ]
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/3/tradeoff#1",
+   "hash": "5e1b405cd3dc",
+   "kind": "project",
+   "ref": "docs/decisions.md"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/3/change#0",
+   "hash": "6d3e8786b7e2",
+   "kind": "project",
+   "ref": "docs/decisions.md"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/4/notes/0#0",
+   "hash": "7c624e73014d",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/4/notes/0#1",
+   "hash": "c54d068773ba",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/5/notes/0#0",
+   "hash": "f64a43051744",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/5/notes/1#0",
+   "hash": "85474dbe24f1",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/6/notes/0#0",
+   "hash": "2d2773984d56",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/6/notes/1#0",
+   "hash": "a0c986d803e3",
+   "kind": "claim",
+   "claims": [
+    "C-06"
+   ]
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/7/notes/0#0",
+   "hash": "6f272b30893b",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/7/notes/1#0",
+   "hash": "16134dc2780e",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/7/notes/1#1",
+   "hash": "afdb362e2169",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/8/bullets/0#0",
+   "hash": "8227493b1ef0",
+   "kind": "claim",
+   "claims": [
+    "C-03"
+   ]
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/8/bullets/1#0",
+   "hash": "df8d7db67a45",
+   "kind": "claim",
+   "claims": [
+    "C-04"
+   ]
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/8/bullets/2#0",
+   "hash": "e0b44832c4e9",
+   "kind": "claim",
+   "claims": [
+    "C-05"
+   ]
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/8/notes/0#0",
+   "hash": "4084ae9dff1b",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/8/notes/0#1",
+   "hash": "e3922c50e35b",
+   "kind": "project",
+   "ref": "infrastructure/site.yaml"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/9/notes/0#0",
+   "hash": "bea68dad9b6a",
+   "kind": "claim",
+   "claims": [
+    "C-37",
+    "R-07"
+   ]
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/10/notes/0#0",
+   "hash": "135620224e36",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/10/notes/0#1",
+   "hash": "1a117197a229",
+   "kind": "claim",
+   "claims": [
+    "C-01"
+   ]
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/11/notes/0#0",
+   "hash": "0958274ca5ed",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/12/notes/0#0",
+   "hash": "6b586d06160a",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/12/notes/0#1",
+   "hash": "85983a032527",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/13/bullets/0#0",
+   "hash": "c07cc86a1130",
+   "kind": "claim",
+   "claims": [
+    "R-07"
+   ]
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/13/bullets/1#0",
+   "hash": "0f33173a6a55",
+   "kind": "project",
+   "ref": "infrastructure/site.yaml"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/13/bullets/2#0",
+   "hash": "18fc874d20f3",
+   "kind": "project",
+   "ref": "docs/requirements.md"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/13/notes/0#0",
+   "hash": "02b4900590e7",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/14/bullets/0#0",
+   "hash": "73fcc3279d2b",
+   "kind": "claim",
+   "claims": [
+    "C-05"
+   ]
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/14/bullets/1#0",
+   "hash": "4048dcd09d4f",
+   "kind": "claim",
+   "claims": [
+    "C-03"
+   ]
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/14/bullets/2#0",
+   "hash": "51460cb863a1",
+   "kind": "claim",
+   "claims": [
+    "C-06"
+   ]
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/14/teaser#0",
+   "hash": "b17ac0f2e70d",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/private-bucket.json",
+   "pointer": "/slides/14/notes/0#0",
+   "hash": "1acdf7985fe5",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/origin-access-control.json",
+   "pointer": "/tagline#0",
+   "hash": "d306314689f1",
+   "kind": "claim",
+   "claims": [
+    "C-01",
+    "C-03"
+   ]
+  },
+  {
+   "file": "concepts/origin-access-control.json",
+   "pointer": "/answer#0",
+   "hash": "803ebc2590f0",
+   "kind": "claim",
+   "claims": [
+    "C-01",
+    "C-03"
+   ]
+  },
+  {
+   "file": "concepts/origin-access-control.json",
+   "pointer": "/analogy/text#0",
+   "hash": "06cf5cee0f4b",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/origin-access-control.json",
+   "pointer": "/analogy/text#1",
+   "hash": "5e0a0ce3dc27",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/origin-access-control.json",
+   "pointer": "/analogy/limits#0",
+   "hash": "fb779a68dbb7",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/origin-access-control.json",
+   "pointer": "/analogy/limits#1",
+   "hash": "30f0e7834a4d",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/origin-access-control.json",
+   "pointer": "/how/0/text#0",
+   "hash": "a87e49f9a6a7",
+   "kind": "claim",
+   "claims": [
+    "C-05"
+   ]
+  },
+  {
+   "file": "concepts/origin-access-control.json",
+   "pointer": "/how/0/text#1",
+   "hash": "72e63c05f2a0",
+   "kind": "claim",
+   "claims": [
+    "C-05"
+   ]
+  },
+  {
+   "file": "concepts/origin-access-control.json",
+   "pointer": "/how/1/text#0",
+   "hash": "23f47d7db3f6",
+   "kind": "claim",
+   "claims": [
+    "C-04"
+   ]
+  },
+  {
+   "file": "concepts/origin-access-control.json",
+   "pointer": "/how/2/text#0",
+   "hash": "d1b2902211ed",
+   "kind": "claim",
+   "claims": [
+    "C-03"
+   ]
+  },
+  {
+   "file": "concepts/origin-access-control.json",
+   "pointer": "/how/3/text#0",
+   "hash": "22ab8291175f",
+   "kind": "claim",
+   "claims": [
+    "C-06"
+   ]
+  },
+  {
+   "file": "concepts/origin-access-control.json",
+   "pointer": "/limits/0/text#0",
+   "hash": "c8d20c13d8da",
+   "kind": "claim",
+   "claims": [
+    "C-02"
+   ]
+  },
+  {
+   "file": "concepts/origin-access-control.json",
+   "pointer": "/limits/1/text#0",
+   "hash": "edea1d07fc82",
+   "kind": "claim",
+   "claims": [
+    "C-05"
+   ]
+  },
+  {
+   "file": "concepts/origin-access-control.json",
+   "pointer": "/failure/0/symptom#0",
+   "hash": "dbcfc20ba0c9",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/origin-access-control.json",
+   "pointer": "/failure/0/cause#0",
+   "hash": "340b1a8feafe",
+   "kind": "claim",
+   "claims": [
+    "C-06"
+   ]
+  },
+  {
+   "file": "concepts/origin-access-control.json",
+   "pointer": "/failure/0/fix#0",
+   "hash": "6e1134805c8c",
+   "kind": "claim",
+   "claims": [
+    "C-03",
+    "C-04",
+    "C-06"
+   ]
+  },
+  {
+   "file": "concepts/origin-access-control.json",
+   "pointer": "/failure/1/symptom#0",
+   "hash": "2e953403845a",
+   "kind": "claim",
+   "claims": [
+    "R-07"
+   ]
+  },
+  {
+   "file": "concepts/origin-access-control.json",
+   "pointer": "/failure/1/cause#0",
+   "hash": "195133f47bc6",
+   "kind": "claim",
+   "claims": [
+    "C-37",
+    "R-07"
+   ]
+  },
+  {
+   "file": "concepts/origin-access-control.json",
+   "pointer": "/failure/1/fix#0",
+   "hash": "1d8cdaeddb52",
+   "kind": "claim",
+   "claims": [
+    "C-37",
+    "R-07"
+   ]
+  },
+  {
+   "file": "concepts/origin-access-control.json",
+   "pointer": "/misconceptions/0/wrong#0",
+   "hash": "c32c364b7c82",
+   "kind": "myth"
+  },
+  {
+   "file": "concepts/origin-access-control.json",
+   "pointer": "/misconceptions/0/right#0",
+   "hash": "16bd8ce9cfaf",
+   "kind": "claim",
+   "claims": [
+    "C-01"
+   ]
+  },
+  {
+   "file": "concepts/origin-access-control.json",
+   "pointer": "/misconceptions/1/wrong#0",
+   "hash": "7ec9d1871547",
+   "kind": "myth"
+  },
+  {
+   "file": "concepts/origin-access-control.json",
+   "pointer": "/misconceptions/1/right#0",
+   "hash": "2a9e2f0efe73",
+   "kind": "claim",
+   "claims": [
+    "C-05"
+   ]
+  },
+  {
+   "file": "concepts/origin-access-control.json",
+   "pointer": "/notUseWhen/0#0",
+   "hash": "e3c987495c97",
+   "kind": "project",
+   "ref": "docs/decisions.md"
+  },
+  {
+   "file": "concepts/origin-access-control.json",
+   "pointer": "/alternatives/0#0",
+   "hash": "bd150a6567ee",
+   "kind": "project",
+   "ref": "docs/decisions.md"
+  },
+  {
+   "file": "scenes/bucket.json",
+   "pointer": "/variants/oac/steps/0/t#0",
+   "hash": "abd854c112b0",
+   "kind": "claim",
+   "claims": [
+    "R-01"
+   ]
+  },
+  {
+   "file": "scenes/bucket.json",
+   "pointer": "/variants/oac/steps/0/x#0",
+   "hash": "64f5693a5801",
+   "kind": "claim",
+   "claims": [
+    "R-01"
+   ]
+  },
+  {
+   "file": "scenes/bucket.json",
+   "pointer": "/variants/oac/steps/0/x#1",
+   "hash": "af639d5530db",
+   "kind": "claim",
+   "claims": [
+    "R-01"
+   ]
+  },
+  {
+   "file": "scenes/bucket.json",
+   "pointer": "/variants/oac/steps/0/badges/0/text#0",
+   "hash": "715dc8493c36",
+   "kind": "claim",
+   "claims": [
+    "R-01"
+   ]
+  },
+  {
+   "file": "scenes/bucket.json",
+   "pointer": "/variants/oac/steps/1/t#0",
+   "hash": "dbf59f7d1716",
+   "kind": "claim",
+   "claims": [
+    "C-03",
+    "R-01"
+   ]
+  },
+  {
+   "file": "scenes/bucket.json",
+   "pointer": "/variants/oac/steps/1/x#0",
+   "hash": "4f763bb5582f",
+   "kind": "claim",
+   "claims": [
+    "C-03",
+    "R-01"
+   ]
+  },
+  {
+   "file": "scenes/bucket.json",
+   "pointer": "/variants/oac/steps/1/x#1",
+   "hash": "7fd3d9432afd",
+   "kind": "claim",
+   "claims": [
+    "C-03",
+    "R-01"
+   ]
+  },
+  {
+   "file": "scenes/bucket.json",
+   "pointer": "/variants/oac/steps/2/t#0",
+   "hash": "c1b66250ba6d",
+   "kind": "claim",
+   "claims": [
+    "C-01",
+    "C-04"
+   ]
+  },
+  {
+   "file": "scenes/bucket.json",
+   "pointer": "/variants/oac/steps/2/x#0",
+   "hash": "08d23592eff3",
+   "kind": "claim",
+   "claims": [
+    "C-01",
+    "C-04"
+   ]
+  },
+  {
+   "file": "scenes/bucket.json",
+   "pointer": "/variants/oac/steps/2/x#1",
+   "hash": "a4b716fa171d",
+   "kind": "claim",
+   "claims": [
+    "C-01",
+    "C-04"
+   ]
+  },
+  {
+   "file": "scenes/bucket.json",
+   "pointer": "/variants/oac/steps/3/t#0",
+   "hash": "51c4f2d18f76",
+   "kind": "claim",
+   "claims": [
+    "C-03"
+   ]
+  },
+  {
+   "file": "scenes/bucket.json",
+   "pointer": "/variants/oac/steps/3/x#0",
+   "hash": "5d250e7d5c71",
+   "kind": "claim",
+   "claims": [
+    "C-03"
+   ]
+  },
+  {
+   "file": "scenes/bucket.json",
+   "pointer": "/variants/oac/steps/3/x#1",
+   "hash": "95a51d2b94f5",
+   "kind": "claim",
+   "claims": [
+    "C-03"
+   ]
+  },
+  {
+   "file": "scenes/bucket.json",
+   "pointer": "/variants/oac/steps/4/t#0",
+   "hash": "a2f15cc42e54",
+   "kind": "claim",
+   "claims": [
+    "C-01"
+   ]
+  },
+  {
+   "file": "scenes/bucket.json",
+   "pointer": "/variants/oac/steps/4/x#0",
+   "hash": "8051245c7596",
+   "kind": "claim",
+   "claims": [
+    "C-01"
+   ]
+  },
+  {
+   "file": "scenes/bucket.json",
+   "pointer": "/variants/unsigned/steps/0/t#0",
+   "hash": "8712e2a85ec5",
+   "kind": "claim",
+   "claims": [
+    "R-01"
+   ]
+  },
+  {
+   "file": "scenes/bucket.json",
+   "pointer": "/variants/unsigned/steps/0/x#0",
+   "hash": "54e2406a409f",
+   "kind": "claim",
+   "claims": [
+    "R-01"
+   ]
+  },
+  {
+   "file": "scenes/bucket.json",
+   "pointer": "/variants/unsigned/steps/0/badges/0/text#0",
+   "hash": "715dc8493c36",
+   "kind": "claim",
+   "claims": [
+    "R-01"
+   ]
+  },
+  {
+   "file": "scenes/bucket.json",
+   "pointer": "/variants/unsigned/steps/1/t#0",
+   "hash": "b744bfd6c17e",
+   "kind": "claim",
+   "claims": [
+    "C-06"
+   ]
+  },
+  {
+   "file": "scenes/bucket.json",
+   "pointer": "/variants/unsigned/steps/1/x#0",
+   "hash": "bf1e8b4772ab",
+   "kind": "claim",
+   "claims": [
+    "C-06"
+   ]
+  },
+  {
+   "file": "scenes/bucket.json",
+   "pointer": "/variants/unsigned/steps/2/t#0",
+   "hash": "2d637f6c7e2e",
+   "kind": "claim",
+   "claims": [
+    "C-06"
+   ]
+  },
+  {
+   "file": "scenes/bucket.json",
+   "pointer": "/variants/unsigned/steps/2/x#0",
+   "hash": "98c24ce61dbd",
+   "kind": "claim",
+   "claims": [
+    "C-06"
+   ]
+  },
+  {
+   "file": "scenes/bucket.json",
+   "pointer": "/variants/unsigned/steps/3/t#0",
+   "hash": "b63b94373214",
+   "kind": "claim",
+   "claims": [
+    "C-04",
+    "R-01"
+   ]
+  },
+  {
+   "file": "scenes/bucket.json",
+   "pointer": "/variants/unsigned/steps/3/x#0",
+   "hash": "5bbb7d6b0669",
+   "kind": "claim",
+   "claims": [
+    "C-04",
+    "R-01"
+   ]
+  },
+  {
+   "file": "scenes/bucket.json",
+   "pointer": "/variants/unsigned/steps/3/badges/0/text#0",
+   "hash": "eafa53e4312c",
+   "kind": "claim",
+   "claims": [
+    "C-04",
+    "R-01"
+   ]
+  },
+  {
+   "file": "figures/signed-pass.json",
+   "pointer": "/alt#0",
+   "hash": "045f14545481",
+   "kind": "claim",
+   "claims": [
+    "C-01"
+   ]
+  },
+  {
+   "file": "figures/signed-pass.json",
+   "pointer": "/alt#1",
+   "hash": "06478807da4b",
+   "kind": "claim",
+   "claims": [
+    "C-01",
+    "C-03"
+   ]
+  },
+  {
+   "file": "figures/signed-pass.json",
+   "pointer": "/caption#0",
+   "hash": "cb2e551f467c",
+   "kind": "project",
+   "ref": "docs/decisions.md"
+  },
+  {
+   "file": "figures/signed-pass.json",
+   "pointer": "/caption#1",
+   "hash": "45852e6c1598",
+   "kind": "claim",
+   "claims": [
+    "C-01",
+    "C-03"
+   ]
+  },
+  {
+   "file": "figures/signed-pass.json",
+   "pointer": "/steps/0/t#0",
+   "hash": "ce667816ff46",
+   "kind": "claim",
+   "claims": [
+    "R-01"
+   ]
+  },
+  {
+   "file": "figures/signed-pass.json",
+   "pointer": "/steps/0/x#0",
+   "hash": "918a1b2a161f",
+   "kind": "claim",
+   "claims": [
+    "R-01"
+   ]
+  },
+  {
+   "file": "figures/signed-pass.json",
+   "pointer": "/steps/1/t#0",
+   "hash": "3d184af3939c",
+   "kind": "claim",
+   "claims": [
+    "C-01",
+    "C-04"
+   ]
+  },
+  {
+   "file": "figures/signed-pass.json",
+   "pointer": "/steps/1/x#0",
+   "hash": "23f47d7db3f6",
+   "kind": "claim",
+   "claims": [
+    "C-01",
+    "C-04"
+   ]
+  },
+  {
+   "file": "figures/signed-pass.json",
+   "pointer": "/steps/2/t#0",
+   "hash": "de95e1f2b3d2",
+   "kind": "claim",
+   "claims": [
+    "C-03"
+   ]
+  },
+  {
+   "file": "figures/signed-pass.json",
+   "pointer": "/steps/2/x#0",
+   "hash": "d1b2902211ed",
+   "kind": "claim",
+   "claims": [
+    "C-03"
+   ]
+  },
+  {
+   "file": "figures/signed-pass.svg",
+   "pointer": "#text/0#0",
+   "hash": "b4eb27dc8894",
+   "kind": "framing"
+  },
+  {
+   "file": "figures/signed-pass.svg",
+   "pointer": "#text/1#0",
+   "hash": "715dc8493c36",
+   "kind": "framing"
+  },
+  {
+   "file": "figures/signed-pass.svg",
+   "pointer": "#text/2#0",
+   "hash": "13578bff087d",
+   "kind": "framing"
+  },
+  {
+   "file": "figures/signed-pass.svg",
+   "pointer": "#text/3#0",
+   "hash": "6aabc2090566",
+   "kind": "claim",
+   "claims": [
+    "C-01"
+   ]
+  },
+  {
+   "file": "figures/signed-pass.svg",
+   "pointer": "#text/4#0",
+   "hash": "ad558c65bc4b",
+   "kind": "claim",
+   "claims": [
+    "C-01"
+   ]
+  },
+  {
+   "file": "figures/signed-pass.svg",
+   "pointer": "#text/5#0",
+   "hash": "d6876995cf11",
+   "kind": "framing"
+  },
+  {
+   "file": "figures/signed-pass.svg",
+   "pointer": "#text/6#0",
+   "hash": "f4e47be450b9",
+   "kind": "claim",
+   "claims": [
+    "C-03"
+   ]
+  },
+  {
+   "file": "figures/signed-pass.svg",
+   "pointer": "#text/7#0",
+   "hash": "5ace628569b1",
+   "kind": "claim",
+   "claims": [
+    "C-03"
+   ]
+  },
+  {
+   "file": "concepts/oac-vs-oai-and-website-endpoints.json",
+   "pointer": "/tagline#0",
+   "hash": "93b7d72d09b7",
+   "kind": "claim",
+   "claims": [
+    "C-01"
+   ]
+  },
+  {
+   "file": "concepts/oac-vs-oai-and-website-endpoints.json",
+   "pointer": "/answer#0",
+   "hash": "11f938be9ee8",
+   "kind": "claim",
+   "claims": [
+    "C-01"
+   ]
+  },
+  {
+   "file": "concepts/oac-vs-oai-and-website-endpoints.json",
+   "pointer": "/answer#1",
+   "hash": "59c1d64d3c82",
+   "kind": "claim",
+   "claims": [
+    "C-01",
+    "C-02"
+   ]
+  },
+  {
+   "file": "concepts/oac-vs-oai-and-website-endpoints.json",
+   "pointer": "/analogy/text#0",
+   "hash": "c83eb0e448c9",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/oac-vs-oai-and-website-endpoints.json",
+   "pointer": "/analogy/text#1",
+   "hash": "1e8f37148817",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/oac-vs-oai-and-website-endpoints.json",
+   "pointer": "/analogy/limits#0",
+   "hash": "32ad23d27d8e",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/oac-vs-oai-and-website-endpoints.json",
+   "pointer": "/how/0/text#0",
+   "hash": "f0de266b7b99",
+   "kind": "claim",
+   "claims": [
+    "C-01"
+   ]
+  },
+  {
+   "file": "concepts/oac-vs-oai-and-website-endpoints.json",
+   "pointer": "/how/1/text#0",
+   "hash": "9a6dc3994dd2",
+   "kind": "claim",
+   "claims": [
+    "C-02"
+   ]
+  },
+  {
+   "file": "concepts/oac-vs-oai-and-website-endpoints.json",
+   "pointer": "/how/2/text#0",
+   "hash": "c692eb0897cb",
+   "kind": "claim",
+   "claims": [
+    "C-05"
+   ]
+  },
+  {
+   "file": "concepts/oac-vs-oai-and-website-endpoints.json",
+   "pointer": "/how/2/text#1",
+   "hash": "b6fce9c3d689",
+   "kind": "claim",
+   "claims": [
+    "C-05"
+   ]
+  },
+  {
+   "file": "concepts/oac-vs-oai-and-website-endpoints.json",
+   "pointer": "/limits/0/text#0",
+   "hash": "3ccdf47707cf",
+   "kind": "claim",
+   "claims": [
+    "C-02"
+   ]
+  },
+  {
+   "file": "concepts/oac-vs-oai-and-website-endpoints.json",
+   "pointer": "/failure/0/symptom#0",
+   "hash": "2b0240d2078f",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/oac-vs-oai-and-website-endpoints.json",
+   "pointer": "/failure/0/cause#0",
+   "hash": "90fa07e5aae7",
+   "kind": "claim",
+   "claims": [
+    "C-05"
+   ]
+  },
+  {
+   "file": "concepts/oac-vs-oai-and-website-endpoints.json",
+   "pointer": "/failure/0/fix#0",
+   "hash": "24ab949bce2e",
+   "kind": "claim",
+   "claims": [
+    "C-05"
+   ]
+  },
+  {
+   "file": "concepts/oac-vs-oai-and-website-endpoints.json",
+   "pointer": "/misconceptions/0/wrong#0",
+   "hash": "ba016b180040",
+   "kind": "myth"
+  },
+  {
+   "file": "concepts/oac-vs-oai-and-website-endpoints.json",
+   "pointer": "/misconceptions/0/right#0",
+   "hash": "757096b5450c",
+   "kind": "claim",
+   "claims": [
+    "C-01",
+    "C-02"
+   ]
+  },
+  {
+   "file": "concepts/oac-vs-oai-and-website-endpoints.json",
+   "pointer": "/notUseWhen/0#0",
+   "hash": "3ec5ba5dc08e",
+   "kind": "project",
+   "ref": "docs/decisions.md"
+  },
+  {
+   "file": "concepts/oac-vs-oai-and-website-endpoints.json",
+   "pointer": "/alternatives/0#0",
+   "hash": "aa14e5e7cb5b",
+   "kind": "project",
+   "ref": "docs/decisions.md"
+  }
+ ]
+}

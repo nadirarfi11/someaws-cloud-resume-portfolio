@@ -1,0 +1,211 @@
+{
+ "id": "analogy-netflix",
+ "title": "Netflix and CloudFront bring a copy close",
+ "zones": [
+  {
+   "x": 20,
+   "y": 50,
+   "w": 960,
+   "h": 160,
+   "color": "#F5A623",
+   "label": "In real life",
+   "id": "zone-real"
+  },
+  {
+   "x": 20,
+   "y": 250,
+   "w": 960,
+   "h": 240,
+   "color": "#8C4FFF",
+   "label": "On AWS",
+   "id": "zone-aws"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "real-1",
+   "box": true,
+   "x": 65,
+   "y": 95,
+   "w": 230,
+   "h": 84,
+   "label": "🍿 One far data center",
+   "sub": "holds every film",
+   "tip": [
+    "🍿 One far data center",
+    "holds every film"
+   ]
+  },
+  {
+   "id": "aws-1",
+   "icon": "s3",
+   "x": 144,
+   "y": 305,
+   "s": 72,
+   "label": "Your origin",
+   "sub": "the S3 bucket",
+   "tip": [
+    "Your origin",
+    "the S3 bucket"
+   ]
+  },
+  {
+   "id": "real-2",
+   "box": true,
+   "x": 385,
+   "y": 95,
+   "w": 230,
+   "h": 84,
+   "label": "📦 A box in your provider",
+   "sub": "Netflix's own servers, near you",
+   "tip": [
+    "📦 A box in your provider",
+    "Netflix's own servers, near you"
+   ]
+  },
+  {
+   "id": "aws-2",
+   "icon": "cloudfront",
+   "x": 464,
+   "y": 305,
+   "s": 72,
+   "label": "A CloudFront edge location",
+   "sub": "a copy near the visitor",
+   "tip": [
+    "A CloudFront edge location",
+    "a copy near the visitor"
+   ]
+  },
+  {
+   "id": "real-3",
+   "box": true,
+   "x": 705,
+   "y": 95,
+   "w": 230,
+   "h": 84,
+   "label": "▶️ You press play",
+   "sub": "and it starts at once",
+   "tip": [
+    "▶️ You press play",
+    "and it starts at once"
+   ]
+  },
+  {
+   "id": "aws-3",
+   "icon": "client",
+   "x": 784,
+   "y": 305,
+   "s": 72,
+   "label": "A visitor opens your page",
+   "sub": "and it appears at once",
+   "tip": [
+    "A visitor opens your page",
+    "and it appears at once"
+   ]
+  }
+ ],
+ "edges": {
+  "link-1": {
+   "pts": [
+    [
+     180,
+     181
+    ],
+    [
+     180,
+     300
+    ]
+   ],
+   "label": "is",
+   "at": [
+    202,
+    240
+   ]
+  },
+  "link-2": {
+   "pts": [
+    [
+     500,
+     181
+    ],
+    [
+     500,
+     300
+    ]
+   ],
+   "label": "is",
+   "at": [
+    522,
+    240
+   ]
+  },
+  "link-3": {
+   "pts": [
+    [
+     820,
+     181
+    ],
+    [
+     820,
+     300
+    ]
+   ],
+   "label": "is",
+   "at": [
+    842,
+    240
+   ]
+  }
+ },
+ "variants": {
+  "main": {
+   "label": "Netflix and CloudFront bring a copy close",
+   "chip": "Compare",
+   "steps": [
+    {
+     "t": "One place for everything",
+     "x": "Imagine every viewer fetching every film from one faraway data center. That is your origin.",
+     "focus": [
+      "real-1",
+      "aws-1"
+     ],
+     "reveal": [
+      "real-1",
+      "aws-1",
+      "link-1",
+      "zone-real",
+      "zone-aws"
+     ]
+    },
+    {
+     "t": "A copy near the viewer · Played from nearby",
+     "x": "Netflix put cache servers inside internet providers. CloudFront does the same with copies of your files.",
+     "focus": [
+      "real-2",
+      "aws-2",
+      "real-3",
+      "aws-3"
+     ],
+     "reveal": [
+      "real-2",
+      "aws-2",
+      "link-2",
+      "real-3",
+      "aws-3",
+      "link-3"
+     ],
+     "claims": [
+      "C-19"
+     ]
+    }
+   ]
+  }
+ },
+ "hint": "Press Play, or use the arrow keys.",
+ "src": [
+  {
+   "label": "What is Amazon CloudFront?",
+   "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+  }
+ ]
+}

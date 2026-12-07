@@ -1,0 +1,333 @@
+{
+  "id": "bucket",
+  "title": "Why the bucket stays private",
+  "nodes": [
+    {
+      "id": "anyone",
+      "icon": "client",
+      "x": 110,
+      "y": 60,
+      "s": 72,
+      "label": "Anyone on the internet",
+      "sub": "a direct request",
+      "tip": [
+        "Anyone on the internet",
+        "Someone who tries to read a file straight from the bucket, skipping CloudFront."
+      ]
+    },
+    {
+      "id": "cdn",
+      "icon": "cloudfront",
+      "x": 110,
+      "y": 420,
+      "s": 72,
+      "label": "CloudFront",
+      "sub": "your distribution",
+      "tip": [
+        "CloudFront",
+        "The reader named in the bucket policy, and only for this distribution."
+      ]
+    },
+    {
+      "id": "bucket",
+      "icon": "s3",
+      "x": 760,
+      "y": 235,
+      "s": 90,
+      "label": "Private bucket",
+      "sub": "S3",
+      "tip": [
+        "Private bucket",
+        "Public access is blocked. The bucket policy lets CloudFront read it, and only for your distribution."
+      ]
+    }
+  ],
+  "edges": {
+    "b1": {
+      "pts": [
+        [
+          182,
+          96
+        ],
+        [
+          640,
+          96
+        ],
+        [
+          640,
+          262
+        ],
+        [
+          760,
+          262
+        ]
+      ]
+    },
+    "b2": {
+      "pts": [
+        [
+          182,
+          456
+        ],
+        [
+          640,
+          456
+        ],
+        [
+          640,
+          300
+        ],
+        [
+          760,
+          300
+        ]
+      ]
+    }
+  },
+  "policy": {
+    "x": 300,
+    "y": 170,
+    "w": 320,
+    "h": 130,
+    "lines": [
+      "Bucket policy (who may read)",
+      "Allow the CloudFront service",
+      "only when the request is on behalf",
+      "of THIS distribution"
+    ]
+  },
+  "variants": {
+    "oac": {
+      "label": "Signed with OAC (this design)",
+      "chip": "Signed (OAC)",
+      "steps": [
+        {
+          "t": "The bucket is private",
+          "x": "In this design public access to the bucket is blocked. Nothing is open to the internet by default.",
+          "focus": [
+            "bucket"
+          ],
+          "badges": [
+            {
+              "n": "bucket",
+              "text": "private"
+            }
+          ],
+          "claims": [
+            "R-01"
+          ],
+          "reveal": [
+            "bucket"
+          ]
+        },
+        {
+          "t": "A direct request is blocked",
+          "x": "Someone tries to read a file straight from the bucket. The bucket policy only allows CloudFront, for this one distribution, so nothing allows this request.",
+          "focus": [
+            "anyone",
+            "bucket"
+          ],
+          "moves": [
+            {
+              "e": "b1",
+              "blocked": true,
+              "label": "direct request"
+            }
+          ],
+          "src": [
+            {
+              "label": "CloudFront: restrict access to S3",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+            }
+          ],
+          "claims": [
+            "R-01",
+            "C-03"
+          ],
+          "reveal": [
+            "anyone",
+            "b1"
+          ]
+        },
+        {
+          "t": "CloudFront signs its request",
+          "x": "CloudFront asks for the same file and signs the request with origin access control (OAC). With signing set to always, CloudFront and S3 talk over HTTPS.",
+          "focus": [
+            "cdn",
+            "bucket"
+          ],
+          "moves": [
+            {
+              "e": "b2",
+              "label": "signed request"
+            }
+          ],
+          "src": [
+            {
+              "label": "CloudFront: restrict access to S3",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+            }
+          ],
+          "claims": [
+            "C-01",
+            "C-04"
+          ],
+          "reveal": [
+            "cdn",
+            "b2"
+          ]
+        },
+        {
+          "t": "The policy matches",
+          "x": "The bucket policy allows the CloudFront service, but only when the request is on behalf of this distribution. That matches.",
+          "focus": [
+            "bucket"
+          ],
+          "policy": true,
+          "src": [
+            {
+              "label": "CloudFront: restrict access to S3",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+            }
+          ],
+          "claims": [
+            "C-03"
+          ]
+        },
+        {
+          "t": "The file is returned",
+          "x": "S3 returns the file to CloudFront, and CloudFront serves it to the visitor.",
+          "focus": [
+            "bucket",
+            "cdn"
+          ],
+          "moves": [
+            {
+              "e": "b2",
+              "back": true,
+              "label": "file"
+            }
+          ],
+          "src": [
+            {
+              "label": "CloudFront: restrict access to S3",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+            }
+          ],
+          "claims": [
+            "C-01"
+          ]
+        }
+      ],
+      "deeper": [
+        "AWS recommends OAC over the older origin access identity (OAI): OAC supports S3 buckets in all Regions, SSE-KMS encryption, and dynamic requests (PUT, DELETE); OAI doesn't.",
+        "OAC needs a regular S3 bucket, not one set up as a website endpoint, and the bucket's Object Ownership should be Bucket owner enforced (the default for new buckets)."
+      ],
+      "deeperClaims": [
+        [
+          "C-02"
+        ],
+        [
+          "C-05"
+        ]
+      ]
+    },
+    "unsigned": {
+      "label": "What if requests aren't signed?",
+      "chip": "Unsigned",
+      "steps": [
+        {
+          "t": "Same private bucket",
+          "x": "Imagine the same private bucket, but CloudFront is set to not sign its requests.",
+          "focus": [
+            "bucket",
+            "cdn"
+          ],
+          "badges": [
+            {
+              "n": "bucket",
+              "text": "private"
+            }
+          ],
+          "claims": [
+            "R-01"
+          ]
+        },
+        {
+          "t": "Unsigned means the bucket must be public",
+          "x": "With the 'do not sign requests' setting, the S3 bucket would have to be publicly accessible for CloudFront to read it.",
+          "focus": [
+            "cdn",
+            "bucket"
+          ],
+          "src": [
+            {
+              "label": "CloudFront: restrict access to S3",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+            }
+          ],
+          "claims": [
+            "C-06"
+          ]
+        },
+        {
+          "t": "On a private bucket it fails",
+          "x": "On a private bucket that setting means CloudFront cannot access the origin: S3 returns errors, and CloudFront passes those errors to your viewers.",
+          "focus": [
+            "cdn",
+            "bucket"
+          ],
+          "moves": [
+            {
+              "e": "b2",
+              "blocked": true,
+              "label": "unsigned request"
+            }
+          ],
+          "src": [
+            {
+              "label": "CloudFront: restrict access to S3",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+            }
+          ],
+          "claims": [
+            "C-06"
+          ]
+        },
+        {
+          "t": "That's why the template signs",
+          "x": "So this design sets OAC to always sign requests, and keeps the bucket private.",
+          "focus": [
+            "cdn",
+            "bucket"
+          ],
+          "badges": [
+            {
+              "n": "cdn",
+              "text": "signs always"
+            }
+          ],
+          "claims": [
+            "C-04",
+            "R-01"
+          ]
+        }
+      ],
+      "deeper": [
+        "The OAC setting 'always sign' is also the one that makes the connection between CloudFront and S3 always HTTPS."
+      ],
+      "deeperClaims": [
+        [
+          "C-04"
+        ]
+      ]
+    }
+  },
+  "src": [
+    {
+      "label": "CloudFront: restrict access to S3",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+    }
+  ],
+  "hint": "Choose a case above and press Play."
+}

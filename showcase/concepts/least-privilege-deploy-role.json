@@ -14,7 +14,7 @@
       "title": "List the bucket",
       "text": "One statement allows s3:ListBucket on the bucket itself.",
       "scene": "system/security",
-      "step": 0,
+      "step": 3,
       "claims": [
         "R-02"
       ]
@@ -23,7 +23,7 @@
       "title": "Write the objects",
       "text": "One statement allows put and delete on the objects of this bucket only. Reading objects is not granted: an upload sync should not need it (to confirm in an Owner run).",
       "scene": "system/security",
-      "step": 1,
+      "step": 3,
       "claims": [
         "R-02"
       ]
@@ -32,7 +32,7 @@
       "title": "Refresh the cache",
       "text": "One statement allows creating an invalidation on this one distribution. The action name is still to be verified.",
       "scene": "system/security",
-      "step": 2,
+      "step": 3,
       "claims": [
         "R-02"
       ]

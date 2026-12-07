@@ -32,7 +32,7 @@
       "title": "The trust policy checks conditions",
       "text": "For the official action the audience is sts.amazonaws.com, and the trust policy must define at least one condition so untrusted repositories cannot request tokens. The sub condition limits which repository and branch can assume the role.",
       "scene": "system/deploy",
-      "step": 2,
+      "step": 1,
       "claims": [
         "C-12",
         "C-38",
@@ -43,7 +43,7 @@
       "title": "No key was stored",
       "text": "The workflow authenticates with a short-lived access token; there is no long-lived AWS key in GitHub secrets.",
       "scene": "system/deploy",
-      "step": 2,
+      "step": 0,
       "claims": [
         "C-10",
         "C-40"

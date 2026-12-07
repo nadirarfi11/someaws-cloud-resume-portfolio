@@ -1,0 +1,260 @@
+{
+  "id": "deploy-no-keys",
+  "title": "Ship It With No Stored Keys",
+  "playlist": "Your Personal Resume Website on AWS",
+  "episode": 4,
+  "minutes": 8,
+  "slides": [
+    {
+      "id": "s01-title",
+      "kind": "title",
+      "title": "Ship It With No Stored Keys",
+      "kicker": "Video 4 of 5 · Your Personal Resume Website on AWS",
+      "bullets": [
+        "Deploy from GitHub to your site with no stored AWS secret."
+      ],
+      "notes": [
+        "The usual way stores a key. Today there is no key."
+      ]
+    },
+    {
+      "id": "s02-text",
+      "kind": "text",
+      "title": "The question",
+      "kicker": "The problem",
+      "bullets": [
+        "How does GitHub deploy to your AWS account without a password sitting in GitHub?",
+        "The answer is a short-lived token (C-40) and a role scoped to one repository and branch (R-03). No long-lived secret is stored (C-10)."
+      ],
+      "notes": [
+        "Promise: no stored AWS key, and what 'scoped' means."
+      ],
+      "claims": [
+        "C-10",
+        "C-40",
+        "R-03"
+      ]
+    },
+    {
+      "id": "s03-text",
+      "kind": "text",
+      "title": "What this site must do",
+      "kicker": "Requirements",
+      "bullets": [
+        "Publish through a CI workflow without stored AWS keys (FR-04).",
+        "In this design the role's policy names only this bucket, and only one repository and branch can assume it (NFR-SEC-02)."
+      ],
+      "notes": [
+        "The live check: a run from the allowed branch assumes the role, another branch cannot. AWAITING OWNER RUN."
+      ],
+      "claims": []
+    },
+    {
+      "id": "s04-scene",
+      "kind": "scene",
+      "scene": "system",
+      "notes": [
+        "Walk the deploy once, then name the two ideas: a token, and a trust policy."
+      ],
+      "concept": true,
+      "lens": "deploy",
+      "title": "A deploy without keys"
+    },
+    {
+      "id": "s05-ad-003",
+      "kind": "decision",
+      "decision": "AD-003",
+      "notes": [
+        "The decision, and the alternative you will be tempted by: stored keys."
+      ],
+      "title": "GitHub Actions OIDC, scoped to one repository and branch",
+      "problem": "The workflow must deploy to AWS without a secret that could leak.",
+      "choice": "Let the workflow assume a role through GitHub OIDC, with a trust policy scoped to one repository and one branch.",
+      "alternative": "Long-lived IAM user keys stored as GitHub secrets.",
+      "tradeoff": "The trust policy must match the token, or deploys fail (inference).",
+      "change": "Moving to another CI system.",
+      "claims": []
+    },
+    {
+      "id": "s06-ad-004",
+      "kind": "decision",
+      "decision": "AD-004",
+      "notes": [
+        "A small but real decision: one provider per URL per account (C-13)."
+      ],
+      "title": "Reuse an existing OIDC provider",
+      "problem": "An account can hold only one OIDC provider for GitHub's URL.",
+      "choice": "Pass the existing provider's ARN as a parameter instead of creating a second one.",
+      "alternative": "Always create the provider in the stack.",
+      "tradeoff": "One more parameter to supply.",
+      "change": "Starting in a fresh account.",
+      "claims": [
+        "C-13"
+      ]
+    },
+    {
+      "id": "s07-oidc-trust-and-the-sub-condition-answer",
+      "kind": "concept",
+      "concept": "oidc-trust-and-the-sub-condition",
+      "part": "answer",
+      "notes": [
+        "The hotel desk and the day key. Say where it stops."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s08-oidc-trust-and-the-sub-condition-how",
+      "kind": "concept",
+      "concept": "oidc-trust-and-the-sub-condition",
+      "part": "how",
+      "notes": [
+        "Four steps from workflow permission to a short-lived token and temporary credentials."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s08a-figure",
+      "kind": "figure",
+      "figure": "no-stored-key",
+      "notes": [
+        "Token out, trust policy check, temporary credentials back.",
+        "End on the point of the slide: nothing long lived is stored in GitHub."
+      ],
+      "title": "A day key, not a house key"
+    },
+    {
+      "id": "s09-code",
+      "kind": "code",
+      "title": "The trust policy in the template",
+      "code": {
+        "file": "infrastructure/site.yaml",
+        "start": "  # Trust: only this repository and branch can assume the role",
+        "end": "      # Least privilege",
+        "text": "  # Trust: only this repository and branch can assume the role (the sub condition limits who may assume it).\n  DeployRole:\n    Type: AWS::IAM::Role\n    Properties:\n      RoleName: !Sub \"${ProjectName}-deploy\"\n      AssumeRolePolicyDocument:\n        Version: \"2012-10-17\"\n        Statement:\n          - Effect: Allow\n            Action: sts:AssumeRoleWithWebIdentity\n            Principal:\n              Federated: !If\n                - CreateOidcProvider\n                - !Ref GitHubOidcProvider\n                - !Ref ExistingGitHubOidcProviderArn\n            Condition:\n              StringEquals:\n                \"token.actions.githubusercontent.com:aud\": sts.amazonaws.com\n                \"token.actions.githubusercontent.com:sub\": !Sub \"repo:${GitHubRepository}:ref:refs/heads/${GitHubBranch}\"",
+        "lines": [
+          204,
+          222
+        ],
+        "lang": "yaml"
+      },
+      "bullets": [
+        "Use sts.amazonaws.com as the audience for the official action (C-38).",
+        "The sub condition names one repository and one branch (C-12, R-03).",
+        "If an existing provider ARN is given it is reused, otherwise one is created (C-13)."
+      ],
+      "notes": [
+        "Read the sub line aloud, with a placeholder repository."
+      ],
+      "claims": [
+        "C-12",
+        "C-13",
+        "C-38",
+        "R-03"
+      ]
+    },
+    {
+      "id": "s10-oidc-trust-and-the-sub-condition-traps",
+      "kind": "concept",
+      "concept": "oidc-trust-and-the-sub-condition",
+      "part": "traps",
+      "notes": [
+        "Two failures and two myths."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s11-least-privilege-deploy-role-answer",
+      "kind": "concept",
+      "concept": "least-privilege-deploy-role",
+      "part": "answer",
+      "notes": [
+        "A courier with a key to one mailbox."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s12-code",
+      "kind": "code",
+      "title": "The role's permissions",
+      "code": {
+        "file": "infrastructure/site.yaml",
+        "start": "      # Least privilege",
+        "end": "Outputs:",
+        "text": "      # Least privilege (R-02, untested): the policy names only this bucket and this distribution.\n      Policies:\n        - PolicyName: deploy-site\n          PolicyDocument:\n            Version: \"2012-10-17\"\n            Statement:\n              - Sid: ListSiteBucket\n                Effect: Allow\n                Action: s3:ListBucket\n                Resource: !GetAtt SiteBucket.Arn\n              - Sid: WriteSiteObjects\n                Effect: Allow\n                # s3:GetObject is not granted: an upload sync should need only list, put and delete (UNVERIFIED, confirm in an Owner run).\n                Action:\n                  - s3:PutObject\n                  - s3:DeleteObject\n                Resource: !Sub \"${SiteBucket.Arn}/*\"\n              - Sid: RefreshCdnCache\n                Effect: Allow\n                Action: cloudfront:CreateInvalidation\n                Resource: !Sub \"arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Distribution}\"",
+        "lines": [
+          223,
+          243
+        ],
+        "lang": "yaml"
+      },
+      "bullets": [
+        "List the bucket, write its objects (put and delete only), refresh the cache: three statements.",
+        "No other service, bucket or distribution is named (R-02). Reading objects is not granted; to confirm in an Owner run.",
+        "The invalidation action name is still to be verified (UNVERIFIED)."
+      ],
+      "notes": [
+        "Count the statements: three."
+      ],
+      "claims": [
+        "R-02"
+      ]
+    },
+    {
+      "id": "s13-scene",
+      "kind": "scene",
+      "scene": "system",
+      "notes": [
+        "The same map, seen through permissions."
+      ],
+      "concept": true,
+      "lens": "security",
+      "title": "Who can do what"
+    },
+    {
+      "id": "s14-least-privilege-deploy-role-traps",
+      "kind": "concept",
+      "concept": "least-privilege-deploy-role",
+      "part": "traps",
+      "notes": [
+        "One failure mode to confirm in an Owner run, and one myth."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s15-text",
+      "kind": "text",
+      "title": "Limits and what is not tested",
+      "kicker": "Limits",
+      "bullets": [
+        "No deploy has run; the deploy role and trust policy are untested.",
+        "The workflow trigger branch and the trust policy branch must match, or the deploy fails.",
+        "The exact IAM action for the cache refresh and the GitHub action versions are not sourced yet."
+      ],
+      "notes": [
+        "The honest close."
+      ],
+      "claims": []
+    },
+    {
+      "id": "s99-recap",
+      "kind": "recap",
+      "title": "Recap",
+      "bullets": [
+        "A workflow gets a short-lived token (C-40); no long-lived key sits in GitHub secrets (C-10).",
+        "The sub condition limits who can assume the role (C-12); we scope it to one repository and branch (R-03).",
+        "In this design the role can only write to this bucket and refresh the cache (R-02, to be tested)."
+      ],
+      "teaser": "Next, the last video: what it costs, how to check the design, and how to delete it.",
+      "notes": [
+        "Check question: what happens if the sub condition names a different branch?"
+      ],
+      "claims": [
+        "C-10",
+        "C-12",
+        "C-40",
+        "R-02",
+        "R-03"
+      ]
+    }
+  ]
+}

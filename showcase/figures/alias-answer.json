@@ -1,0 +1,37 @@
+{
+  "id": "alias-answer",
+  "type": "illustration",
+  "file": "alias-answer.svg",
+  "alt": "A visitor asks the Route 53 public hosted zone where your domain lives. An alias record on your domain points by arrow at your CloudFront distribution. A note says it works for the root domain, unlike a CNAME.",
+  "caption": "DNS answers with an alias record that points straight at the distribution.",
+  "origin": "own",
+  "steps": [
+    {
+      "t": "The visitor asks DNS",
+      "x": "A visitor's browser asks DNS where your domain lives; DNS routes the request to the CloudFront location that can best serve it.",
+      "claims": [
+        "C-19"
+      ]
+    },
+    {
+      "t": "An alias record answers",
+      "x": "In your public hosted zone, an alias record on your domain points at the CloudFront distribution.",
+      "claims": [
+        "C-15",
+        "C-16"
+      ]
+    },
+    {
+      "t": "Why an alias",
+      "x": "Unlike a CNAME, an alias record works for the root domain.",
+      "claims": [
+        "C-15"
+      ]
+    }
+  ],
+  "claims": [
+    "C-15",
+    "C-16",
+    "C-19"
+  ]
+}

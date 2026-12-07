@@ -1,0 +1,257 @@
+{
+  "id": "oac-vs-oai-and-website-endpoints",
+  "title": "OAC, OAI and the website endpoint",
+  "nodes": [
+    {
+      "id": "cdn",
+      "icon": "cloudfront",
+      "x": 80,
+      "y": 230,
+      "s": 72,
+      "label": "CloudFront",
+      "sub": "your distribution",
+      "tip": [
+        "CloudFront",
+        "Sends authenticated requests to the S3 origin."
+      ]
+    },
+    {
+      "id": "bucket",
+      "icon": "s3",
+      "x": 780,
+      "y": 230,
+      "s": 72,
+      "label": "Regular bucket",
+      "sub": "private S3 origin",
+      "tip": [
+        "The S3 origin",
+        "Must be a regular bucket, not one configured as a website endpoint."
+      ]
+    },
+    {
+      "id": "oac",
+      "box": true,
+      "x": 330,
+      "y": 90,
+      "w": 200,
+      "h": 72,
+      "label": "OAC",
+      "sub": "the recommended way",
+      "tip": [
+        "Origin access control",
+        "AWS recommends it. Supports all Regions, SSE-KMS and dynamic requests (PUT, DELETE)."
+      ]
+    },
+    {
+      "id": "oai",
+      "box": true,
+      "x": 330,
+      "y": 430,
+      "w": 200,
+      "h": 72,
+      "label": "OAI",
+      "sub": "the older way",
+      "tip": [
+        "Origin access identity",
+        "The older option. It does not support all of these, or needs workarounds."
+      ]
+    },
+    {
+      "id": "web",
+      "box": true,
+      "x": 600,
+      "y": 430,
+      "w": 240,
+      "h": 72,
+      "label": "Website endpoint",
+      "sub": "cannot use OAC",
+      "tip": [
+        "S3 website endpoint",
+        "A bucket configured as a website. OAC does not work with it."
+      ]
+    }
+  ],
+  "edges": {
+    "o1": {
+      "pts": [
+        [
+          152,
+          258
+        ],
+        [
+          250,
+          258
+        ],
+        [
+          250,
+          126
+        ],
+        [
+          330,
+          126
+        ]
+      ],
+      "label": "signed request",
+      "at": [
+        250,
+        190
+      ]
+    },
+    "o2": {
+      "pts": [
+        [
+          530,
+          126
+        ],
+        [
+          816,
+          126
+        ],
+        [
+          816,
+          222
+        ]
+      ],
+      "dash": true
+    },
+    "o3": {
+      "pts": [
+        [
+          430,
+          168
+        ],
+        [
+          430,
+          300
+        ],
+        [
+          720,
+          300
+        ],
+        [
+          720,
+          424
+        ]
+      ],
+      "label": "needs a regular bucket",
+      "at": [
+        575,
+        300
+      ]
+    }
+  },
+  "variants": {
+    "main": {
+      "label": "OAC, OAI and the website endpoint",
+      "chip": "OAC vs OAI",
+      "steps": [
+        {
+          "t": "Two ways to reach a private bucket",
+          "x": "CloudFront can send authenticated requests to an S3 origin with origin access control (OAC) or origin access identity (OAI).",
+          "focus": [
+            "cdn",
+            "oac",
+            "oai",
+            "bucket"
+          ],
+          "moves": [
+            {
+              "e": "o1",
+              "label": "signed request"
+            }
+          ],
+          "claims": [
+            "C-01"
+          ],
+          "src": [
+            {
+              "label": "CloudFront: restrict access to an S3 origin",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+            }
+          ]
+        },
+        {
+          "t": "AWS recommends OAC",
+          "x": "OAC supports S3 buckets in all Regions, SSE-KMS encryption and dynamic requests (PUT, DELETE). OAI does not support these, or needs workarounds.",
+          "focus": [
+            "oac",
+            "oai"
+          ],
+          "badges": [
+            {
+              "n": "oac",
+              "text": "recommended"
+            },
+            {
+              "n": "oai",
+              "text": "older"
+            }
+          ],
+          "claims": [
+            "C-01",
+            "C-02"
+          ],
+          "src": [
+            {
+              "label": "CloudFront: restrict access to an S3 origin",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+            }
+          ]
+        },
+        {
+          "t": "A website endpoint cannot use OAC",
+          "x": "The S3 origin must be a regular bucket, not one configured as a website endpoint.",
+          "focus": [
+            "oac",
+            "web"
+          ],
+          "moves": [
+            {
+              "e": "o3",
+              "blocked": true,
+              "label": "website endpoint"
+            }
+          ],
+          "claims": [
+            "C-05"
+          ],
+          "src": [
+            {
+              "label": "CloudFront: restrict access to an S3 origin",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+            }
+          ]
+        },
+        {
+          "t": "Check Object Ownership",
+          "x": "S3 Object Ownership must be Bucket owner enforced, which is the default for new buckets. AWS allows Bucket owner preferred if you require ACLs.",
+          "focus": [
+            "bucket"
+          ],
+          "badges": [
+            {
+              "n": "bucket",
+              "text": "Bucket owner enforced"
+            }
+          ],
+          "claims": [
+            "C-05"
+          ],
+          "src": [
+            {
+              "label": "CloudFront: restrict access to an S3 origin",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "src": [
+    {
+      "label": "CloudFront: restrict access to an S3 origin",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+    }
+  ],
+  "hint": "Press Play, or use the arrow keys."
+}

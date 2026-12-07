@@ -4,7 +4,7 @@
   "service": "Amazon CloudFront",
   "video": "cloudfront",
   "tagline": "A cache hit is answered from a copy nearby; a miss has to go further, and the answer is kept for next time.",
-  "answer": "CloudFront answers from a cached copy at the location that can best serve the visitor, typically the nearest, when it has one (a hit). When it does not, it asks a bigger regional cache, and then your origin, and keeps the answer for the next visitor.",
+  "answer": "CloudFront answers from a cached copy at the location that can best serve the visitor, typically the nearest, when it has one (a hit). When it does not, it typically asks a bigger regional cache, and then your origin, and keeps the answer for the next visitor.",
   "analogy": {
     "text": "A neighbourhood shop, a regional warehouse and the factory. The shop sells from its shelf; if it has run out it asks the warehouse; only if the warehouse has none does anyone phone the factory.",
     "limits": "Shops restock on a schedule you do not control. A cache keeps an object until it expires, is evicted or is invalidated."
@@ -23,7 +23,7 @@
       "title": "Regional hit",
       "text": "If the edge location does not have it, it typically asks the nearest regional edge cache, which has a larger cache so objects stay there longer.",
       "scene": "cloudfront/regional",
-      "step": 0,
+      "step": 2,
       "claims": [
         "C-20"
       ]
@@ -32,7 +32,7 @@
       "title": "Miss",
       "text": "If neither has it, CloudFront forwards the request to the origin. The object comes back through the regional cache to the edge location and is cached in both.",
       "scene": "cloudfront/miss",
-      "step": 0,
+      "step": 2,
       "claims": [
         "C-21"
       ]
@@ -94,7 +94,9 @@
     "C-22",
     "C-23",
     "C-24",
-    "C-28"
+    "C-26",
+    "C-28",
+    "C-45"
   ],
   "sources": [
     {

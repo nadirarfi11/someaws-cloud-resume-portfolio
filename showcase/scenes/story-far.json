@@ -1,0 +1,79 @@
+{
+ "id": "story-far",
+ "title": "Your page lives in one place",
+ "nodes": [
+  {
+   "id": "visitor",
+   "x": 40,
+   "y": 230,
+   "label": "The recruiter",
+   "sub": "maybe far away",
+   "tip": [
+    "The recruiter",
+    "maybe far away"
+   ],
+   "icon": "client",
+   "s": 72
+  },
+  {
+   "id": "origin",
+   "icon": "s3",
+   "x": 850,
+   "y": 230,
+   "s": 72,
+   "label": "Your files",
+   "sub": "one place",
+   "tip": [
+    "Your files",
+    "They live in one place."
+   ]
+  }
+ ],
+ "edges": {
+  "far": {
+   "pts": [
+    [
+     112,
+     266
+    ],
+    [
+     850,
+     266
+    ]
+   ],
+   "label": "a long trip across the world (no snacks)",
+   "at": [
+    480,
+    236
+   ]
+  }
+ },
+ "variants": {
+  "main": {
+   "label": "Your page lives in one place",
+   "chip": "Story",
+   "steps": [
+    {
+     "t": "The trip",
+     "x": "Every trip across the world costs time, and visitors do not wait long. How do you bring your page closer?",
+     "focus": [
+      "visitor",
+      "origin"
+     ],
+     "reveal": [
+      "visitor",
+      "origin",
+      "far"
+     ],
+     "moves": [
+      {
+       "e": "far",
+       "label": "a long trip across the world (no snacks)"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "hint": "Press Play, or use the arrow keys."
+}

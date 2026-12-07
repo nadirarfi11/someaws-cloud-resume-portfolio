@@ -13,6 +13,8 @@
     {
       "title": "Two options",
       "text": "CloudFront can send authenticated requests to an S3 origin with OAC or OAI.",
+      "scene": "oac-vs-oai-and-website-endpoints",
+      "step": 0,
       "claims": [
         "C-01"
       ]
@@ -20,6 +22,8 @@
     {
       "title": "AWS recommends OAC",
       "text": "OAC supports buckets in all Regions, SSE-KMS and PUT and DELETE requests.",
+      "scene": "oac-vs-oai-and-website-endpoints",
+      "step": 1,
       "claims": [
         "C-02"
       ]
@@ -27,6 +31,8 @@
     {
       "title": "A website endpoint cannot use OAC",
       "text": "The origin must be a regular bucket. If you configure the bucket as a website, you lose OAC.",
+      "scene": "oac-vs-oai-and-website-endpoints",
+      "step": 2,
       "claims": [
         "C-05"
       ]

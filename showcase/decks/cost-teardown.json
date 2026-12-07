@@ -1,0 +1,140 @@
+{
+  "id": "cost-teardown",
+  "title": "What It Costs, How to Delete It",
+  "playlist": "Your Personal Resume Website on AWS",
+  "episode": 5,
+  "minutes": 8,
+  "slides": [
+    {
+      "id": "s01-title",
+      "kind": "title",
+      "title": "What It Costs, How to Delete It",
+      "kicker": "Video 5 of 5 · Your Personal Resume Website on AWS",
+      "bullets": [
+        "Check the design against the six pillars, see what it costs, and take it down."
+      ],
+      "notes": [
+        "Last video: three questions. Cost, soundness, removal."
+      ]
+    },
+    {
+      "id": "s02-text",
+      "kind": "text",
+      "title": "The question",
+      "kicker": "The problem",
+      "bullets": [
+        "What does a small site cost, is the design sound, and how do you remove it?",
+        "ACM certificates are free by default (C-58), alias records to CloudFront are not charged (C-43), and CloudFront has a Free plan (C-56)."
+      ],
+      "notes": [
+        "Answer first, then show the numbers as an estimate."
+      ],
+      "claims": [
+        "C-43",
+        "C-56",
+        "C-58"
+      ]
+    },
+    {
+      "id": "s03-scene",
+      "kind": "scene",
+      "scene": "cost",
+      "notes": [
+        "Change the numbers: visits, page weight, cache hit ratio. Which line dominates?",
+        "An estimate from AWS public prices, never a bill."
+      ],
+      "concept": false,
+      "title": "What it would cost"
+    },
+    {
+      "id": "s04-scene",
+      "kind": "scene",
+      "scene": "system",
+      "notes": [
+        "Now step back: the six Well-Architected pillars. Say clearly that no pillar review has been done."
+      ],
+      "concept": false,
+      "lens": "pillars",
+      "title": "The six pillars"
+    },
+    {
+      "id": "s04a-scene",
+      "kind": "scene",
+      "scene": "system",
+      "notes": [
+        "Walk the deploy once, then name the two ideas: a token, and a trust policy."
+      ],
+      "concept": false,
+      "lens": "deploy",
+      "title": "The whole deploy, one more time"
+    },
+    {
+      "id": "s05-figure",
+      "kind": "figure",
+      "figure": "no-stored-key",
+      "notes": [
+        "Token out, trust policy check, temporary credentials back.",
+        "End on the point of the slide: nothing long lived is stored in GitHub."
+      ],
+      "title": "The security pillar in one picture"
+    },
+    {
+      "id": "s06-text",
+      "kind": "text",
+      "title": "Teardown",
+      "kicker": "Removing it",
+      "bullets": [
+        "The teardown steps are still being researched and written.",
+        "The bucket has versioning on, so deleting the stack can fail until old versions are removed (found in review, to be verified)."
+      ],
+      "notes": [
+        "Do not read out steps that are not sourced. Say it is being written."
+      ],
+      "claims": []
+    },
+    {
+      "id": "s07-text",
+      "kind": "text",
+      "title": "Limits and what is not tested",
+      "kicker": "Limits",
+      "bullets": [
+        "Cost is an estimate from AWS list prices with stated assumptions; no real bill exists (R-09).",
+        "The CloudFront Free plan terms can change; check them before you choose it (C-56).",
+        "No Well-Architected review has been done."
+      ],
+      "notes": [
+        "The honest close."
+      ],
+      "claims": [
+        "C-56",
+        "R-09"
+      ]
+    },
+    {
+      "id": "s99-recap",
+      "kind": "recap",
+      "title": "Recap",
+      "bullets": [
+        "A small static site costs little: certificate free (C-58), alias queries free (C-43), a hosted zone listed at $0.50 a month (C-42).",
+        "The six pillars give you a checklist, not a score (C-48 to C-53).",
+        "Removing it cleanly needs a written teardown (R-06)."
+      ],
+      "teaser": "That is the playlist. You can now explain each part of this design.",
+      "notes": [
+        "Point to the source code on the project page."
+      ],
+      "claims": [
+        "C-42",
+        "C-43",
+        "C-48",
+        "C-49",
+        "C-50",
+        "C-51",
+        "C-52",
+        "C-53",
+        "C-58",
+        "R-06"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+ "id": "analogy-hotel",
+ "title": "A day key, not a master key",
+ "zones": [
+  {
+   "x": 20,
+   "y": 50,
+   "w": 960,
+   "h": 160,
+   "color": "#F5A623",
+   "label": "In real life",
+   "id": "zone-real"
+  },
+  {
+   "x": 20,
+   "y": 250,
+   "w": 960,
+   "h": 240,
+   "color": "#8C4FFF",
+   "label": "On AWS",
+   "id": "zone-aws"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "real-1",
+   "box": true,
+   "x": 65,
+   "y": 95,
+   "w": 230,
+   "h": 84,
+   "label": "🎫 A valid booking",
+   "sub": "proves who you are",
+   "tip": [
+    "🎫 A valid booking",
+    "proves who you are"
+   ]
+  },
+  {
+   "id": "aws-1",
+   "box": true,
+   "x": 65,
+   "y": 305,
+   "w": 230,
+   "h": 84,
+   "label": "GitHub's token",
+   "sub": "short-lived, for one run",
+   "tip": [
+    "GitHub's token",
+    "short-lived, for one run"
+   ]
+  },
+  {
+   "id": "real-2",
+   "box": true,
+   "x": 385,
+   "y": 95,
+   "w": 230,
+   "h": 84,
+   "label": "🛎️ The front desk",
+   "sub": "checks the booking",
+   "tip": [
+    "🛎️ The front desk",
+    "checks the booking"
+   ]
+  },
+  {
+   "id": "aws-2",
+   "icon": "iam",
+   "x": 464,
+   "y": 305,
+   "s": 72,
+   "label": "AWS checks the trust policy",
+   "sub": "this repository, this branch",
+   "tip": [
+    "AWS checks the trust policy",
+    "this repository, this branch"
+   ]
+  },
+  {
+   "id": "real-3",
+   "box": true,
+   "x": 705,
+   "y": 95,
+   "w": 230,
+   "h": 84,
+   "label": "🔑 A day key",
+   "sub": "one room, stops tonight",
+   "tip": [
+    "🔑 A day key",
+    "one room, stops tonight"
+   ]
+  },
+  {
+   "id": "aws-3",
+   "icon": "iam",
+   "x": 784,
+   "y": 305,
+   "s": 72,
+   "label": "Temporary credentials",
+   "sub": "for the deploy role only",
+   "tip": [
+    "Temporary credentials",
+    "for the deploy role only"
+   ]
+  }
+ ],
+ "edges": {
+  "link-1": {
+   "pts": [
+    [
+     180,
+     181
+    ],
+    [
+     180,
+     300
+    ]
+   ],
+   "label": "is",
+   "at": [
+    202,
+    240
+   ]
+  },
+  "link-2": {
+   "pts": [
+    [
+     500,
+     181
+    ],
+    [
+     500,
+     300
+    ]
+   ],
+   "label": "is",
+   "at": [
+    522,
+    240
+   ]
+  },
+  "link-3": {
+   "pts": [
+    [
+     820,
+     181
+    ],
+    [
+     820,
+     300
+    ]
+   ],
+   "label": "is",
+   "at": [
+    842,
+    240
+   ]
+  }
+ },
+ "variants": {
+  "main": {
+   "label": "A day key, not a master key",
+   "chip": "Compare",
+   "steps": [
+    {
+     "t": "The booking",
+     "x": "GitHub creates a short-lived token for the run and shows it to AWS. No AWS key is stored in GitHub.",
+     "focus": [
+      "real-1",
+      "aws-1"
+     ],
+     "reveal": [
+      "real-1",
+      "aws-1",
+      "link-1",
+      "zone-real",
+      "zone-aws"
+     ],
+     "claims": [
+      "C-10"
+     ]
+    },
+    {
+     "t": "The front desk · The day key",
+     "x": "The role's trust policy accepts the token from one repository and one branch. AWS hands out temporary credentials that expire.",
+     "focus": [
+      "real-2",
+      "aws-2",
+      "real-3",
+      "aws-3"
+     ],
+     "reveal": [
+      "real-2",
+      "aws-2",
+      "link-2",
+      "real-3",
+      "aws-3",
+      "link-3"
+     ],
+     "claims": [
+      "C-10",
+      "C-12"
+     ]
+    }
+   ]
+  }
+ },
+ "hint": "Press Play, or use the arrow keys."
+}

@@ -1,0 +1,166 @@
+{
+ "id": "analogy-alias",
+ "title": "A forwarding note, or answering yourself",
+ "zones": [
+  {
+   "x": 20,
+   "y": 50,
+   "w": 960,
+   "h": 160,
+   "color": "#F5A623",
+   "label": "In real life",
+   "id": "zone-real"
+  },
+  {
+   "x": 20,
+   "y": 250,
+   "w": 960,
+   "h": 240,
+   "color": "#8C4FFF",
+   "label": "On AWS",
+   "id": "zone-aws"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "real-1",
+   "box": true,
+   "x": 145,
+   "y": 95,
+   "w": 230,
+   "h": 84,
+   "label": "📝 A forwarding note",
+   "sub": "'ask that other name'",
+   "tip": [
+    "📝 A forwarding note",
+    "'ask that other name'"
+   ]
+  },
+  {
+   "id": "aws-1",
+   "box": true,
+   "x": 145,
+   "y": 305,
+   "w": 230,
+   "h": 84,
+   "label": "CNAME",
+   "sub": "points to another name",
+   "tip": [
+    "CNAME",
+    "points to another name"
+   ]
+  },
+  {
+   "id": "real-2",
+   "box": true,
+   "x": 625,
+   "y": 95,
+   "w": 230,
+   "h": 84,
+   "label": "🗣️ Answering yourself",
+   "sub": "with the real address",
+   "tip": [
+    "🗣️ Answering yourself",
+    "with the real address"
+   ]
+  },
+  {
+   "id": "aws-2",
+   "icon": "route53",
+   "x": 704,
+   "y": 305,
+   "s": 72,
+   "label": "Alias record",
+   "sub": "answers with CloudFront's address",
+   "tip": [
+    "Alias record",
+    "answers with CloudFront's address"
+   ]
+  }
+ ],
+ "edges": {
+  "link-1": {
+   "pts": [
+    [
+     260,
+     181
+    ],
+    [
+     260,
+     300
+    ]
+   ],
+   "label": "is",
+   "at": [
+    282,
+    240
+   ]
+  },
+  "link-2": {
+   "pts": [
+    [
+     740,
+     181
+    ],
+    [
+     740,
+     300
+    ]
+   ],
+   "label": "is",
+   "at": [
+    762,
+    240
+   ]
+  }
+ },
+ "variants": {
+  "main": {
+   "label": "A forwarding note, or answering yourself",
+   "chip": "Compare",
+   "steps": [
+    {
+     "t": "The forwarding note",
+     "x": "A CNAME says: go and ask that other name. It does not work for the bare domain.",
+     "focus": [
+      "real-1",
+      "aws-1"
+     ],
+     "reveal": [
+      "real-1",
+      "aws-1",
+      "link-1",
+      "zone-real",
+      "zone-aws"
+     ],
+     "claims": [
+      "C-15"
+     ]
+    },
+    {
+     "t": "Answering yourself",
+     "x": "An alias record lets your own domain answer with CloudFront's address. It works at the domain root.",
+     "focus": [
+      "real-2",
+      "aws-2"
+     ],
+     "reveal": [
+      "real-2",
+      "aws-2",
+      "link-2"
+     ],
+     "claims": [
+      "C-15"
+     ]
+    }
+   ]
+  }
+ },
+ "hint": "Press Play, or use the arrow keys.",
+ "src": [
+  {
+   "label": "Route 53: routing traffic to CloudFront",
+   "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-to-cloudfront-distribution.html"
+  }
+ ]
+}

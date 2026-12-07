@@ -1,0 +1,597 @@
+{
+  "id": "cloudfront",
+  "title": "Inside CloudFront",
+  "nodes": [
+    {
+      "id": "visitor",
+      "icon": "client",
+      "x": 50,
+      "y": 250,
+      "s": 72,
+      "label": "Visitor",
+      "sub": "asks for the page",
+      "tip": [
+        "Visitor",
+        "Asks for your page."
+      ]
+    },
+    {
+      "id": "pop",
+      "cache": true,
+      "x": 270,
+      "y": 170,
+      "w": 210,
+      "h": 240,
+      "label": "Edge location",
+      "sub": "closest to the visitor",
+      "tip": [
+        "Edge location (POP)",
+        "A CloudFront location close to visitors. DNS routes each request to the one that can best serve it, typically the nearest."
+      ]
+    },
+    {
+      "id": "reg",
+      "cache": true,
+      "x": 540,
+      "y": 170,
+      "w": 210,
+      "h": 240,
+      "label": "Regional edge cache",
+      "sub": "a bigger shared cache",
+      "tip": [
+        "Regional edge cache",
+        "Sits between the edge locations and your origin. It has a larger cache, so objects stay there longer, even when they are no longer popular enough to stay at an edge location."
+      ]
+    },
+    {
+      "id": "origin",
+      "icon": "s3",
+      "x": 820,
+      "y": 250,
+      "s": 72,
+      "label": "Your bucket",
+      "sub": "the origin",
+      "tip": [
+        "Origin: your S3 bucket",
+        "Where the real file lives. CloudFront goes here when no cache has the file, or when a cached copy has expired and needs checking."
+      ]
+    }
+  ],
+  "edges": {
+    "c1": {
+      "pts": [
+        [
+          122,
+          286
+        ],
+        [
+          270,
+          286
+        ]
+      ]
+    },
+    "c2": {
+      "pts": [
+        [
+          480,
+          286
+        ],
+        [
+          540,
+          286
+        ]
+      ]
+    },
+    "c3": {
+      "pts": [
+        [
+          750,
+          286
+        ],
+        [
+          820,
+          286
+        ]
+      ]
+    }
+  },
+  "variants": {
+    "edge": {
+      "label": "Hit at the edge",
+      "chip": "Edge hit",
+      "cache": {
+        "pop": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "reg": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "steps": [
+        {
+          "t": "A visitor asks for your page",
+          "x": "DNS routes the request to the CloudFront edge location that can best serve it, typically the nearest one.",
+          "focus": [
+            "visitor",
+            "pop"
+          ],
+          "moves": [
+            {
+              "e": "c1",
+              "label": "request"
+            }
+          ],
+          "claims": [
+            "C-19"
+          ]
+        },
+        {
+          "t": "CloudFront checks its cache",
+          "x": "The edge location looks in its cache for the page. It is already there.",
+          "focus": [
+            "pop"
+          ],
+          "pulse": [
+            "pop"
+          ],
+          "claims": [
+            "C-19"
+          ]
+        },
+        {
+          "t": "Served straight away",
+          "x": "CloudFront returns the page right away. Nobody else is asked: not the regional cache, and not your bucket.",
+          "focus": [
+            "pop",
+            "visitor"
+          ],
+          "moves": [
+            {
+              "e": "c1",
+              "back": true,
+              "label": "page"
+            }
+          ],
+          "dimmed": [
+            "reg",
+            "origin"
+          ],
+          "claims": [
+            "C-19"
+          ]
+        }
+      ],
+      "deeper": [
+        "This is the case where the page is already waiting at the nearest location.",
+        "Each edge location keeps its own cache, so the first visitor near a new location may still need the next step."
+      ],
+      "deeperClaims": [
+        [
+          "C-19"
+        ],
+        [
+          "C-20"
+        ]
+      ]
+    },
+    "regional": {
+      "label": "Hit at the regional cache",
+      "chip": "Regional hit",
+      "cache": {
+        "pop": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reg": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "steps": [
+        {
+          "t": "A visitor asks for your page",
+          "x": "DNS routes the request to the CloudFront edge location that can best serve it, typically the nearest one.",
+          "focus": [
+            "visitor",
+            "pop"
+          ],
+          "moves": [
+            {
+              "e": "c1",
+              "label": "request"
+            }
+          ],
+          "claims": [
+            "C-19"
+          ]
+        },
+        {
+          "t": "Not in the edge cache",
+          "x": "The edge location checks its cache and the page isn't there. It typically goes to the nearest regional edge cache.",
+          "focus": [
+            "pop",
+            "reg"
+          ],
+          "pulse": [
+            "pop"
+          ],
+          "moves": [
+            {
+              "e": "c2",
+              "label": "request"
+            }
+          ],
+          "claims": [
+            "C-20"
+          ]
+        },
+        {
+          "t": "The regional cache has it",
+          "x": "The regional edge cache is larger, so objects stay there longer. It has the page.",
+          "focus": [
+            "reg"
+          ],
+          "pulse": [
+            "reg"
+          ],
+          "claims": [
+            "C-20"
+          ]
+        },
+        {
+          "t": "Back to the visitor",
+          "x": "The page goes back to the edge location, which adds it to its own cache for next time, and CloudFront sends it to the visitor. Your bucket was never asked.",
+          "focus": [
+            "reg",
+            "pop",
+            "visitor"
+          ],
+          "moves": [
+            {
+              "e": "c2",
+              "back": true,
+              "label": "page"
+            },
+            {
+              "e": "c1",
+              "back": true,
+              "label": "page"
+            }
+          ],
+          "fill": [
+            "pop"
+          ],
+          "dimmed": [
+            "origin"
+          ],
+          "claims": [
+            "C-19",
+            "C-21"
+          ]
+        }
+      ],
+      "deeper": [
+        "Regional edge caches exist so more of your content stays close to viewers, even when it isn't popular enough to stay at an edge location."
+      ],
+      "deeperClaims": [
+        [
+          "C-20"
+        ]
+      ]
+    },
+    "miss": {
+      "label": "Miss everywhere",
+      "chip": "Miss",
+      "cache": {
+        "pop": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reg": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "steps": [
+        {
+          "t": "A visitor asks for your page",
+          "x": "DNS routes the request to the CloudFront edge location that can best serve it, typically the nearest one.",
+          "focus": [
+            "visitor",
+            "pop"
+          ],
+          "moves": [
+            {
+              "e": "c1",
+              "label": "request"
+            }
+          ],
+          "claims": [
+            "C-19"
+          ]
+        },
+        {
+          "t": "Not in the edge cache",
+          "x": "The edge location checks its cache and the page isn't there. It typically goes to the nearest regional edge cache.",
+          "focus": [
+            "pop",
+            "reg"
+          ],
+          "pulse": [
+            "pop"
+          ],
+          "moves": [
+            {
+              "e": "c2",
+              "label": "request"
+            }
+          ],
+          "claims": [
+            "C-20"
+          ]
+        },
+        {
+          "t": "Not in the regional cache either",
+          "x": "CloudFront compares the request with your distribution's settings and forwards it to the origin, here your S3 bucket.",
+          "focus": [
+            "reg",
+            "origin"
+          ],
+          "pulse": [
+            "reg"
+          ],
+          "moves": [
+            {
+              "e": "c3",
+              "label": "request"
+            }
+          ],
+          "claims": [
+            "C-21"
+          ]
+        },
+        {
+          "t": "The bucket sends the page",
+          "x": "Your origin sends the page back to the regional edge cache.",
+          "focus": [
+            "origin",
+            "reg"
+          ],
+          "moves": [
+            {
+              "e": "c3",
+              "back": true,
+              "label": "page"
+            }
+          ],
+          "fill": [
+            "reg"
+          ],
+          "claims": [
+            "C-21"
+          ]
+        },
+        {
+          "t": "Served, and remembered",
+          "x": "As soon as the first byte arrives, CloudFront begins forwarding the page to the visitor. It also adds the page to the cache, so it can be answered from the cache next time.",
+          "focus": [
+            "reg",
+            "pop",
+            "visitor"
+          ],
+          "moves": [
+            {
+              "e": "c2",
+              "back": true,
+              "label": "page"
+            },
+            {
+              "e": "c1",
+              "back": true,
+              "label": "page"
+            }
+          ],
+          "fill": [
+            "pop"
+          ],
+          "claims": [
+            "C-19",
+            "C-21"
+          ]
+        }
+      ],
+      "deeper": [
+        "When the origin is an S3 bucket and the best regional edge cache is in the same AWS Region as the bucket, the edge location skips the regional cache and goes straight to the bucket.",
+        "Requests that change things (PUT, POST, PATCH, OPTIONS, DELETE) go directly to the origin from the edge locations.",
+        "An invalidation removes an object from both the edge caches and the regional caches before it expires."
+      ],
+      "deeperClaims": [
+        [
+          "C-22"
+        ],
+        [
+          "C-22"
+        ],
+        [
+          "C-23"
+        ]
+      ]
+    },
+    "build": {
+      "label": "Built up one part at a time",
+      "chip": "Build",
+      "cache": {
+        "pop": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "reg": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "steps": [
+        {
+          "t": "A visitor asks for your page",
+          "x": "DNS routes the request to the CloudFront edge location that can best serve it, typically the nearest one.",
+          "focus": [
+            "visitor",
+            "pop"
+          ],
+          "moves": [
+            {
+              "e": "c1",
+              "label": "request"
+            }
+          ],
+          "claims": [
+            "C-19"
+          ],
+          "reveal": [
+            "visitor",
+            "pop",
+            "c1"
+          ]
+        },
+        {
+          "t": "Not in the edge cache",
+          "x": "The edge location checks its cache and the page isn't there. It typically goes to the nearest regional edge cache.",
+          "focus": [
+            "pop",
+            "reg"
+          ],
+          "pulse": [
+            "pop"
+          ],
+          "moves": [
+            {
+              "e": "c2",
+              "label": "request"
+            }
+          ],
+          "claims": [
+            "C-20"
+          ],
+          "reveal": [
+            "reg",
+            "c2"
+          ]
+        },
+        {
+          "t": "Not in the regional cache either",
+          "x": "CloudFront compares the request with your distribution's settings and forwards it to the origin, here your S3 bucket.",
+          "focus": [
+            "reg",
+            "origin"
+          ],
+          "pulse": [
+            "reg"
+          ],
+          "moves": [
+            {
+              "e": "c3",
+              "label": "request"
+            }
+          ],
+          "claims": [
+            "C-21"
+          ],
+          "reveal": [
+            "origin",
+            "c3"
+          ]
+        },
+        {
+          "t": "The bucket sends the page",
+          "x": "Your origin sends the page back to the regional edge cache.",
+          "focus": [
+            "origin",
+            "reg"
+          ],
+          "moves": [
+            {
+              "e": "c3",
+              "back": true,
+              "label": "page"
+            }
+          ],
+          "fill": [
+            "reg"
+          ],
+          "claims": [
+            "C-21"
+          ]
+        },
+        {
+          "t": "Served, and remembered",
+          "x": "As soon as the first byte arrives, CloudFront begins forwarding the page to the visitor. It also adds the page to the cache, so it can be answered from the cache next time.",
+          "focus": [
+            "reg",
+            "pop",
+            "visitor"
+          ],
+          "moves": [
+            {
+              "e": "c2",
+              "back": true,
+              "label": "page"
+            },
+            {
+              "e": "c1",
+              "back": true,
+              "label": "page"
+            }
+          ],
+          "fill": [
+            "pop"
+          ],
+          "claims": [
+            "C-19",
+            "C-21"
+          ]
+        }
+      ],
+      "deeper": [
+        "When the origin is an S3 bucket and the best regional edge cache is in the same AWS Region as the bucket, the edge location skips the regional cache and goes straight to the bucket.",
+        "Requests that change things (PUT, POST, PATCH, OPTIONS, DELETE) go directly to the origin from the edge locations.",
+        "An invalidation removes an object from both the edge caches and the regional caches before it expires."
+      ],
+      "deeperClaims": [
+        [
+          "C-22"
+        ],
+        [
+          "C-22"
+        ],
+        [
+          "C-23"
+        ]
+      ]
+    }
+  },
+  "src": [
+    {
+      "label": "How CloudFront delivers content",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html"
+    }
+  ],
+  "hint": "Choose a case above and press Play, or use the arrow keys."
+}

@@ -1,0 +1,309 @@
+{
+ "id": "story-needs",
+ "title": "Found, fast, trusted",
+ "nodes": [
+  {
+   "id": "need-found",
+   "x": 40,
+   "y": 70,
+   "label": "Found",
+   "sub": "she reaches your page",
+   "tip": [
+    "Found",
+    "she reaches your page"
+   ],
+   "box": true,
+   "w": 260,
+   "h": 84
+  },
+  {
+   "id": "need-fast",
+   "x": 370,
+   "y": 70,
+   "label": "Fast",
+   "sub": "it appears before she gives up",
+   "tip": [
+    "Fast",
+    "it appears before she gives up"
+   ],
+   "box": true,
+   "w": 260,
+   "h": 84
+  },
+  {
+   "id": "need-trusted",
+   "x": 700,
+   "y": 70,
+   "label": "Trusted",
+   "sub": "her browser shows the padlock",
+   "tip": [
+    "Trusted",
+    "her browser shows the padlock"
+   ],
+   "box": true,
+   "w": 260,
+   "h": 84
+  },
+  {
+   "id": "f-dns",
+   "icon": "route53",
+   "x": 90,
+   "y": 260,
+   "s": 72,
+   "label": "Route 53",
+   "sub": "",
+   "tip": [
+    "Route 53",
+    "DNS"
+   ]
+  },
+  {
+   "id": "f-cdn",
+   "icon": "cloudfront",
+   "x": 190,
+   "y": 260,
+   "s": 72,
+   "label": "CloudFront",
+   "sub": "",
+   "tip": [
+    "CloudFront",
+    "CDN"
+   ]
+  },
+  {
+   "id": "s-cdn",
+   "icon": "cloudfront",
+   "x": 420,
+   "y": 260,
+   "s": 72,
+   "label": "CloudFront",
+   "sub": "",
+   "tip": [
+    "CloudFront",
+    "Caches"
+   ]
+  },
+  {
+   "id": "s-s3",
+   "icon": "s3",
+   "x": 520,
+   "y": 260,
+   "s": 72,
+   "label": "S3",
+   "sub": "",
+   "tip": [
+    "S3",
+    "Your private files"
+   ]
+  },
+  {
+   "id": "t-acm",
+   "icon": "acm",
+   "x": 750,
+   "y": 260,
+   "s": 72,
+   "label": "ACM",
+   "sub": "",
+   "tip": [
+    "ACM",
+    "The certificate"
+   ]
+  },
+  {
+   "id": "t-iam",
+   "icon": "iam",
+   "x": 850,
+   "y": 260,
+   "s": 72,
+   "label": "IAM",
+   "sub": "",
+   "tip": [
+    "IAM",
+    "The deploy role"
+   ]
+  }
+ ],
+ "edges": {
+  "k1": {
+   "pts": [
+    [
+     170,
+     154
+    ],
+    [
+     170,
+     258
+    ]
+   ],
+   "label": "",
+   "at": [
+    170,
+    200
+   ]
+  },
+  "k2": {
+   "pts": [
+    [
+     500,
+     154
+    ],
+    [
+     500,
+     258
+    ]
+   ],
+   "label": "",
+   "at": [
+    500,
+    200
+   ]
+  },
+  "k3": {
+   "pts": [
+    [
+     830,
+     154
+    ],
+    [
+     830,
+     258
+    ]
+   ],
+   "label": "",
+   "at": [
+    830,
+    200
+   ]
+  }
+ },
+ "variants": {
+  "main": {
+   "label": "Three things have to be true",
+   "chip": "Story",
+   "steps": [
+    {
+     "t": "Found",
+     "x": "She has to find your page. Route 53 and CloudFront do that.",
+     "focus": [
+      "need-found",
+      "f-dns",
+      "f-cdn"
+     ],
+     "reveal": [
+      "need-found",
+      "k1",
+      "f-dns",
+      "f-cdn"
+     ]
+    },
+    {
+     "t": "Fast",
+     "x": "It has to load before she loses interest. The caches and the private bucket do that.",
+     "focus": [
+      "need-fast",
+      "s-cdn",
+      "s-s3"
+     ],
+     "reveal": [
+      "need-fast",
+      "k2",
+      "s-cdn",
+      "s-s3"
+     ]
+    },
+    {
+     "t": "Trusted",
+     "x": "Her browser has to trust it. The certificate and the deploy role do that.",
+     "focus": [
+      "need-trusted",
+      "t-acm",
+      "t-iam"
+     ],
+     "reveal": [
+      "need-trusted",
+      "k3",
+      "t-acm",
+      "t-iam"
+     ]
+    }
+   ]
+  },
+  "found": {
+   "label": "Found",
+   "chip": "Recap",
+   "steps": [
+    {
+     "t": "Found",
+     "x": "Route 53 pointed her name at CloudFront, and CloudFront answered from a copy nearby.",
+     "focus": [
+      "need-found",
+      "f-dns",
+      "f-cdn"
+     ],
+     "reveal": [
+      "need-found",
+      "k1",
+      "f-dns",
+      "f-cdn"
+     ]
+    }
+   ]
+  },
+  "fast": {
+   "label": "Fast",
+   "chip": "Recap",
+   "steps": [
+    {
+     "t": "Found, and fast",
+     "x": "The edge answers first, the regional cache second, and the bucket only when both miss.",
+     "focus": [
+      "need-found",
+      "need-fast",
+      "s-cdn",
+      "s-s3"
+     ],
+     "reveal": [
+      "need-found",
+      "need-fast",
+      "k1",
+      "k2",
+      "f-dns",
+      "f-cdn",
+      "s-cdn",
+      "s-s3"
+     ]
+    }
+   ]
+  },
+  "all": {
+   "label": "Found, fast, trusted",
+   "chip": "Recap",
+   "steps": [
+    {
+     "t": "Found, fast, trusted",
+     "x": "Three jobs, five services, one click.",
+     "focus": [
+      "need-found",
+      "need-fast",
+      "need-trusted"
+     ],
+     "reveal": [
+      "need-found",
+      "need-fast",
+      "need-trusted",
+      "k1",
+      "k2",
+      "k3",
+      "f-dns",
+      "f-cdn",
+      "s-cdn",
+      "s-s3",
+      "t-acm",
+      "t-iam"
+     ]
+    }
+   ]
+  }
+ },
+ "hint": "Press Play, or use the arrow keys."
+}

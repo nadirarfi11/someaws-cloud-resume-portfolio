@@ -4,7 +4,7 @@
   "service": "Amazon CloudFront",
   "video": "cloudfront",
   "tagline": "Caching is a trade between speed and freshness, and you control it with TTLs, headers and invalidations.",
-  "answer": "CloudFront keeps an object until it expires. How long is decided by the cache policy's TTL settings and by the Cache-Control header from your origin. To drop it sooner you invalidate it.",
+  "answer": "CloudFront keeps an object until it expires, unless it is evicted or invalidated first. How long is decided by the cache policy's TTL settings and by the Cache-Control header from your origin. To drop it sooner you invalidate it.",
   "analogy": {
     "text": "A carton of milk with a use-by date. The date decides how long the shop keeps it; an invalidation is the shop pulling it off the shelf early.",
     "limits": "A real cache may also evict an object early to make room (C-24)."
@@ -12,14 +12,18 @@
   "how": [
     {
       "title": "The origin may say how long",
-      "text": "A Cache-Control max-age on an object tells CloudFront how long (in seconds) to keep it.",
+      "text": "A Cache-Control max-age on an object tells CloudFront how long to keep it.",
+      "scene": "cache-ttl-and-invalidation",
+      "step": 0,
       "claims": [
         "C-26"
       ]
     },
     {
       "title": "The policy sets the bounds",
-      "text": "With a minimum TTL of 0, CloudFront caches for the lesser of max-age and the maximum TTL. Without max-age it uses the default TTL.",
+      "text": "With a minimum TTL of 0, CloudFront caches for the lesser of max-age and the maximum TTL. With no max-age and a minimum TTL of 0, it uses the default TTL.",
+      "scene": "cache-ttl-and-invalidation",
+      "step": 1,
       "claims": [
         "C-26"
       ]
@@ -27,6 +31,8 @@
     {
       "title": "After expiry it asks again",
       "text": "The next request makes CloudFront check with the origin: 304 Not Modified if the copy is current, or 200 with the new file.",
+      "scene": "cache-ttl-and-invalidation",
+      "step": 3,
       "claims": [
         "C-27"
       ]
@@ -34,6 +40,8 @@
     {
       "title": "Or remove it early",
       "text": "An invalidation removes the object from both edge and regional caches; the next request goes to the origin.",
+      "scene": "cache-ttl-and-invalidation",
+      "step": 4,
       "claims": [
         "C-23"
       ]
@@ -56,14 +64,14 @@
   "misconceptions": [
     {
       "wrong": "A longer TTL is always better.",
-      "right": "A longer duration means files are more likely to be served directly from the edge cache, and the origin has less load; a shorter one gives fresher content (C-60). AWS describes caching as a balance between performance and freshness (C-47)."
+      "right": "A longer duration means files are more likely to be served directly from the edge cache, and the origin has less load (C-60). AWS describes caching as a balance between performance and freshness (C-47)."
     }
   ],
   "notUseWhen": [
     "Content that changes every request and must always be fresh."
   ],
   "alternatives": [
-    "Short TTLs, or stale-while-revalidate, when a little staleness is acceptable (documented by AWS in the same guide)."
+    "Stale-while-revalidate, which AWS documents in the same guide."
   ],
   "inProject": [
     "cdn"
@@ -76,7 +84,8 @@
     "C-27",
     "C-45",
     "C-47",
-    "C-60"
+    "C-60",
+    "C-62"
   ],
   "sources": [
     {

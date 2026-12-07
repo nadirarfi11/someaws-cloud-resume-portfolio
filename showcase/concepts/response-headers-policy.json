@@ -7,12 +7,14 @@
   "answer": "A CloudFront response headers policy adds or removes HTTP response headers, including security headers such as Strict-Transport-Security, Content-Security-Policy and X-Frame-Options, without code and without changing the origin.",
   "analogy": {
     "text": "A stamp the post office puts on every parcel on the way out, so you do not have to stamp each one at home.",
-    "limits": "The stamp is only as good as what you ask it to say; the policy does not check your site's content."
+    "limits": "The stamp is only as good as what you ask it to say."
   },
   "how": [
     {
       "title": "Define the headers once",
-      "text": "The policy lists the headers and values you want, such as HSTS, content type options, frame options and a referrer policy.",
+      "text": "The policy lists the headers and values you want, such as Strict-Transport-Security and X-Frame-Options. This project also sets content type options and a referrer policy.",
+      "scene": "response-headers-policy",
+      "step": 0,
       "claims": [
         "C-14"
       ]
@@ -20,6 +22,8 @@
     {
       "title": "Attach it to the behaviour",
       "text": "You attach the policy to the distribution's cache behaviour, so it applies to the responses that behaviour serves.",
+      "scene": "response-headers-policy",
+      "step": 1,
       "claims": [
         "C-14"
       ]
@@ -27,6 +31,8 @@
     {
       "title": "The responses carry them",
       "text": "CloudFront adds the headers to the responses of that behavior on the way back to the viewer; the files in the bucket do not change.",
+      "scene": "response-headers-policy",
+      "step": 3,
       "claims": [
         "C-14"
       ]
@@ -42,8 +48,8 @@
   "failure": [
     {
       "symptom": "A header you expected is missing",
-      "cause": "The policy is not attached to the behaviour serving that path, or Override is off and the origin already sends the header.",
-      "fix": "Check the attachment and the Override setting (an inference, not a sourced fact; to be confirmed in an Owner run)."
+      "cause": "The policy is not attached to the behaviour serving that path.",
+      "fix": "Check that the policy is attached to the behaviour serving that path (an inference, not a sourced fact; to be confirmed in an Owner run)."
     }
   ],
   "misconceptions": [

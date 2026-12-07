@@ -1,0 +1,34 @@
+{
+  "id": "two-templates",
+  "type": "illustration",
+  "file": "two-templates.svg",
+  "alt": "Two dashed boxes. The left one, us-east-1, holds the ACM certificate and the certificate template. The right one, Your Region, holds everything else and the site template. An arrow labelled HTTPS runs from the certificate to the rest of the site.",
+  "caption": "The rule decides the layout: the certificate goes in us-east-1, whichever Region holds the rest.",
+  "origin": "own",
+  "steps": [
+    {
+      "t": "Pick the Region by the service",
+      "x": "An ACM certificate used with CloudFront must be in us-east-1, whichever Region holds your bucket.",
+      "claims": [
+        "C-07"
+      ]
+    },
+    {
+      "t": "Two templates",
+      "x": "That is why the project has a separate certificate template to deploy in us-east-1, and a site template for everything else.",
+      "claims": [
+        "C-07"
+      ]
+    },
+    {
+      "t": "The distribution uses it",
+      "x": "CloudFront serves your domain over HTTPS with the certificate, which must be in us-east-1 to be used with CloudFront.",
+      "claims": [
+        "C-07"
+      ]
+    }
+  ],
+  "claims": [
+    "C-07"
+  ]
+}

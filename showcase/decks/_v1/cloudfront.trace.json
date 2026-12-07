@@ -1,0 +1,1450 @@
+{
+ "deck": "cloudfront",
+ "writerModel": "sonnet",
+ "entries": [
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/0/bullets/0#0",
+   "hash": "812bb8f89e68",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/0/notes/0#0",
+   "hash": "d6840f474d98",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/0/notes/0#1",
+   "hash": "de32df3705ff",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/1/bullets/0#0",
+   "hash": "a0d1fe242105",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/1/bullets/1#0",
+   "hash": "07ecb3e46cbf",
+   "kind": "claim",
+   "claims": [
+    "C-19"
+   ]
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/1/bullets/2#0",
+   "hash": "22e3f0ea34c0",
+   "kind": "claim",
+   "claims": [
+    "C-19",
+    "C-20",
+    "C-21"
+   ]
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/1/notes/0#0",
+   "hash": "8f9486187d40",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/1/notes/0#1",
+   "hash": "35f0e85c87e6",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/2/notes/0#0",
+   "hash": "d21196f845fd",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/2/notes/0#1",
+   "hash": "f77927200d22",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/4/notes/0#0",
+   "hash": "85a9b3a23c3e",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/4/notes/0#1",
+   "hash": "df459e531f03",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/5/notes/0#0",
+   "hash": "c73d8c7e07b3",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/5/notes/0#1",
+   "hash": "a9f1c56089c2",
+   "kind": "claim",
+   "claims": [
+    "C-20"
+   ]
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/6/notes/0#0",
+   "hash": "21d2d52c5563",
+   "kind": "claim",
+   "claims": [
+    "C-21"
+   ]
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/7/notes/0#0",
+   "hash": "c46f911862fc",
+   "kind": "claim",
+   "claims": [
+    "C-22"
+   ]
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/7/notes/1#0",
+   "hash": "a36d18fc2d57",
+   "kind": "claim",
+   "claims": [
+    "C-28"
+   ]
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/8/notes/0#0",
+   "hash": "7fe146ac29f1",
+   "kind": "claim",
+   "claims": [
+    "C-47"
+   ]
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/8/notes/0#1",
+   "hash": "3dae0c927271",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/9/notes/0#0",
+   "hash": "a335713ed366",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/9/notes/0#1",
+   "hash": "013156bc70bd",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/11/bullets/0#0",
+   "hash": "ed69c9315d42",
+   "kind": "project",
+   "ref": "infrastructure/site.yaml"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/11/bullets/1#0",
+   "hash": "b63a0b24322e",
+   "kind": "project",
+   "ref": "infrastructure/site.yaml"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/11/bullets/2#0",
+   "hash": "9f4cb866766c",
+   "kind": "project",
+   "ref": "infrastructure/site.yaml"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/11/notes/0#0",
+   "hash": "21b64179f60a",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/12/notes/0#0",
+   "hash": "dddd8e19a475",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/12/problem#0",
+   "hash": "67dd653150e6",
+   "kind": "opinion"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/12/choice#0",
+   "hash": "c86187c2191f",
+   "kind": "project",
+   "ref": "infrastructure/site.yaml"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/12/alternative#0",
+   "hash": "b83a98c6734a",
+   "kind": "project",
+   "ref": "docs/decisions.md"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/12/tradeoff#0",
+   "hash": "2a4d701cba4c",
+   "kind": "claim",
+   "claims": [
+    "C-14"
+   ]
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/12/change#0",
+   "hash": "84e8966fd34a",
+   "kind": "opinion"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/13/notes/0#0",
+   "hash": "167a1cfd21dc",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/13/notes/0#1",
+   "hash": "2a7c3d8f7164",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/14/bullets/0#0",
+   "hash": "683222429573",
+   "kind": "project",
+   "ref": "infrastructure/site.yaml"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/14/bullets/1#0",
+   "hash": "b29e74f2fc95",
+   "kind": "project",
+   "ref": "infrastructure/site.yaml"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/14/notes/0#0",
+   "hash": "2b90d45d0b5f",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/15/notes/0#0",
+   "hash": "4f93fff0617d",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/16/bullets/0#0",
+   "hash": "55407b5cbfd1",
+   "kind": "opinion"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/16/bullets/1#0",
+   "hash": "fd56c80e361c",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/16/bullets/2#0",
+   "hash": "17f89a8771e3",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/16/notes/0#0",
+   "hash": "558678b3ed56",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/17/bullets/0#0",
+   "hash": "76fd1e908be6",
+   "kind": "claim",
+   "claims": [
+    "C-19",
+    "C-21"
+   ]
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/17/bullets/1#0",
+   "hash": "b0eaac4f1ffc",
+   "kind": "claim",
+   "claims": [
+    "C-23",
+    "C-25",
+    "C-26"
+   ]
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/17/bullets/2#0",
+   "hash": "930268dbd52e",
+   "kind": "claim",
+   "claims": [
+    "C-14"
+   ]
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/17/teaser#0",
+   "hash": "ed8f5de3aa8d",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/17/notes/0#0",
+   "hash": "b39d7f314b93",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/cdn-cache-hit-and-miss.json",
+   "pointer": "/tagline#0",
+   "hash": "f780db4c9121",
+   "kind": "claim",
+   "claims": [
+    "C-19",
+    "C-21"
+   ]
+  },
+  {
+   "file": "concepts/cdn-cache-hit-and-miss.json",
+   "pointer": "/answer#0",
+   "hash": "651e81ba26ee",
+   "kind": "claim",
+   "claims": [
+    "C-19"
+   ]
+  },
+  {
+   "file": "concepts/cdn-cache-hit-and-miss.json",
+   "pointer": "/answer#1",
+   "hash": "1eac63bf9254",
+   "kind": "claim",
+   "claims": [
+    "C-19",
+    "C-20",
+    "C-21"
+   ]
+  },
+  {
+   "file": "concepts/cdn-cache-hit-and-miss.json",
+   "pointer": "/analogy/text#0",
+   "hash": "8508b280a651",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/cdn-cache-hit-and-miss.json",
+   "pointer": "/analogy/text#1",
+   "hash": "81c9492da009",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/cdn-cache-hit-and-miss.json",
+   "pointer": "/analogy/limits#0",
+   "hash": "278951325162",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/cdn-cache-hit-and-miss.json",
+   "pointer": "/analogy/limits#1",
+   "hash": "c1c2d352fd58",
+   "kind": "claim",
+   "claims": [
+    "C-23",
+    "C-24",
+    "C-26"
+   ]
+  },
+  {
+   "file": "concepts/cdn-cache-hit-and-miss.json",
+   "pointer": "/how/0/text#0",
+   "hash": "a8f328143ae3",
+   "kind": "claim",
+   "claims": [
+    "C-19"
+   ]
+  },
+  {
+   "file": "concepts/cdn-cache-hit-and-miss.json",
+   "pointer": "/how/0/text#1",
+   "hash": "dfaf67c8ab07",
+   "kind": "claim",
+   "claims": [
+    "C-19"
+   ]
+  },
+  {
+   "file": "concepts/cdn-cache-hit-and-miss.json",
+   "pointer": "/how/1/text#0",
+   "hash": "713d11a68fc2",
+   "kind": "claim",
+   "claims": [
+    "C-20"
+   ]
+  },
+  {
+   "file": "concepts/cdn-cache-hit-and-miss.json",
+   "pointer": "/how/2/text#0",
+   "hash": "f5bc22174c1d",
+   "kind": "claim",
+   "claims": [
+    "C-21"
+   ]
+  },
+  {
+   "file": "concepts/cdn-cache-hit-and-miss.json",
+   "pointer": "/how/2/text#1",
+   "hash": "eb86bc91691c",
+   "kind": "claim",
+   "claims": [
+    "C-21"
+   ]
+  },
+  {
+   "file": "concepts/cdn-cache-hit-and-miss.json",
+   "pointer": "/how/3/text#0",
+   "hash": "2a0ab77a4780",
+   "kind": "claim",
+   "claims": [
+    "C-22"
+   ]
+  },
+  {
+   "file": "concepts/cdn-cache-hit-and-miss.json",
+   "pointer": "/how/3/text#1",
+   "hash": "2c05357afeab",
+   "kind": "claim",
+   "claims": [
+    "C-22"
+   ]
+  },
+  {
+   "file": "concepts/cdn-cache-hit-and-miss.json",
+   "pointer": "/limits/0/text#0",
+   "hash": "45fde78e5719",
+   "kind": "claim",
+   "claims": [
+    "C-24"
+   ]
+  },
+  {
+   "file": "concepts/cdn-cache-hit-and-miss.json",
+   "pointer": "/limits/1/text#0",
+   "hash": "b6e605984d28",
+   "kind": "claim",
+   "claims": [
+    "C-22"
+   ]
+  },
+  {
+   "file": "concepts/cdn-cache-hit-and-miss.json",
+   "pointer": "/failure/0/symptom#0",
+   "hash": "8ddf297070c2",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/cdn-cache-hit-and-miss.json",
+   "pointer": "/failure/0/cause#0",
+   "hash": "2cbe939dfb2f",
+   "kind": "claim",
+   "claims": [
+    "C-26"
+   ]
+  },
+  {
+   "file": "concepts/cdn-cache-hit-and-miss.json",
+   "pointer": "/failure/0/fix#0",
+   "hash": "0e342c805485",
+   "kind": "claim",
+   "claims": [
+    "C-23"
+   ]
+  },
+  {
+   "file": "concepts/cdn-cache-hit-and-miss.json",
+   "pointer": "/failure/0/fix#1",
+   "hash": "3764ee952d04",
+   "kind": "claim",
+   "claims": [
+    "C-45"
+   ]
+  },
+  {
+   "file": "concepts/cdn-cache-hit-and-miss.json",
+   "pointer": "/misconceptions/0/wrong#0",
+   "hash": "ed4b3450c0c3",
+   "kind": "myth"
+  },
+  {
+   "file": "concepts/cdn-cache-hit-and-miss.json",
+   "pointer": "/misconceptions/0/right#0",
+   "hash": "f3ebceeab31d",
+   "kind": "claim",
+   "claims": [
+    "C-28"
+   ]
+  },
+  {
+   "file": "concepts/cdn-cache-hit-and-miss.json",
+   "pointer": "/misconceptions/1/wrong#0",
+   "hash": "731f3f77f6f8",
+   "kind": "myth"
+  },
+  {
+   "file": "concepts/cdn-cache-hit-and-miss.json",
+   "pointer": "/misconceptions/1/right#0",
+   "hash": "f33e0cb0fe57",
+   "kind": "claim",
+   "claims": [
+    "C-22"
+   ]
+  },
+  {
+   "file": "concepts/cdn-cache-hit-and-miss.json",
+   "pointer": "/notUseWhen/0#0",
+   "hash": "5d50db6c127a",
+   "kind": "opinion"
+  },
+  {
+   "file": "concepts/cdn-cache-hit-and-miss.json",
+   "pointer": "/alternatives/0#0",
+   "hash": "1237e2d63370",
+   "kind": "opinion"
+  },
+  {
+   "file": "concepts/cache-ttl-and-invalidation.json",
+   "pointer": "/tagline#0",
+   "hash": "5355c16f96ee",
+   "kind": "claim",
+   "claims": [
+    "C-26",
+    "C-47",
+    "C-23"
+   ]
+  },
+  {
+   "file": "concepts/cache-ttl-and-invalidation.json",
+   "pointer": "/answer#0",
+   "hash": "7b69309017b5",
+   "kind": "claim",
+   "claims": [
+    "C-23",
+    "C-24",
+    "C-26"
+   ]
+  },
+  {
+   "file": "concepts/cache-ttl-and-invalidation.json",
+   "pointer": "/answer#1",
+   "hash": "c561925c935a",
+   "kind": "claim",
+   "claims": [
+    "C-25",
+    "C-26"
+   ]
+  },
+  {
+   "file": "concepts/cache-ttl-and-invalidation.json",
+   "pointer": "/answer#2",
+   "hash": "3ace1487edb4",
+   "kind": "claim",
+   "claims": [
+    "C-23"
+   ]
+  },
+  {
+   "file": "concepts/cache-ttl-and-invalidation.json",
+   "pointer": "/analogy/text#0",
+   "hash": "1ff6201a7012",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/cache-ttl-and-invalidation.json",
+   "pointer": "/analogy/text#1",
+   "hash": "4ca13d477622",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/cache-ttl-and-invalidation.json",
+   "pointer": "/analogy/limits#0",
+   "hash": "523aa4abb1ef",
+   "kind": "claim",
+   "claims": [
+    "C-24"
+   ]
+  },
+  {
+   "file": "concepts/cache-ttl-and-invalidation.json",
+   "pointer": "/how/0/text#0",
+   "hash": "17ad19bec513",
+   "kind": "claim",
+   "claims": [
+    "C-26"
+   ]
+  },
+  {
+   "file": "concepts/cache-ttl-and-invalidation.json",
+   "pointer": "/how/1/text#0",
+   "hash": "72207c4e1804",
+   "kind": "claim",
+   "claims": [
+    "C-26"
+   ]
+  },
+  {
+   "file": "concepts/cache-ttl-and-invalidation.json",
+   "pointer": "/how/1/text#1",
+   "hash": "b48d093cad40",
+   "kind": "claim",
+   "claims": [
+    "C-26"
+   ]
+  },
+  {
+   "file": "concepts/cache-ttl-and-invalidation.json",
+   "pointer": "/how/2/text#0",
+   "hash": "cfff562849f9",
+   "kind": "claim",
+   "claims": [
+    "C-27"
+   ]
+  },
+  {
+   "file": "concepts/cache-ttl-and-invalidation.json",
+   "pointer": "/how/3/text#0",
+   "hash": "6e2fa5bf35fb",
+   "kind": "claim",
+   "claims": [
+    "C-23"
+   ]
+  },
+  {
+   "file": "concepts/cache-ttl-and-invalidation.json",
+   "pointer": "/limits/0/text#0",
+   "hash": "4bf29fab578f",
+   "kind": "claim",
+   "claims": [
+    "C-25"
+   ]
+  },
+  {
+   "file": "concepts/cache-ttl-and-invalidation.json",
+   "pointer": "/failure/0/symptom#0",
+   "hash": "17dd811c7455",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/cache-ttl-and-invalidation.json",
+   "pointer": "/failure/0/cause#0",
+   "hash": "8d129e90780f",
+   "kind": "claim",
+   "claims": [
+    "C-26"
+   ]
+  },
+  {
+   "file": "concepts/cache-ttl-and-invalidation.json",
+   "pointer": "/failure/0/fix#0",
+   "hash": "0e342c805485",
+   "kind": "claim",
+   "claims": [
+    "C-23"
+   ]
+  },
+  {
+   "file": "concepts/cache-ttl-and-invalidation.json",
+   "pointer": "/failure/0/fix#1",
+   "hash": "761a5d5a1b5b",
+   "kind": "claim",
+   "claims": [
+    "C-45"
+   ]
+  },
+  {
+   "file": "concepts/cache-ttl-and-invalidation.json",
+   "pointer": "/failure/0/fix#2",
+   "hash": "89ae758f4f7a",
+   "kind": "project",
+   "ref": ".github/workflows/deploy.yml"
+  },
+  {
+   "file": "concepts/cache-ttl-and-invalidation.json",
+   "pointer": "/misconceptions/0/wrong#0",
+   "hash": "5eee5000b939",
+   "kind": "myth"
+  },
+  {
+   "file": "concepts/cache-ttl-and-invalidation.json",
+   "pointer": "/misconceptions/0/right#0",
+   "hash": "899a3b3baee3",
+   "kind": "claim",
+   "claims": [
+    "C-60"
+   ]
+  },
+  {
+   "file": "concepts/cache-ttl-and-invalidation.json",
+   "pointer": "/misconceptions/0/right#1",
+   "hash": "97bd3883cc0d",
+   "kind": "claim",
+   "claims": [
+    "C-47"
+   ]
+  },
+  {
+   "file": "concepts/cache-ttl-and-invalidation.json",
+   "pointer": "/notUseWhen/0#0",
+   "hash": "8fe8351d31d7",
+   "kind": "opinion"
+  },
+  {
+   "file": "concepts/cache-ttl-and-invalidation.json",
+   "pointer": "/alternatives/0#0",
+   "hash": "7fcc0ca28464",
+   "kind": "claim",
+   "claims": [
+    "C-62"
+   ]
+  },
+  {
+   "file": "concepts/response-headers-policy.json",
+   "pointer": "/tagline#0",
+   "hash": "121b9b11b1f0",
+   "kind": "claim",
+   "claims": [
+    "C-14"
+   ]
+  },
+  {
+   "file": "concepts/response-headers-policy.json",
+   "pointer": "/answer#0",
+   "hash": "fd34410f02f9",
+   "kind": "claim",
+   "claims": [
+    "C-14"
+   ]
+  },
+  {
+   "file": "concepts/response-headers-policy.json",
+   "pointer": "/analogy/text#0",
+   "hash": "9116f46ee221",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/response-headers-policy.json",
+   "pointer": "/analogy/limits#0",
+   "hash": "5d8bd2b8b87b",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/response-headers-policy.json",
+   "pointer": "/how/0/text#0",
+   "hash": "08a2e6a9438d",
+   "kind": "claim",
+   "claims": [
+    "C-14"
+   ]
+  },
+  {
+   "file": "concepts/response-headers-policy.json",
+   "pointer": "/how/0/text#1",
+   "hash": "261e73c7b77c",
+   "kind": "project",
+   "ref": "infrastructure/site.yaml"
+  },
+  {
+   "file": "concepts/response-headers-policy.json",
+   "pointer": "/how/1/text#0",
+   "hash": "abe1416fc155",
+   "kind": "claim",
+   "claims": [
+    "C-14"
+   ]
+  },
+  {
+   "file": "concepts/response-headers-policy.json",
+   "pointer": "/how/2/text#0",
+   "hash": "d6cf1581d122",
+   "kind": "claim",
+   "claims": [
+    "C-14"
+   ]
+  },
+  {
+   "file": "concepts/response-headers-policy.json",
+   "pointer": "/limits/0/text#0",
+   "hash": "9158d0b9dc36",
+   "kind": "claim",
+   "claims": [
+    "C-14"
+   ]
+  },
+  {
+   "file": "concepts/response-headers-policy.json",
+   "pointer": "/failure/0/symptom#0",
+   "hash": "7fb1e3fe7f88",
+   "kind": "framing"
+  },
+  {
+   "file": "concepts/response-headers-policy.json",
+   "pointer": "/failure/0/cause#0",
+   "hash": "ebde4a921cb1",
+   "kind": "claim",
+   "claims": [
+    "C-14"
+   ]
+  },
+  {
+   "file": "concepts/response-headers-policy.json",
+   "pointer": "/failure/0/fix#0",
+   "hash": "5c2c30e32d5a",
+   "kind": "opinion"
+  },
+  {
+   "file": "concepts/response-headers-policy.json",
+   "pointer": "/misconceptions/0/wrong#0",
+   "hash": "cc7aa7242532",
+   "kind": "myth"
+  },
+  {
+   "file": "concepts/response-headers-policy.json",
+   "pointer": "/misconceptions/0/right#0",
+   "hash": "fef141a71dda",
+   "kind": "claim",
+   "claims": [
+    "C-14"
+   ]
+  },
+  {
+   "file": "concepts/response-headers-policy.json",
+   "pointer": "/notUseWhen/0#0",
+   "hash": "c189f5aa15c1",
+   "kind": "opinion"
+  },
+  {
+   "file": "concepts/response-headers-policy.json",
+   "pointer": "/alternatives/0#0",
+   "hash": "6301393450d7",
+   "kind": "project",
+   "ref": "docs/decisions.md"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/3/notes/0#0",
+   "hash": "bf7aab45d075",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/3/notes/0#1",
+   "hash": "de56623d8e00",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/10/notes/0#0",
+   "hash": "d093f40f3a89",
+   "kind": "framing"
+  },
+  {
+   "file": "decks/cloudfront.json",
+   "pointer": "/slides/10/notes/1#0",
+   "hash": "3941928adbea",
+   "kind": "framing"
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/build/steps/0/t#0",
+   "hash": "4b84bf537c14",
+   "kind": "claim",
+   "claims": [
+    "C-19"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/build/steps/0/x#0",
+   "hash": "ac026be84caa",
+   "kind": "claim",
+   "claims": [
+    "C-19"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/build/steps/1/t#0",
+   "hash": "a80fa7cc8995",
+   "kind": "claim",
+   "claims": [
+    "C-20"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/build/steps/1/x#0",
+   "hash": "45849ba0e395",
+   "kind": "claim",
+   "claims": [
+    "C-20"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/build/steps/1/x#1",
+   "hash": "26381ca91e3e",
+   "kind": "claim",
+   "claims": [
+    "C-20"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/build/steps/2/t#0",
+   "hash": "abf27c769b20",
+   "kind": "claim",
+   "claims": [
+    "C-21"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/build/steps/2/x#0",
+   "hash": "01cac3586b09",
+   "kind": "claim",
+   "claims": [
+    "C-21"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/build/steps/3/t#0",
+   "hash": "5d998aed8c2c",
+   "kind": "claim",
+   "claims": [
+    "C-21"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/build/steps/3/x#0",
+   "hash": "f1b5b1692dec",
+   "kind": "claim",
+   "claims": [
+    "C-21"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/build/steps/4/t#0",
+   "hash": "f9187bc99d5a",
+   "kind": "claim",
+   "claims": [
+    "C-19",
+    "C-21"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/build/steps/4/x#0",
+   "hash": "4e040f414f7f",
+   "kind": "claim",
+   "claims": [
+    "C-19",
+    "C-21"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/build/steps/4/x#1",
+   "hash": "7dd12d0e6405",
+   "kind": "claim",
+   "claims": [
+    "C-19",
+    "C-21"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/edge/steps/0/t#0",
+   "hash": "4b84bf537c14",
+   "kind": "claim",
+   "claims": [
+    "C-19"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/edge/steps/0/x#0",
+   "hash": "ac026be84caa",
+   "kind": "claim",
+   "claims": [
+    "C-19"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/edge/steps/1/t#0",
+   "hash": "b9ba8b75f87e",
+   "kind": "claim",
+   "claims": [
+    "C-19"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/edge/steps/1/x#0",
+   "hash": "ef951d911895",
+   "kind": "claim",
+   "claims": [
+    "C-19"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/edge/steps/1/x#1",
+   "hash": "118f07c17e31",
+   "kind": "claim",
+   "claims": [
+    "C-19"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/edge/steps/2/t#0",
+   "hash": "c847f31f40d5",
+   "kind": "claim",
+   "claims": [
+    "C-19"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/edge/steps/2/x#0",
+   "hash": "15d7acfa7aee",
+   "kind": "claim",
+   "claims": [
+    "C-19"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/edge/steps/2/x#1",
+   "hash": "c9209aa86a43",
+   "kind": "claim",
+   "claims": [
+    "C-19"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/miss/steps/0/t#0",
+   "hash": "4b84bf537c14",
+   "kind": "claim",
+   "claims": [
+    "C-19"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/miss/steps/0/x#0",
+   "hash": "ac026be84caa",
+   "kind": "claim",
+   "claims": [
+    "C-19"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/miss/steps/1/t#0",
+   "hash": "a80fa7cc8995",
+   "kind": "claim",
+   "claims": [
+    "C-20"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/miss/steps/1/x#0",
+   "hash": "45849ba0e395",
+   "kind": "claim",
+   "claims": [
+    "C-20"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/miss/steps/1/x#1",
+   "hash": "26381ca91e3e",
+   "kind": "claim",
+   "claims": [
+    "C-20"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/miss/steps/2/t#0",
+   "hash": "abf27c769b20",
+   "kind": "claim",
+   "claims": [
+    "C-21"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/miss/steps/2/x#0",
+   "hash": "01cac3586b09",
+   "kind": "claim",
+   "claims": [
+    "C-21"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/miss/steps/3/t#0",
+   "hash": "5d998aed8c2c",
+   "kind": "claim",
+   "claims": [
+    "C-21"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/miss/steps/3/x#0",
+   "hash": "f1b5b1692dec",
+   "kind": "claim",
+   "claims": [
+    "C-21"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/miss/steps/4/t#0",
+   "hash": "f9187bc99d5a",
+   "kind": "claim",
+   "claims": [
+    "C-19",
+    "C-21"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/miss/steps/4/x#0",
+   "hash": "4e040f414f7f",
+   "kind": "claim",
+   "claims": [
+    "C-19",
+    "C-21"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/miss/steps/4/x#1",
+   "hash": "7dd12d0e6405",
+   "kind": "claim",
+   "claims": [
+    "C-19",
+    "C-21"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/regional/steps/0/t#0",
+   "hash": "4b84bf537c14",
+   "kind": "claim",
+   "claims": [
+    "C-19"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/regional/steps/0/x#0",
+   "hash": "ac026be84caa",
+   "kind": "claim",
+   "claims": [
+    "C-19"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/regional/steps/1/t#0",
+   "hash": "a80fa7cc8995",
+   "kind": "claim",
+   "claims": [
+    "C-20"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/regional/steps/1/x#0",
+   "hash": "45849ba0e395",
+   "kind": "claim",
+   "claims": [
+    "C-20"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/regional/steps/1/x#1",
+   "hash": "26381ca91e3e",
+   "kind": "claim",
+   "claims": [
+    "C-20"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/regional/steps/2/t#0",
+   "hash": "6237d7a66106",
+   "kind": "claim",
+   "claims": [
+    "C-20"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/regional/steps/2/x#0",
+   "hash": "cbd6496b3026",
+   "kind": "claim",
+   "claims": [
+    "C-20"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/regional/steps/2/x#1",
+   "hash": "5504e97afefc",
+   "kind": "claim",
+   "claims": [
+    "C-20"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/regional/steps/3/t#0",
+   "hash": "47055c7c98c9",
+   "kind": "claim",
+   "claims": [
+    "C-19",
+    "C-21"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/regional/steps/3/x#0",
+   "hash": "9ca1a3f7c69d",
+   "kind": "claim",
+   "claims": [
+    "C-19",
+    "C-21"
+   ]
+  },
+  {
+   "file": "scenes/cloudfront.json",
+   "pointer": "/variants/regional/steps/3/x#1",
+   "hash": "40a73f7b3df9",
+   "kind": "claim",
+   "claims": [
+    "C-19",
+    "C-21"
+   ]
+  },
+  {
+   "file": "figures/cache-use-by.json",
+   "pointer": "/alt#0",
+   "hash": "8c548fba59f6",
+   "kind": "claim",
+   "claims": [
+    "C-26",
+    "C-27"
+   ]
+  },
+  {
+   "file": "figures/cache-use-by.json",
+   "pointer": "/alt#1",
+   "hash": "ef7e4b5b852a",
+   "kind": "claim",
+   "claims": [
+    "C-26",
+    "C-27"
+   ]
+  },
+  {
+   "file": "figures/cache-use-by.json",
+   "pointer": "/alt#2",
+   "hash": "f11581809f06",
+   "kind": "claim",
+   "claims": [
+    "C-26",
+    "C-27"
+   ]
+  },
+  {
+   "file": "figures/cache-use-by.json",
+   "pointer": "/caption#0",
+   "hash": "11e8e0b7afa8",
+   "kind": "claim",
+   "claims": [
+    "C-27"
+   ]
+  },
+  {
+   "file": "figures/cache-use-by.json",
+   "pointer": "/caption#1",
+   "hash": "f78bf23aabe5",
+   "kind": "claim",
+   "claims": [
+    "C-27"
+   ]
+  },
+  {
+   "file": "figures/cache-use-by.json",
+   "pointer": "/steps/0/t#0",
+   "hash": "0c0acc1a8511",
+   "kind": "claim",
+   "claims": [
+    "C-26"
+   ]
+  },
+  {
+   "file": "figures/cache-use-by.json",
+   "pointer": "/steps/0/x#0",
+   "hash": "cbbb8b672bf2",
+   "kind": "claim",
+   "claims": [
+    "C-26"
+   ]
+  },
+  {
+   "file": "figures/cache-use-by.json",
+   "pointer": "/steps/1/t#0",
+   "hash": "4e0b3fe69977",
+   "kind": "claim",
+   "claims": [
+    "C-27"
+   ]
+  },
+  {
+   "file": "figures/cache-use-by.json",
+   "pointer": "/steps/1/x#0",
+   "hash": "ae2659d29a4d",
+   "kind": "claim",
+   "claims": [
+    "C-27"
+   ]
+  },
+  {
+   "file": "figures/cache-use-by.json",
+   "pointer": "/steps/2/t#0",
+   "hash": "d7429ab98bc0",
+   "kind": "claim",
+   "claims": [
+    "C-27"
+   ]
+  },
+  {
+   "file": "figures/cache-use-by.json",
+   "pointer": "/steps/2/x#0",
+   "hash": "fd47a6572664",
+   "kind": "claim",
+   "claims": [
+    "C-27"
+   ]
+  },
+  {
+   "file": "figures/cache-use-by.svg",
+   "pointer": "#text/0#0",
+   "hash": "5d37ac81d13d",
+   "kind": "framing"
+  },
+  {
+   "file": "figures/cache-use-by.svg",
+   "pointer": "#text/1#0",
+   "hash": "cb1673028534",
+   "kind": "framing"
+  },
+  {
+   "file": "figures/cache-use-by.svg",
+   "pointer": "#text/2#0",
+   "hash": "181fdd46fc4a",
+   "kind": "framing"
+  },
+  {
+   "file": "figures/cache-use-by.svg",
+   "pointer": "#text/3#0",
+   "hash": "337d5c322d80",
+   "kind": "framing"
+  },
+  {
+   "file": "figures/cache-use-by.svg",
+   "pointer": "#text/4#0",
+   "hash": "0c0acc1a8511",
+   "kind": "claim",
+   "claims": [
+    "C-26"
+   ]
+  },
+  {
+   "file": "figures/cache-use-by.svg",
+   "pointer": "#text/5#0",
+   "hash": "83c7c96e90f2",
+   "kind": "claim",
+   "claims": [
+    "C-27"
+   ]
+  },
+  {
+   "file": "figures/cache-use-by.svg",
+   "pointer": "#text/6#0",
+   "hash": "61d4556dbf1e",
+   "kind": "claim",
+   "claims": [
+    "C-27"
+   ]
+  },
+  {
+   "file": "figures/cache-use-by.svg",
+   "pointer": "#text/7#0",
+   "hash": "b7c4452f4d2f",
+   "kind": "claim",
+   "claims": [
+    "C-27"
+   ]
+  },
+  {
+   "file": "figures/cache-use-by.svg",
+   "pointer": "#text/8#0",
+   "hash": "6e5bbf28f75c",
+   "kind": "claim",
+   "claims": [
+    "C-27"
+   ]
+  }
+ ]
+}

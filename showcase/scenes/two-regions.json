@@ -1,0 +1,174 @@
+{
+  "id": "two-regions",
+  "title": "Two stacks, two Regions",
+  "zones": [
+    {
+      "x": 40,
+      "y": 100,
+      "w": 360,
+      "h": 340,
+      "color": "#8C4FFF",
+      "label": "us-east-1"
+    },
+    {
+      "x": 540,
+      "y": 100,
+      "w": 420,
+      "h": 340,
+      "color": "#00A4A6",
+      "label": "Your Region"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "stackA",
+      "box": true,
+      "x": 70,
+      "y": 150,
+      "w": 300,
+      "h": 76,
+      "label": "certificate.yaml",
+      "sub": "stack in us-east-1",
+      "tip": [
+        "Certificate stack",
+        "Created from the certificate template, in us-east-1."
+      ]
+    },
+    {
+      "id": "acm",
+      "icon": "acm",
+      "x": 180,
+      "y": 280,
+      "s": 64,
+      "label": "ACM certificate",
+      "sub": "in us-east-1",
+      "tip": [
+        "The certificate",
+        "Has to be in us-east-1 to be used with CloudFront."
+      ]
+    },
+    {
+      "id": "stackB",
+      "box": true,
+      "x": 580,
+      "y": 150,
+      "w": 340,
+      "h": 76,
+      "label": "site.yaml",
+      "sub": "stack in your Region",
+      "tip": [
+        "Site stack",
+        "Created from the site template, in the Region you choose."
+      ]
+    },
+    {
+      "id": "cf",
+      "icon": "cloudfront",
+      "x": 620,
+      "y": 280,
+      "s": 64,
+      "label": "CloudFront",
+      "sub": "global service",
+      "tip": [
+        "CloudFront",
+        "Created by the site stack."
+      ]
+    },
+    {
+      "id": "s3",
+      "icon": "s3",
+      "x": 790,
+      "y": 280,
+      "s": 64,
+      "label": "S3 bucket",
+      "sub": "your Region",
+      "tip": [
+        "The private bucket",
+        "Created by the site stack, in your Region."
+      ]
+    }
+  ],
+  "edges": {},
+  "variants": {
+    "main": {
+      "label": "Two stacks, two Regions",
+      "chip": "Two Regions",
+      "steps": [
+        {
+          "t": "One template, one stack per Region",
+          "x": "In this design the certificate template creates a stack in us-east-1, and the site template creates a stack in the Region you choose. A stack is a collection of AWS resources managed as a single unit.",
+          "focus": [
+            "stackA",
+            "stackB"
+          ],
+          "src": [
+            {
+              "label": "CloudFormation stacks",
+              "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacks.html"
+            }
+          ],
+          "claims": [
+            "C-46",
+            "C-07",
+            "R-05"
+          ]
+        },
+        {
+          "t": "CloudFront needs the certificate in us-east-1",
+          "x": "To use an ACM certificate with CloudFront, you request or import it in us-east-1, whichever Region the rest of your site is in.",
+          "focus": [
+            "stackA",
+            "acm"
+          ],
+          "badges": [
+            {
+              "n": "acm",
+              "text": "us-east-1"
+            }
+          ],
+          "src": [
+            {
+              "label": "CloudFront: HTTPS requirements",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html"
+            }
+          ],
+          "claims": [
+            "C-07"
+          ]
+        },
+        {
+          "t": "The same pattern as other global services",
+          "x": "CloudFront and ACM for CloudFront have their control planes in us-east-1. The documentation states the certificate rule, but not the reason for it.",
+          "focus": [
+            "acm",
+            "cf"
+          ],
+          "src": [
+            {
+              "label": "AWS fault isolation boundaries: global services",
+              "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/global-services.html"
+            }
+          ],
+          "claims": [
+            "C-33"
+          ]
+        }
+      ],
+      "deeper": [
+        "Plain CloudFormation, in two small templates, keeps the constraint in plain view (a design choice, R-05)."
+      ],
+      "deeperClaims": [
+        [
+          "R-05"
+        ]
+      ]
+    }
+  },
+  "src": [
+    {
+      "label": "CloudFront: HTTPS requirements",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html"
+    }
+  ],
+  "hint": "Press Play, or use the arrow keys."
+}

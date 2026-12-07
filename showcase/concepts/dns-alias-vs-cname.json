@@ -14,7 +14,7 @@
       "title": "The visitor asks DNS",
       "text": "A visitor's browser asks DNS where your domain lives; DNS routes the request to the CloudFront location that can best serve it.",
       "scene": "system/request",
-      "step": 0,
+      "step": 1,
       "claims": [
         "C-19"
       ]

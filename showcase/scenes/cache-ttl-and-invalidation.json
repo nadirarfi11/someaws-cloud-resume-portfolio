@@ -1,0 +1,288 @@
+{
+  "id": "cache-ttl-and-invalidation",
+  "title": "How long a copy lives",
+  "nodes": [
+    {
+      "id": "origin",
+      "icon": "s3",
+      "x": 60,
+      "y": 240,
+      "s": 72,
+      "label": "Your bucket",
+      "sub": "the origin",
+      "tip": [
+        "Origin: your S3 bucket",
+        "Where the real file lives. CloudFront asks it when a cached copy has expired."
+      ]
+    },
+    {
+      "id": "cache",
+      "box": true,
+      "x": 400,
+      "y": 240,
+      "w": 200,
+      "h": 72,
+      "label": "Edge cache",
+      "sub": "keeps a copy",
+      "tip": [
+        "Edge cache",
+        "Keeps a copy of the file until it expires, is evicted or is invalidated."
+      ]
+    },
+    {
+      "id": "visitor",
+      "icon": "client",
+      "x": 800,
+      "y": 240,
+      "s": 72,
+      "label": "Visitor",
+      "sub": "asks for the page",
+      "tip": [
+        "Visitor",
+        "Gets the page from the cache while the copy is kept."
+      ]
+    },
+    {
+      "id": "inv",
+      "box": true,
+      "x": 380,
+      "y": 450,
+      "w": 240,
+      "h": 72,
+      "label": "Invalidation",
+      "sub": "remove it early",
+      "tip": [
+        "Invalidation",
+        "A request that removes an object from the caches before it expires."
+      ]
+    }
+  ],
+  "edges": {
+    "t1": {
+      "pts": [
+        [
+          400,
+          276
+        ],
+        [
+          132,
+          276
+        ]
+      ],
+      "label": "origin",
+      "at": [
+        266,
+        276
+      ]
+    },
+    "t3": {
+      "pts": [
+        [
+          500,
+          444
+        ],
+        [
+          500,
+          318
+        ]
+      ],
+      "label": "invalidate",
+      "at": [
+        500,
+        390
+      ],
+      "dash": true
+    },
+    "t4": {
+      "pts": [
+        [
+          600,
+          276
+        ],
+        [
+          800,
+          276
+        ]
+      ],
+      "label": "page",
+      "at": [
+        700,
+        276
+      ]
+    }
+  },
+  "variants": {
+    "main": {
+      "label": "How long a copy lives",
+      "chip": "TTL",
+      "steps": [
+        {
+          "t": "The origin can say how long",
+          "x": "A Cache-Control max-age directive on an object tells CloudFront how long to keep it in the cache.",
+          "focus": [
+            "origin",
+            "cache"
+          ],
+          "moves": [
+            {
+              "e": "t1",
+              "back": true,
+              "label": "max-age"
+            }
+          ],
+          "claims": [
+            "C-26"
+          ],
+          "src": [
+            {
+              "label": "Manage how long content stays in the cache",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html"
+            }
+          ]
+        },
+        {
+          "t": "The policy sets the bounds",
+          "x": "With a minimum TTL of 0, CloudFront caches the object for the lesser of max-age and the maximum TTL. With no max-age and a minimum TTL of 0, it uses the default TTL.",
+          "focus": [
+            "cache"
+          ],
+          "badges": [
+            {
+              "n": "cache",
+              "text": "min TTL 0"
+            }
+          ],
+          "claims": [
+            "C-26"
+          ],
+          "src": [
+            {
+              "label": "Manage how long content stays in the cache",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html"
+            }
+          ]
+        },
+        {
+          "t": "Longer is faster, shorter is fresher",
+          "x": "A longer duration means files are more likely to be served directly from the edge cache, and the origin has less load. AWS describes caching as a balance between performance and freshness.",
+          "focus": [
+            "cache",
+            "visitor"
+          ],
+          "moves": [
+            {
+              "e": "t4",
+              "label": "page"
+            }
+          ],
+          "claims": [
+            "C-60",
+            "C-47"
+          ],
+          "src": [
+            {
+              "label": "Manage how long content stays in the cache",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html"
+            }
+          ]
+        },
+        {
+          "t": "After expiry it asks again",
+          "x": "After the object expires, the next request makes CloudFront ask the origin. The origin returns 304 Not Modified if the cached copy is current, or 200 with the latest version of the file.",
+          "focus": [
+            "cache",
+            "origin"
+          ],
+          "moves": [
+            {
+              "e": "t1",
+              "label": "still current?"
+            },
+            {
+              "e": "t1",
+              "back": true,
+              "label": "304 or 200"
+            }
+          ],
+          "claims": [
+            "C-27"
+          ],
+          "src": [
+            {
+              "label": "Manage how long content stays in the cache",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html"
+            }
+          ]
+        },
+        {
+          "t": "Or remove it early",
+          "x": "An invalidation removes the object from both the edge caches and the regional edge caches before it expires. The next request goes back to the origin for the latest version.",
+          "focus": [
+            "inv",
+            "cache"
+          ],
+          "moves": [
+            {
+              "e": "t3",
+              "label": "invalidate"
+            }
+          ],
+          "claims": [
+            "C-23"
+          ],
+          "src": [
+            {
+              "label": "How CloudFront delivers content",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html"
+            }
+          ]
+        },
+        {
+          "t": "Versioning comes first",
+          "x": "If you update files frequently, AWS recommends primarily using file versioning, a different file name, instead of invalidation. Versioning is less expensive because you do not pay for invalidating files.",
+          "focus": [
+            "inv"
+          ],
+          "badges": [
+            {
+              "n": "inv",
+              "text": "paid; version first"
+            }
+          ],
+          "claims": [
+            "C-45"
+          ],
+          "src": [
+            {
+              "label": "CloudFront: invalidate files to remove content",
+              "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html"
+            }
+          ]
+        }
+      ],
+      "deeper": [
+        "If a file is not requested often, CloudFront might evict it before its expiration date to make room for files requested more recently.",
+        "If you opt out of using a cache policy, the default TTL is 24 hours. AWS recommends managing the cache duration through the distribution's cache policy.",
+        "CloudFront supports the stale-while-revalidate and stale-if-error Cache-Control directives, which specify how long stale content is available to viewers."
+      ],
+      "deeperClaims": [
+        [
+          "C-24"
+        ],
+        [
+          "C-25"
+        ],
+        [
+          "C-62"
+        ]
+      ]
+    }
+  },
+  "src": [
+    {
+      "label": "Manage how long content stays in the cache",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html"
+    }
+  ],
+  "hint": "Press Play, or use the arrow keys."
+}

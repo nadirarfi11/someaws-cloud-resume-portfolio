@@ -1,0 +1,318 @@
+{
+  "id": "domain-https",
+  "title": "Your Domain, Locked with HTTPS",
+  "playlist": "Your Personal Resume Website on AWS",
+  "episode": 3,
+  "minutes": 9,
+  "slides": [
+    {
+      "id": "s01-title",
+      "kind": "title",
+      "title": "Your Domain, Locked with HTTPS",
+      "kicker": "Video 3 of 5 · Your Personal Resume Website on AWS",
+      "bullets": [
+        "Point your domain at CloudFront, then see why the certificate lives in us-east-1."
+      ],
+      "notes": [
+        "Two jobs today: a DNS record, and a certificate."
+      ]
+    },
+    {
+      "id": "s02-text",
+      "kind": "text",
+      "title": "The question",
+      "kicker": "The problem",
+      "bullets": [
+        "How does your own domain reach the site over HTTPS?",
+        "A Route 53 alias record points the name at CloudFront (C-15). The certificate is requested in us-east-1 (C-07) and proved with a DNS record (C-29)."
+      ],
+      "notes": [
+        "Two jobs, in that order."
+      ],
+      "claims": [
+        "C-07",
+        "C-15",
+        "C-29"
+      ]
+    },
+    {
+      "id": "s03-text",
+      "kind": "text",
+      "title": "What this site must do",
+      "kicker": "Requirements",
+      "bullets": [
+        "Visitors reach the site over HTTPS on your domain (FR-01).",
+        "Certificates renew without manual steps (NFR-REL-01).",
+        "The whole stack comes from two CloudFormation templates (FR-06)."
+      ],
+      "notes": [
+        "The us-east-1 rule (C-07, R-05) is why FR-06 asks for two templates."
+      ],
+      "claims": [
+        "C-07",
+        "R-05"
+      ]
+    },
+    {
+      "id": "s04-ad-006",
+      "kind": "decision",
+      "decision": "AD-006",
+      "notes": [
+        "First decision: how the domain points at CloudFront.",
+        "Say the alternative out loud: a CNAME."
+      ],
+      "title": "Route 53 alias records to the distribution",
+      "problem": "The domain, including the bare domain, must point at CloudFront.",
+      "choice": "Create alias A and AAAA records in Route 53 that point at the distribution.",
+      "alternative": "A CNAME at a subdomain.",
+      "tradeoff": "It needs a public hosted zone in Route 53.",
+      "change": "The zone is hosted somewhere else.",
+      "claims": [
+        "C-16"
+      ]
+    },
+    {
+      "id": "s05-alias-answer",
+      "kind": "concept",
+      "concept": "dns-alias-vs-cname",
+      "part": "answer",
+      "notes": [
+        "State the one-sentence answer first.",
+        "Use the analogy, then say where it stops."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s06-scene",
+      "kind": "scene",
+      "scene": "alias-vs-cname",
+      "notes": [
+        "Six small steps. The fourth is the one to remember: a CNAME cannot be used at the bare domain.",
+        "The fifth is the odd one: a fixed hosted zone ID for CloudFront."
+      ],
+      "concept": true,
+      "title": "Alias record or CNAME?",
+      "claims": [
+        "C-15",
+        "C-17"
+      ]
+    },
+    {
+      "id": "s07-code",
+      "kind": "code",
+      "title": "The alias records in the template",
+      "code": {
+        "file": "infrastructure/site.yaml",
+        "start": "  # Alias records (not CNAME)",
+        "end": "  # GitHub Actions deploys with a short-lived",
+        "text": "  # Alias records (not CNAME) so the root domain works; one for IPv4 and one for IPv6.\n  # Z2FDTNDATAQYW2 is the fixed hosted zone ID for CloudFront alias targets.\n  DnsRecordA:\n    Type: AWS::Route53::RecordSet\n    Properties:\n      HostedZoneId: !Ref HostedZoneId\n      Name: !Ref DomainName\n      Type: A\n      AliasTarget:\n        DNSName: !GetAtt Distribution.DomainName\n        HostedZoneId: Z2FDTNDATAQYW2\n        EvaluateTargetHealth: false\n\n  DnsRecordAAAA:\n    Type: AWS::Route53::RecordSet\n    Properties:\n      HostedZoneId: !Ref HostedZoneId\n      Name: !Ref DomainName\n      Type: AAAA\n      AliasTarget:\n        DNSName: !GetAtt Distribution.DomainName\n        HostedZoneId: Z2FDTNDATAQYW2\n        EvaluateTargetHealth: false",
+        "lines": [
+          170,
+          192
+        ],
+        "lang": "yaml"
+      },
+      "bullets": [
+        "An A record for IPv4 and an AAAA record for IPv6, both aliases.",
+        "EvaluateTargetHealth is false, as AWS requires for a CloudFront target (C-18).",
+        "The hosted zone ID is the fixed one for CloudFront (C-17)."
+      ],
+      "notes": [
+        "Read it line by line, slowly. Point at the alias target."
+      ],
+      "claims": [
+        "C-16",
+        "C-17",
+        "C-18"
+      ]
+    },
+    {
+      "id": "s08-alias-traps",
+      "kind": "concept",
+      "concept": "dns-alias-vs-cname",
+      "part": "traps",
+      "notes": [
+        "Two failures and two myths. Say them plainly."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s09-ad-002",
+      "kind": "decision",
+      "decision": "AD-002",
+      "notes": [
+        "Decision one: ACM, in us-east-1, with DNS validation."
+      ],
+      "title": "An ACM certificate in us-east-1 with DNS validation",
+      "problem": "The site needs HTTPS on your own domain, and the certificate must renew without anyone remembering.",
+      "choice": "Request a public ACM certificate in us-east-1 and validate it with DNS.",
+      "alternative": "Import a third-party certificate.",
+      "tradeoff": "It needs its own template in us-east-1, apart from the rest.",
+      "change": "Needing a certificate that is not from ACM.",
+      "claims": []
+    },
+    {
+      "id": "s10-acm-answer",
+      "kind": "concept",
+      "concept": "acm-dns-validation-and-renewal",
+      "part": "answer",
+      "notes": [
+        "The sticker on the front door. You add the record once."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s11-scene",
+      "kind": "scene",
+      "scene": "certificate-issuance",
+      "notes": [
+        "Five steps, from request to renewal. Say the two numbers: 30 minutes and 72 hours."
+      ],
+      "concept": true,
+      "title": "From request to renewal"
+    },
+    {
+      "id": "s12-acm-traps",
+      "kind": "concept",
+      "concept": "acm-dns-validation-and-renewal",
+      "part": "traps",
+      "notes": [
+        "Validation timeout, renewal stops, and two myths."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s13-us-east-1-answer",
+      "kind": "concept",
+      "concept": "the-us-east-1-rule",
+      "part": "answer",
+      "notes": [
+        "The one-sentence rule. Then the reason it is odd: your bucket can be anywhere."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s14-scene",
+      "kind": "scene",
+      "scene": "two-regions",
+      "notes": [
+        "Link back to video 1: these services' control planes are in us-east-1 too. Say clearly that the documentation states the rule, not the reason."
+      ],
+      "concept": true,
+      "title": "Two stacks, two Regions",
+      "claims": [
+        "C-33"
+      ]
+    },
+    {
+      "id": "s15-figure",
+      "kind": "figure",
+      "figure": "two-templates",
+      "notes": [
+        "Show the two boxes first, then the rule, then the arrow.",
+        "The reason AWS gives for the rule is not stated in the documentation; do not invent one."
+      ],
+      "title": "Why there are two templates"
+    },
+    {
+      "id": "s16-us-east-1-traps",
+      "kind": "concept",
+      "concept": "the-us-east-1-rule",
+      "part": "traps",
+      "notes": [
+        "Two failures and a myth."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s17-ad-007",
+      "kind": "decision",
+      "decision": "AD-007",
+      "notes": [
+        "Decision two: why plain CloudFormation, in two templates."
+      ],
+      "title": "Plain CloudFormation in two templates",
+      "problem": "Create the whole stack in a way a reader can follow, with no extra tooling.",
+      "choice": "Two CloudFormation templates: the certificate in us-east-1 and everything else.",
+      "alternative": "CDK (which I use elsewhere), or Terraform (not chosen for this project).",
+      "tradeoff": "Verbose YAML, and a value that crosses Regions is passed as a parameter because Export and ImportValue work only within one Region (C-35).",
+      "change": "Needing loops and abstractions; then CDK.",
+      "claims": [
+        "C-35"
+      ]
+    },
+    {
+      "id": "s18-cfn-answer",
+      "kind": "concept",
+      "concept": "cloudformation-stacks-and-cross-region-values",
+      "part": "answer",
+      "notes": [
+        "Two notebooks in two offices. Someone has to copy the note across."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s19-scene",
+      "kind": "scene",
+      "scene": "cross-region-values",
+      "notes": [
+        "Three steps. The key one: exports stay in their Region."
+      ],
+      "concept": true,
+      "title": "Passing a value between Regions",
+      "claims": [
+        "C-35"
+      ]
+    },
+    {
+      "id": "s20-cfn-traps",
+      "kind": "concept",
+      "concept": "cloudformation-stacks-and-cross-region-values",
+      "part": "traps",
+      "notes": [
+        "A failure mode and a myth. Mention the alternative: Fn::GetStackOutput."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s21-text",
+      "kind": "text",
+      "title": "Limits and what is not tested",
+      "kicker": "Limits",
+      "bullets": [
+        "Certificate issuance and renewal are documented behaviour; nothing here has run in a real account yet.",
+        "The hosted zone must already exist and be public (C-16).",
+        "Alias queries to CloudFront are not charged (C-43); a hosted zone is listed at $0.50 per month for the first 25 (C-42).",
+        "Domain and zone IDs in public material are placeholders."
+      ],
+      "notes": [
+        "The honest close."
+      ],
+      "claims": [
+        "C-16",
+        "C-42",
+        "C-43"
+      ]
+    },
+    {
+      "id": "s99-recap",
+      "kind": "recap",
+      "title": "Recap",
+      "bullets": [
+        "An alias record points your domain, including the root, at CloudFront (C-15).",
+        "The certificate is requested in us-east-1 (C-07), validated by a DNS record, and renewed by ACM while the record stays (C-29).",
+        "Two small CloudFormation templates, because of that Region rule (R-05)."
+      ],
+      "teaser": "Next: deploy to AWS with no stored keys.",
+      "notes": [
+        "Check question: why two stacks and not one?"
+      ],
+      "claims": [
+        "C-07",
+        "C-15",
+        "C-29",
+        "R-05"
+      ]
+    }
+  ]
+}

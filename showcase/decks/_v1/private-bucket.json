@@ -1,0 +1,228 @@
+{
+  "id": "private-bucket",
+  "title": "A private bucket, read through CloudFront",
+  "playlist": "Build a resume site on AWS",
+  "episode": 3,
+  "minutes": 8,
+  "slides": [
+    {
+      "id": "s01-title",
+      "kind": "title",
+      "title": "A private bucket, read through CloudFront",
+      "kicker": "Video 3 of 5 · Build a resume site on AWS",
+      "bullets": [
+        "Learn why your files are not public, which request the bucket policy allows, and what happens without a signature."
+      ],
+      "notes": [
+        "Your files live in S3. Why can't I just open the bucket's address?"
+      ]
+    },
+    {
+      "id": "s02-text",
+      "kind": "text",
+      "title": "The question",
+      "kicker": "The problem",
+      "bullets": [
+        "A website needs to read your files.",
+        "But a public bucket lets anyone read them.",
+        "The design: keep it private and let CloudFront read it (R-01)."
+      ],
+      "notes": [
+        "Frame it as a design choice, not a rule."
+      ],
+      "claims": [
+        "R-01"
+      ]
+    },
+    {
+      "id": "s03-text",
+      "kind": "text",
+      "title": "What this site must do",
+      "kicker": "Requirements",
+      "bullets": [
+        "Files live in a private bucket that the bucket policy lets only your distribution read (FR-02).",
+        "No public bucket access, no long-lived credentials (NFR-SEC-01)."
+      ],
+      "notes": [
+        "The acceptance check is a live one: a direct request to the bucket is denied, the same object through the CDN works. AWAITING OWNER RUN."
+      ],
+      "claims": []
+    },
+    {
+      "id": "s04-ad-001",
+      "kind": "decision",
+      "decision": "AD-001",
+      "notes": [
+        "The decision, then the concept behind it."
+      ],
+      "title": "A private bucket behind CloudFront, with OAC",
+      "problem": "Visitors need the files, but nobody should be able to read the bucket directly.",
+      "choice": "Keep the S3 bucket private and let only the CloudFront distribution read it, using origin access control.",
+      "alternative": "A public bucket website endpoint, or origin access identity (OAI).",
+      "tradeoff": "A website endpoint cannot be used with OAC (C-05), and OAC does not support origin redirects by Lambda@Edge. Index files are served with CloudFront's default root object.",
+      "change": "Needing S3 website redirects.",
+      "claims": [
+        "C-05"
+      ]
+    },
+    {
+      "id": "s05-origin-access-control-answer",
+      "kind": "concept",
+      "concept": "origin-access-control",
+      "part": "answer",
+      "notes": [
+        "The locked door and the key card. Say where it stops."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s06-scene",
+      "kind": "scene",
+      "scene": "bucket",
+      "notes": [
+        "Follow the signed request to the bucket.",
+        "Point at the bucket policy: it names one distribution."
+      ],
+      "concept": true,
+      "variant": "oac",
+      "title": "The bucket policy"
+    },
+    {
+      "id": "s07-scene",
+      "kind": "scene",
+      "scene": "bucket",
+      "notes": [
+        "Break it on purpose: what happens without a signature?",
+        "S3 returns errors and CloudFront passes them on (C-06)."
+      ],
+      "concept": true,
+      "variant": "unsigned",
+      "title": "Break it on purpose",
+      "claims": [
+        "C-06"
+      ]
+    },
+    {
+      "id": "s07a-figure",
+      "kind": "figure",
+      "figure": "signed-pass",
+      "notes": [
+        "Three steps: the lock, the signed request, the policy that names one distribution.",
+        "Say private first. Then say who is allowed in."
+      ],
+      "title": "The bucket and its guest list"
+    },
+    {
+      "id": "s08-code",
+      "kind": "code",
+      "title": "The bucket policy and the OAC",
+      "code": {
+        "file": "infrastructure/site.yaml",
+        "start": "  # Allow the CloudFront service principal",
+        "end": "  # Security headers added",
+        "text": "  # Allow the CloudFront service principal to read objects, but only on behalf of THIS distribution.\n  SiteBucketPolicy:\n    Type: AWS::S3::BucketPolicy\n    Properties:\n      Bucket: !Ref SiteBucket\n      PolicyDocument:\n        Version: \"2012-10-17\"\n        Statement:\n          - Sid: AllowCloudFrontServicePrincipalReadOnly\n            Effect: Allow\n            Principal:\n              Service: cloudfront.amazonaws.com\n            Action: s3:GetObject\n            Resource: !Sub \"${SiteBucket.Arn}/*\"\n            Condition:\n              StringEquals:\n                \"AWS:SourceArn\": !Sub \"arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Distribution}\"\n\n  OriginAccessControl:\n    Type: AWS::CloudFront::OriginAccessControl\n    Properties:\n      OriginAccessControlConfig:\n        Name: !Sub \"${ProjectName}-oac\"\n        Description: Signs requests from CloudFront to the private site bucket\n        OriginAccessControlOriginType: s3\n        SigningBehavior: always\n        SigningProtocol: sigv4",
+        "lines": [
+          62,
+          88
+        ],
+        "lang": "yaml"
+      },
+      "bullets": [
+        "The policy allows only s3:GetObject, only for the CloudFront service principal, only for this distribution (C-03).",
+        "The OAC is set to always sign, with SigV4, as in AWS's CloudFormation example; with always-sign the connection to S3 is HTTPS (C-04).",
+        "The bucket itself has the public access block on and Bucket owner enforced (C-05)."
+      ],
+      "notes": [
+        "Read the condition aloud: AWS:SourceArn. The public access block and ownership settings are in the lines above, in the template."
+      ],
+      "claims": [
+        "C-03",
+        "C-04",
+        "C-05"
+      ]
+    },
+    {
+      "id": "s09-origin-access-control-traps",
+      "kind": "concept",
+      "concept": "origin-access-control",
+      "part": "traps",
+      "notes": [
+        "The 403 versus 404 failure mode: say it is documented (C-37) but the exact result in this design is AWAITING OWNER RUN (R-07)."
+      ],
+      "conceptSlide": true,
+      "claims": [
+        "C-37",
+        "R-07"
+      ]
+    },
+    {
+      "id": "s10-oac-vs-oai-and-website-endpoints-answer",
+      "kind": "concept",
+      "concept": "oac-vs-oai-and-website-endpoints",
+      "part": "answer",
+      "notes": [
+        "Two generations of the same idea. AWS recommends the newer."
+      ],
+      "conceptSlide": true,
+      "claims": [
+        "C-01"
+      ]
+    },
+    {
+      "id": "s11-oac-vs-oai-and-website-endpoints-how",
+      "kind": "concept",
+      "concept": "oac-vs-oai-and-website-endpoints",
+      "part": "how",
+      "notes": [
+        "Three lines: two options, why OAC, and why a website endpoint is out."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s12-oac-vs-oai-and-website-endpoints-traps",
+      "kind": "concept",
+      "concept": "oac-vs-oai-and-website-endpoints",
+      "part": "traps",
+      "notes": [
+        "A failure mode and a myth. Then the trade-off from the decision: no website redirects."
+      ],
+      "conceptSlide": true
+    },
+    {
+      "id": "s13-text",
+      "kind": "text",
+      "title": "Limits and what is not tested",
+      "kicker": "Limits",
+      "bullets": [
+        "The 403 versus 404 behaviour for a missing file is expected, not verified in this design (R-07).",
+        "The template maps both to the 404 page.",
+        "Nothing is deployed; the live checks are for the Owner's sandbox."
+      ],
+      "notes": [
+        "Be explicit that this is the part with the most open verification."
+      ],
+      "claims": [
+        "R-07"
+      ]
+    },
+    {
+      "id": "s14-recap",
+      "kind": "recap",
+      "title": "Recap",
+      "bullets": [
+        "The bucket is private and not a website endpoint (C-05).",
+        "CloudFront signs its requests; the bucket policy names the distribution (C-03).",
+        "With the never-sign setting on a private bucket, CloudFront cannot read the origin (C-06)."
+      ],
+      "teaser": "Next: HTTPS on your own domain, the us-east-1 rule, and two stacks in two Regions.",
+      "notes": [
+        "Check question: what would happen if the bucket were a website endpoint?"
+      ],
+      "claims": [
+        "C-03",
+        "C-05",
+        "C-06"
+      ]
+    }
+  ]
+}

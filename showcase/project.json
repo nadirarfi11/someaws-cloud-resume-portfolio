@@ -1,27 +1,28 @@
 {
   "id": "resume-portfolio",
-  "title": "Resume portfolio on AWS",
-  "summary": "A resume site on your own domain: a private S3 bucket behind CloudFront, HTTPS from ACM, DNS from Route 53, security headers, and a GitHub Actions deploy that stores no AWS keys. Built with plain CloudFormation.",
+  "title": "Your Resume Website on AWS",
+  "summary": "A resume site on your own domain: a private S3 bucket behind CloudFront, HTTPS from ACM, DNS from Route 53, security headers, and a GitHub Actions deploy that stores no AWS keys. Built with Terraform.",
   "status": "draft",
   "revision": "0.1",
   "diagramVersion": "1",
   "verified": "2026-10-18",
   "pillarsReviewed": [],
   "diagram": {
-    "title": "Resume portfolio on AWS",
+    "title": "Your Resume Website on AWS",
     "description": "A visitor resolves the domain in Route 53, which points to a CloudFront distribution. CloudFront, with a TLS certificate and a response headers policy, reads files from a private S3 bucket using signed requests. GitHub Actions deploys by assuming an IAM role through OIDC and uploading files to the bucket."
   },
   "links": {
-    "repo": null,
+    "repo": "https://github.com/nadirarfi11/someaws-cloud-resume-portfolio",
     "video": null
   },
   "limits": [
     "Design and templates only: nothing has been deployed or tested live yet.",
-    "The CloudFormation templates are linted offline with cfn-lint; real behaviour is untested.",
+    "The Terraform passes terraform fmt and validate, checkov, shellcheck and the unit tests offline; it has not been applied to a real account, so live behaviour is untested.",
     "The domain, zone, bucket name and account values are placeholders.",
     "The design has not been reviewed against the Well-Architected pillars yet.",
     "The five decks are drafts: facts come from official AWS pages listed in each concept card, and an independent fact-check is still pending. Nothing has been deployed or tested live.",
-    "Costs are estimates from AWS list prices (retrieved 2026-10-17) with stated assumptions; no real bill exists."
+    "Costs are estimates from AWS list prices (retrieved 2026-10-17) with stated assumptions; no real bill exists.",
+    "Some deck and concept-card text in this repository still describes CloudFormation from the first draft; it is being updated to Terraform."
   ],
   "views": [
     {
@@ -154,19 +155,19 @@
     }
   ],
   "code": {
-    "repoName": "cloud-with-nadir-resume-portfolio",
+    "repoName": "someaws-cloud-resume-portfolio",
     "files": [
       {
-        "path": "infrastructure/certificate.yaml",
-        "what": "The TLS certificate (ACM). It has to be created in us-east-1 for CloudFront to use it."
+        "path": "terraform/",
+        "what": "The whole infrastructure as one Terraform root module: the private bucket, the certificate, CloudFront, the DNS records and the deploy role for GitHub Actions."
       },
       {
-        "path": "infrastructure/site.yaml",
-        "what": "Everything else: the private bucket, CloudFront with signed access to it, the security headers, the DNS alias and the deploy role for GitHub Actions."
+        "path": "terraform/terraform.tfvars.example",
+        "what": "The settings you fill in, with placeholders for your domain, hosted zone and repository."
       },
       {
-        "path": "infrastructure/parameters.example.json",
-        "what": "The values you replace with your own: domain, hosted zone, bucket name, repository. All placeholders."
+        "path": "scripts/check.sh",
+        "what": "Runs every offline check: terraform fmt and validate, checkov, shell lint, the unit tests and the secret and account ID scans."
       },
       {
         "path": ".github/workflows/deploy.yml",
@@ -175,6 +176,14 @@
       {
         "path": "site/",
         "what": "A placeholder page to deploy, so you can see the whole path work."
+      },
+      {
+        "path": "docs/runbook-deploy.md",
+        "what": "Step by step: how to deploy it."
+      },
+      {
+        "path": "docs/runbook-teardown.md",
+        "what": "How to remove everything again."
       },
       {
         "path": "docs/requirements.md",
@@ -216,68 +225,44 @@
   "videos": [
     {
       "id": "request",
-      "title": "From address to page",
-      "summary": "Follow one visitor from typing your address to seeing your page, and learn what DNS and \"global\" services really do.",
+      "title": "Your Resume Website on AWS: The Whole Architecture",
+      "summary": "See the whole design in one picture and follow one visitor from typing your address to seeing your page.",
       "minutes": 8,
       "planned": true,
       "deck": "deck",
-      "decisions": [
-        "Route 53 alias record to CloudFront"
-      ],
-      "conceptIds": [
-        "dns-alias-vs-cname",
-        "global-vs-regional-services"
-      ],
-      "youtube": null,
-      "serviceIds": [
-        "route53"
-      ],
-      "componentIds": [
-        "visitor",
-        "dns"
-      ],
-      "viewIds": [
-        "request-flow"
-      ]
-    },
-    {
-      "id": "cloudfront",
-      "title": "Inside CloudFront: hits, misses and the edge",
-      "summary": "Understand what happens when a page is already cached, half cached, or not cached at all.",
-      "minutes": 9,
-      "planned": true,
-      "deck": "deck",
-      "decisions": [
-        "Security headers from a response headers policy"
-      ],
+      "decisions": [],
       "conceptIds": [
         "cdn-cache-hit-and-miss",
-        "cache-ttl-and-invalidation",
-        "response-headers-policy"
+        "global-vs-regional-services"
       ],
       "youtube": null,
       "serviceIds": [
         "cloudfront"
       ],
       "componentIds": [
-        "cdn",
-        "headers-policy"
+        "visitor",
+        "cdn"
       ],
-      "viewIds": []
+      "viewIds": [
+        "request-flow"
+      ]
     },
     {
       "id": "private-bucket",
-      "title": "A private bucket, read through CloudFront",
-      "summary": "Learn why your files are not public, which request the bucket policy allows, and what happens without a signature.",
-      "minutes": 8,
+      "title": "Private S3 Bucket, Public Website: CloudFront Explained",
+      "summary": "Keep the bucket private and let only your distribution read it, then cache and secure the responses.",
+      "minutes": 9,
       "planned": true,
       "deck": "deck",
       "decisions": [
-        "Private bucket read only through CloudFront"
+        "Private bucket read only through CloudFront",
+        "Security headers from a response headers policy"
       ],
       "conceptIds": [
         "origin-access-control",
-        "oac-vs-oai-and-website-endpoints"
+        "oac-vs-oai-and-website-endpoints",
+        "cache-ttl-and-invalidation",
+        "response-headers-policy"
       ],
       "youtube": null,
       "serviceIds": [
@@ -285,41 +270,45 @@
         "cloudfront"
       ],
       "componentIds": [
-        "site-bucket"
+        "site-bucket",
+        "headers-policy"
       ],
       "viewIds": []
     },
     {
-      "id": "https-certificates",
-      "title": "HTTPS for your domain: certificates and two stacks",
-      "summary": "See how a certificate is issued and renewed, and the rule that it has to be requested in us-east-1 even if nothing else is.",
+      "id": "domain-https",
+      "title": "HTTPS on Your Own Domain with AWS (ACM + CloudFront)",
+      "summary": "Point your domain at CloudFront with an alias record, and see why the certificate is requested in us-east-1.",
       "minutes": 9,
       "planned": true,
       "deck": "deck",
       "decisions": [
+        "Route 53 alias record to CloudFront",
         "ACM certificate in us-east-1 with DNS validation",
-        "Plain CloudFormation in two templates"
+        "Terraform, one root module"
       ],
       "conceptIds": [
+        "dns-alias-vs-cname",
         "acm-dns-validation-and-renewal",
         "the-us-east-1-rule",
         "cloudformation-stacks-and-cross-region-values"
       ],
       "youtube": null,
       "serviceIds": [
-        "acm",
-        "cloudformation"
+        "route53",
+        "acm"
       ],
       "componentIds": [
+        "dns",
         "cert"
       ],
       "viewIds": []
     },
     {
-      "id": "deploy-and-cost",
-      "title": "Deploying without keys, and what it costs",
-      "summary": "Ship a change without one stored secret, then see the cost and the six pillars for the whole design.",
-      "minutes": 9,
+      "id": "deploy-no-keys",
+      "title": "Deploy to AWS from GitHub With No Access Keys (OIDC)",
+      "summary": "Deploy from GitHub to your site with no stored AWS secret, using OIDC and a role scoped to one repository and branch.",
+      "minutes": 8,
       "planned": true,
       "deck": "deck",
       "decisions": [
@@ -345,6 +334,20 @@
         "security",
         "failure-handling"
       ]
+    },
+    {
+      "id": "cost-teardown",
+      "title": "Build and Deploy Your Resume Website on AWS with Terraform",
+      "summary": "Check the design against the six pillars, see what it costs, and take it down.",
+      "minutes": 8,
+      "planned": true,
+      "deck": "deck",
+      "decisions": [],
+      "conceptIds": [],
+      "youtube": null,
+      "serviceIds": [],
+      "componentIds": [],
+      "viewIds": []
     }
   ],
   "services": [
@@ -377,12 +380,6 @@
       "name": "AWS IAM",
       "icon": "iam",
       "role": "The deploy role and who may assume it"
-    },
-    {
-      "id": "cloudformation",
-      "name": "AWS CloudFormation",
-      "icon": "cloudformation",
-      "role": "Creates everything from two templates"
     },
     {
       "id": "github-actions",
