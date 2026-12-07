@@ -1,9 +1,0 @@
-{
-  "_note": "All values are placeholders. Copy, edit, and pass with --parameters in your own terminal. Claude never deploys.",
-  "DomainName": "resume.example.com",
-  "HostedZoneId": "Z0000000000000000000",
-  "CertificateArn": "arn:aws:acm:us-east-1:111122223333:certificate/00000000-0000-0000-0000-000000000000",
-  "SiteBucketName": "example-resume-portfolio-site",
-  "GitHubRepository": "your-github-user/your-repo",
-  "GitHubBranch": "main"
-}

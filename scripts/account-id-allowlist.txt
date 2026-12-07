@@ -1,0 +1,8 @@
+# One entry per line: the 12 digits, a space, the reason. The AWS documentation placeholders 111122223333 and 123456789012 are always allowed.
+000000000000 The tail of an all zero sample certificate UUID in an old commit, not an account ID.
+555555555555 The tail of the made up certificate UUID in tests/test_deploy_scripts.py, not an account ID.
+683222429573 A "hash" field in showcase/decks/cloudfront.trace.json (a sentence trace fingerprint), not an account ID.
+278951325162 A "hash" field in showcase/decks/cloudfront.trace.json (a sentence trace fingerprint), not an account ID.
+261006877579 content hash in an old fact-check trace file (showcase/decks/_v1), not an account ID
+363080202018 content hash in an old fact-check trace file (showcase/decks/_v1), not an account ID
+442894897461 content hash in an old fact-check trace file (showcase/decks/_v1), not an account ID

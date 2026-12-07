@@ -1,0 +1,22 @@
+# Runs the offline checks on every pull request and push. It has read access to the repository and no access to AWS.
+name: Checks
+on:
+  pull_request:
+  push:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      # Action versions (including hashicorp/setup-terraform) are UNVERIFIED: check them against the current documentation before you rely on this workflow.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the account ID scan reads the full git history
+      # shellcheck is expected on the ubuntu-latest runner image (UNVERIFIED: if the check reports it missing, add a step that installs it).
+      - uses: hashicorp/setup-terraform@v3
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: scripts/check.sh --setup
+      - run: scripts/check.sh

@@ -4,3 +4,13 @@
 *.pem
 node_modules/
 parameters.json
+
+# Terraform: real settings, local state and provider downloads (never commit)
+terraform/terraform.tfvars
+terraform/*.auto.tfvars
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/crash.log
+.venv/
+__pycache__/

@@ -1,6 +1,6 @@
-# The branch in on.push.branches must match the site stack's GitHubBranch parameter, or the role's trust policy refuses the deploy.
+# The branch in on.push.branches must match github_branch in your terraform.tfvars, or the role's trust policy refuses the deploy.
 # Example workflow. Action versions and the invalidation call are UNVERIFIED: check them against the
-# current docs before use. Set the repository variables AWS_REGION, DEPLOY_ROLE_ARN, SITE_BUCKET, DISTRIBUTION_ID.
+# current docs before use. Set the repository variables AWS_REGION, DEPLOY_ROLE_ARN, SITE_BUCKET, DISTRIBUTION_ID (from `terraform output`).
 name: Deploy site
 on:
   push:

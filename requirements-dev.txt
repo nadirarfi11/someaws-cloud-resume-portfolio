@@ -1,0 +1,2 @@
+# Offline check tool, pinned (checkov also scans Terraform and the GitHub workflows).
+checkov==3.3.29
