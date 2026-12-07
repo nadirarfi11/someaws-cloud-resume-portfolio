@@ -20,9 +20,9 @@
     "The Terraform passes terraform fmt and validate, checkov, shellcheck and the unit tests offline; it has not been applied to a real account, so live behaviour is untested.",
     "The domain, zone, bucket name and account values are placeholders.",
     "The design has not been reviewed against the Well-Architected pillars yet.",
-    "The five decks are drafts: facts come from official AWS pages listed in each concept card, and an independent fact-check is still pending. Nothing has been deployed or tested live.",
+    "The concept cards are drafts: facts come from official AWS pages listed in each card, and an independent fact-check is still pending. Nothing has been deployed or tested live.",
     "Costs are estimates from AWS list prices (retrieved 2026-10-17) with stated assumptions; no real bill exists.",
-    "Some deck and concept-card text in this repository still describes CloudFormation from the first draft; it is being updated to Terraform."
+    "Some concept-card text in this repository still describes CloudFormation from the first draft; it is being updated to Terraform."
   ],
   "views": [
     {
@@ -224,130 +224,56 @@
   "audience": "You have used a website but never built the hosting behind one. You do not need to know AWS.",
   "videos": [
     {
-      "id": "request",
-      "title": "Your Resume Website on AWS: The Whole Architecture",
-      "summary": "See the whole design in one picture and follow one visitor from typing your address to seeing your page.",
-      "minutes": 8,
+      "id": "resume-website",
+      "title": "Your Resume Website on AWS",
+      "summary": "One video, about 20 minutes: the demo first, then the problem and the brief, how the services work together, and the cloud architect's lens (the key decisions, security, and a check against the six AWS Well-Architected pillars).",
+      "minutes": 20,
       "planned": true,
-      "deck": "deck",
-      "decisions": [],
+      "decisions": [
+        "Static files, not a server",
+        "A private bucket, read through origin access control",
+        "A role, not an access key"
+      ],
       "conceptIds": [
         "cdn-cache-hit-and-miss",
-        "global-vs-regional-services"
-      ],
-      "youtube": null,
-      "serviceIds": [
-        "cloudfront"
-      ],
-      "componentIds": [
-        "visitor",
-        "cdn"
-      ],
-      "viewIds": [
-        "request-flow"
-      ]
-    },
-    {
-      "id": "private-bucket",
-      "title": "Private S3 Bucket, Public Website: CloudFront Explained",
-      "summary": "Keep the bucket private and let only your distribution read it, then cache and secure the responses.",
-      "minutes": 9,
-      "planned": true,
-      "deck": "deck",
-      "decisions": [
-        "Private bucket read only through CloudFront",
-        "Security headers from a response headers policy"
-      ],
-      "conceptIds": [
+        "global-vs-regional-services",
         "origin-access-control",
         "oac-vs-oai-and-website-endpoints",
         "cache-ttl-and-invalidation",
-        "response-headers-policy"
-      ],
-      "youtube": null,
-      "serviceIds": [
-        "s3",
-        "cloudfront"
-      ],
-      "componentIds": [
-        "site-bucket",
-        "headers-policy"
-      ],
-      "viewIds": []
-    },
-    {
-      "id": "domain-https",
-      "title": "HTTPS on Your Own Domain with AWS (ACM + CloudFront)",
-      "summary": "Point your domain at CloudFront with an alias record, and see why the certificate is requested in us-east-1.",
-      "minutes": 9,
-      "planned": true,
-      "deck": "deck",
-      "decisions": [
-        "Route 53 alias record to CloudFront",
-        "ACM certificate in us-east-1 with DNS validation",
-        "Terraform, one root module"
-      ],
-      "conceptIds": [
+        "response-headers-policy",
         "dns-alias-vs-cname",
         "acm-dns-validation-and-renewal",
         "the-us-east-1-rule",
-        "cloudformation-stacks-and-cross-region-values"
-      ],
-      "youtube": null,
-      "serviceIds": [
-        "route53",
-        "acm"
-      ],
-      "componentIds": [
-        "dns",
-        "cert"
-      ],
-      "viewIds": []
-    },
-    {
-      "id": "deploy-no-keys",
-      "title": "Deploy to AWS from GitHub With No Access Keys (OIDC)",
-      "summary": "Deploy from GitHub to your site with no stored AWS secret, using OIDC and a role scoped to one repository and branch.",
-      "minutes": 8,
-      "planned": true,
-      "deck": "deck",
-      "decisions": [
-        "GitHub Actions OIDC scoped to one repository and branch",
-        "Reuse an existing OIDC provider"
-      ],
-      "conceptIds": [
+        "cloudformation-stacks-and-cross-region-values",
         "oidc-trust-and-the-sub-condition",
         "least-privilege-deploy-role"
       ],
       "youtube": null,
       "serviceIds": [
+        "cloudfront",
+        "s3",
+        "route53",
+        "acm",
         "github-actions",
         "oidc",
         "iam"
       ],
       "componentIds": [
+        "visitor",
+        "cdn",
+        "site-bucket",
+        "headers-policy",
+        "dns",
+        "cert",
         "github-actions",
         "deploy-role"
       ],
       "viewIds": [
+        "request-flow",
         "deployment",
         "security",
         "failure-handling"
       ]
-    },
-    {
-      "id": "cost-teardown",
-      "title": "Build and Deploy Your Resume Website on AWS with Terraform",
-      "summary": "Check the design against the six pillars, see what it costs, and take it down.",
-      "minutes": 8,
-      "planned": true,
-      "deck": "deck",
-      "decisions": [],
-      "conceptIds": [],
-      "youtube": null,
-      "serviceIds": [],
-      "componentIds": [],
-      "viewIds": []
     }
   ],
   "services": [
