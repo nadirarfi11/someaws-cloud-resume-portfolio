@@ -175,7 +175,7 @@
       },
       {
         "path": "site/",
-        "what": "A small fictional resume (Jordan Example) to deploy, so you can see the whole path work. Change the "Currently" line, push, and watch it go live."
+        "what": "A small fictional resume (Jordan Example) to deploy, so you can see the whole path work. Change the Currently line, push, and watch it go live."
       },
       {
         "path": "docs/runbook-deploy.md",
