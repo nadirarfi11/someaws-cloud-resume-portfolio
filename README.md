@@ -1,105 +1,119 @@
-# Resume portfolio on AWS (CloudFormation)
+# someaws-cloud-resume-portfolio
 
-A reference architecture for a personal resume site on AWS: a private S3 bucket behind CloudFront with origin access control, an ACM certificate, Route 53 alias records, security headers from a CloudFront response headers policy, and a GitHub Actions deploy role that uses OIDC so no AWS keys are stored.
+A reference architecture, in Terraform, for a personal resume site on AWS: a **private** S3 bucket behind CloudFront with origin access control, an ACM certificate, Route 53 alias records, security headers from a CloudFront response headers policy, and a GitHub Actions deploy role that uses OIDC, so **no AWS key is stored anywhere**.
 
-> **Status: design and templates only.** Nothing here has been deployed or tested live yet. The templates are linted offline with cfn-lint. Every command below is written from the templates and the AWS CLI reference and is **untested**. Run them only in an AWS account you own.
+It is the code that goes with the SomeAWS Cloud videos on this design. Every value in it is a placeholder: you bring your own domain, account and repository.
+
+> **Cost warning.** Applying this creates real AWS resources in your account (a CloudFront distribution, an S3 bucket, a certificate, DNS records, an IAM role) and you pay for what you use. Use an account you own, and read [the teardown](#remove-everything) before you start.
+
+> **Status: written and checked offline, not yet applied in a real account.** `terraform fmt` and `terraform validate` pass. No one has run `terraform plan` or `apply` against AWS yet, so live behaviour is untested (see [Limits](#limits)). Treat the first apply as a test, in a sandbox account.
 
 ## What you will have at the end
 
 - Your resume site served over HTTPS on your own domain.
-- Files in a **private** bucket: public access is blocked and the bucket policy lets your CloudFront distribution read them.
-- Security headers on the responses of your distribution, with no code.
-- A GitHub Actions workflow that deploys with a short-lived token and **no stored AWS key**.
-- The whole thing created from two CloudFormation templates, and removed again with a clean-up.
+- Files in a private bucket: public access is blocked and the bucket policy lets only your CloudFront distribution read them.
+- Security headers on the responses, with no code.
+- A GitHub Actions workflow that deploys with a short-lived token and no stored AWS key.
+- Everything created from one Terraform configuration, and removed again by `terraform destroy`.
+
+## What you need before you start
+
+1. **An AWS account you own,** and credentials the Terraform AWS provider can use (for example an `AWS_PROFILE`) that may create the resources above. An administrator profile in a sandbox account is the simplest.
+2. **A domain with a public Route 53 hosted zone** in that account. If you bought the domain elsewhere, point its name servers at the hosted zone, or the certificate never validates (see [troubleshooting](docs/troubleshooting.md)).
+3. **A GitHub repository** that will hold your site (a fork or copy of this one). The deploy role trusts exactly one repository and one branch.
+4. **Terraform 1.6 or newer** ([install](https://developer.hashicorp.com/terraform/install)). The AWS provider is downloaded by `terraform init`.
+
+Optional, only for the offline checks: Python 3.9+, `git`, `shellcheck`, and `checkov` (installed by `scripts/check.sh --setup`).
 
 ## What is in this repository
 
 | Path | What it is |
 |---|---|
-| `infrastructure/certificate.yaml` | The TLS certificate (ACM). Deploy it in **us-east-1**: to use an ACM certificate with CloudFront, you request it there. |
-| `infrastructure/site.yaml` | Everything else: the private bucket and its policy, the CloudFront distribution with origin access control, the security headers, the Route 53 alias records and the deploy role for GitHub Actions. |
-| `infrastructure/parameters.example.json` | The values you replace with your own. All placeholders. |
-| `.github/workflows/deploy.yml` | The deploy workflow: signs in with a short-lived token, uploads the site and clears the cache. |
+| `terraform/` | The whole infrastructure: `bucket.tf`, `certificate.tf`, `cdn.tf`, `dns.tf`, `deploy_role.tf`, `variables.tf`, `outputs.tf`, and `terraform.tfvars.example`. |
 | `site/` | A placeholder page to deploy, so you can see the whole path work. |
-| `docs/requirements.md` | What the site must do and what it must not do. |
-| `docs/decisions.md` | Why each choice was made, what was rejected and the trade-offs. |
+| `.github/workflows/deploy.yml` | Optional: keeps the site updated after you push, with a short-lived token. |
+| `.github/workflows/checks.yml` | Runs `scripts/check.sh` on every pull request and push. No AWS access. |
+| `scripts/` | `check.sh` (offline checks), `secret-scan.sh` and `account-id-scan.sh`. |
+| `tests/` | Offline tests. Nothing in them touches AWS. |
+| `docs/` | Requirements, decisions, the [deploy runbook](docs/runbook-deploy.md), the [teardown runbook](docs/runbook-teardown.md) and [troubleshooting](docs/troubleshooting.md). |
+| `showcase/` | The animated slides, scenes and concept cards used in the videos (not needed to deploy). |
 
-## Before you start
-
-You need:
-
-1. An AWS account **you own**, with a small budget alert set. Never use an employer's or a client's account.
-2. A domain with an existing **public** Route 53 hosted zone. Route 53 can route to CloudFront only for public hosted zones.
-3. An empty GitHub repository for your site, and the AWS CLI and [cfn-lint](https://github.com/aws-cloudformation/cfn-lint) installed on your machine.
-
-All values in this repository (domain, zone ID, bucket name, account ID, repository) are placeholders.
-
-## Build it yourself
-
-### 1. Read the requirements and decisions
-
-Start with `docs/requirements.md` and `docs/decisions.md`. It is a short read and makes the templates much easier to follow.
-
-### 2. Check the templates without touching AWS
+## Deploy
 
 ```sh
-cfn-lint infrastructure/certificate.yaml infrastructure/site.yaml
+cd terraform
+cp terraform.tfvars.example terraform.tfvars
+# edit terraform.tfvars: replace every placeholder with your own value
+terraform init
+terraform plan      # read it: it lists everything that will be created
+terraform apply
 ```
 
-This needs no account and costs nothing.
+`terraform apply` also requests the certificate in us-east-1 and creates its DNS validation records, then waits until the certificate is issued. That usually takes a few minutes. Details and expected output are in the [deploy runbook](docs/runbook-deploy.md).
 
-### 3. Fill in your own values
-
-Copy `infrastructure/parameters.example.json` and replace every placeholder: your domain, the hosted zone ID, a globally unique bucket name and your GitHub repository (`owner/name`).
-
-### 4. Create the certificate first, in us-east-1
+Then upload the sample site:
 
 ```sh
-aws cloudformation deploy \
-  --region us-east-1 \
-  --stack-name resume-portfolio-certificate \
-  --template-file infrastructure/certificate.yaml \
-  --parameter-overrides DomainName=YOUR_DOMAIN HostedZoneId=YOUR_ZONE_ID
+aws s3 sync ../site "s3://$(terraform output -raw site_bucket)" --delete
+aws cloudfront create-invalidation --distribution-id "$(terraform output -raw distribution_id)" --paths "/*"
 ```
 
-The template asks ACM for a certificate with DNS validation and creates the validation record in your hosted zone (CloudFormation does this automatically only when the domain is hosted in Route 53 in your account and you use DNS validation; otherwise the stack waits until you add the record yourself). ACM can take a while to validate: after the record exists the status may stay pending for up to 30 minutes, and validation times out after 72 hours. When it is issued, read the certificate ARN from the stack outputs.
+### Tell GitHub where to deploy (optional)
 
-### 5. Create the site
+Set these as **repository variables** in your GitHub repository, from the outputs, so `.github/workflows/deploy.yml` can deploy on every push to your branch:
+
+| Variable | Value |
+|---|---|
+| `AWS_REGION` | the `aws_region` you chose |
+| `DEPLOY_ROLE_ARN` | `terraform output -raw deploy_role_arn` |
+| `SITE_BUCKET` | `terraform output -raw site_bucket` |
+| `DISTRIBUTION_ID` | `terraform output -raw distribution_id` |
+
+The branch in the workflow must match `github_branch` in your settings, or the role's trust policy refuses the deploy.
+
+## Check the result
+
+Replace `YOUR_DOMAIN`, `YOUR_BUCKET` and `YOUR_REGION`. These commands are written from the design and have not been run against a real deployment yet.
 
 ```sh
-aws cloudformation deploy \
-  --region YOUR_REGION \
-  --stack-name resume-portfolio-site \
-  --template-file infrastructure/site.yaml \
-  --capabilities CAPABILITY_NAMED_IAM \
-  --parameter-overrides \
-    DomainName=YOUR_DOMAIN \
-    HostedZoneId=YOUR_ZONE_ID \
-    CertificateArn=THE_CERTIFICATE_ARN \
-    SiteBucketName=YOUR_UNIQUE_BUCKET_NAME \
-    GitHubRepository=YOUR_GITHUB_USER/YOUR_REPO \
-    GitHubBranch=main
+curl -sI https://YOUR_DOMAIN/                                          # expect HTTP 200 and the security headers
+curl -sI https://YOUR_BUCKET.s3.YOUR_REGION.amazonaws.com/index.html  # expect HTTP 403: the bucket refuses direct requests
 ```
 
-If your account already has a GitHub OIDC provider, also pass its ARN as `ExistingGitHubOidcProviderArn=...`: an account can hold only one provider per URL. The certificate ARN is passed as a parameter, not imported, because the two stacks are in different Regions and CloudFormation exports are limited to one Region.
+Open `https://YOUR_DOMAIN/` in a browser: you should see the placeholder page over HTTPS.
 
-### 6. Tell GitHub where to deploy
+## Remove everything
 
-In your GitHub repository, set these four repository variables, using the stack outputs: `AWS_REGION`, `DEPLOY_ROLE_ARN`, `SITE_BUCKET` and `DISTRIBUTION_ID`. Check the action versions in `.github/workflows/deploy.yml` against their current documentation before you trust the workflow.
+A versioned bucket cannot be destroyed while it holds files, so teardown has one extra step:
 
-### 7. Push, then look
+```sh
+cd terraform
+# in terraform.tfvars set: force_destroy = true
+terraform apply     # only updates the bucket setting
+terraform destroy
+```
 
-Push the `site/` folder to `main`. The workflow uploads the files and asks CloudFront to refresh its cache. Open your domain. Then check that the bucket refuses direct requests while the same file is served through your domain.
+Look at your AWS billing page the next day to confirm nothing is still running. More in the [teardown runbook](docs/runbook-teardown.md).
 
-## Clean up afterwards
+## State, settings and secrets
 
-1. Empty the site bucket completely, including every object version and delete marker (versioning is on; emptying the bucket first is this project's own reasoning, not a sourced rule), then delete the site stack.
-2. Delete the certificate stack in us-east-1.
-3. If you created a Route 53 hosted zone just for this, delete it too: Route 53 lists a monthly price per hosted zone ($0.50 for each of the first 25 hosted zones).
-4. Look at the billing page the next day to confirm nothing is still running.
+- `terraform.tfvars` and the state files are git-ignored. **Never commit them.** The state holds resource IDs and your account ID.
+- Terraform keeps its state locally by default. If more than one person will run it, add a remote backend (for example an S3 bucket with locking) before you start.
+- There are no secrets in this configuration: the deploy uses a short-lived OIDC token, and no key is stored in GitHub or AWS.
+
+## Run the offline checks
+
+```sh
+scripts/check.sh --setup   # once; the only step that uses the network
+scripts/check.sh
+```
+
+It runs `terraform fmt -check`, `terraform init -backend=false` and `terraform validate`, `checkov` on the Terraform and the workflows, `shellcheck`, the tests, a secret scan and an account ID scan (files and git history). It never calls AWS.
 
 ## Limits
 
-No WAF, no logging, a single sample page. Certificate issuance and DNS validation depend on an existing public zone. Live behaviour is untested until you deploy it yourself, and no cost figures are stated here: use the cost estimator on the project page.
+No WAF, no access logging and no geo restriction, on purpose: a web ACL has a monthly price that a personal resume site does not need, and logging needs a second bucket. There is a single sample page. Certificate issuance and DNS validation depend on an existing public hosted zone. Two behaviours are marked UNVERIFIED in the code and are worth confirming after your first deploy: whether a missing key reaches CloudFront as 403 or 404, and that the deploy role needs no `s3:GetObject`.
 
-License: to be chosen by the repository owner.
+## License
+
+To be chosen by the repository owner before publishing.
