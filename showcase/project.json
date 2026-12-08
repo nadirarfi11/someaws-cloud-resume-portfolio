@@ -244,7 +244,6 @@
         "dns-alias-vs-cname",
         "acm-dns-validation-and-renewal",
         "the-us-east-1-rule",
-        "cloudformation-stacks-and-cross-region-values",
         "oidc-trust-and-the-sub-condition",
         "least-privilege-deploy-role"
       ],
